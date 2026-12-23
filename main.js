@@ -748,7 +748,157 @@ function runOpeningEntrance(activeSection) {
   }
 }
 
-// switch view with cel shaded stack snap and spam safe acceleration
+// run a distinct signature entrance animation for each view
+function animateViewEntrance(view, section, fastMode, direction) {
+  if (!section || !hasGsap || reducedMotion.matches) {
+    return;
+  }
+
+  const durScale = fastMode ? 0.62 : 1;
+
+  if (view === 'home') {
+    const heroParts = Array.from(section.querySelectorAll('.hero-name, .hero-role, .hero-bio, .hero-actions, .featured-head'));
+    const tiles = Array.from(section.querySelectorAll('.featured-tile'));
+    gsap.killTweensOf(heroParts.concat(tiles));
+
+    gsap.fromTo(
+      heroParts,
+      { autoAlpha: 0, x: -24, y: 12 * direction },
+      {
+        autoAlpha: 1,
+        x: 0,
+        y: 0,
+        duration: 0.34 * durScale,
+        stagger: 0.04 * durScale,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity,visibility'
+      }
+    );
+
+    if (tiles.length > 0) {
+      gsap.fromTo(
+        tiles,
+        { autoAlpha: 0, y: 24 * direction, scale: 0.94 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.36 * durScale,
+          delay: 0.1 * durScale,
+          stagger: 0.055 * durScale,
+          ease: 'back.out(1.25)',
+          clearProps: 'transform,opacity,visibility'
+        }
+      );
+    }
+    return;
+  }
+
+  if (view === 'work') {
+    const panel = section.querySelector('.panel-work');
+    if (panel) {
+      gsap.killTweensOf(panel);
+      gsap.fromTo(
+        panel,
+        {
+          autoAlpha: 0,
+          x: fastMode ? 28 : 54,
+          y: (fastMode ? 8 : 14) * direction,
+          skewX: fastMode ? -4 : -8,
+          scale: 0.96
+        },
+        {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+          skewX: 0,
+          scale: 1,
+          duration: 0.34 * durScale,
+          ease: 'power4.out',
+          clearProps: 'transform,opacity,visibility'
+        }
+      );
+    }
+    animateWorkRows(Array.from(workList.querySelectorAll('.work-row')), fastMode, fastMode ? 0.04 : 0.08);
+    return;
+  }
+
+  if (view === 'about') {
+    const panel = section.querySelector('.panel-about');
+    const items = Array.from(section.querySelectorAll('.about-lead, .tl-item, .skill-group'));
+    gsap.killTweensOf(panel ? [panel].concat(items) : items);
+
+    if (panel) {
+      gsap.fromTo(
+        panel,
+        { autoAlpha: 0, y: 28 * direction, scale: 0.985 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.38 * durScale,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity,visibility'
+        }
+      );
+    }
+    if (items.length > 0) {
+      gsap.fromTo(
+        items,
+        { autoAlpha: 0, y: 14 * direction },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.3 * durScale,
+          delay: 0.06 * durScale,
+          stagger: 0.038 * durScale,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity,visibility'
+        }
+      );
+    }
+    return;
+  }
+
+  if (view === 'contact') {
+    const panel = section.querySelector('.panel-contact');
+    const cards = Array.from(section.querySelectorAll('.contact-row, .contact-links .game-btn'));
+    gsap.killTweensOf(panel ? [panel].concat(cards) : cards);
+
+    if (panel) {
+      gsap.fromTo(
+        panel,
+        { autoAlpha: 0, y: 26 * direction, scale: 0.91 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.4 * durScale,
+          ease: 'back.out(1.4)',
+          clearProps: 'transform,opacity,visibility'
+        }
+      );
+    }
+    if (cards.length > 0) {
+      gsap.fromTo(
+        cards,
+        { autoAlpha: 0, y: 14, scale: 0.96 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.28 * durScale,
+          delay: 0.08 * durScale,
+          stagger: 0.045 * durScale,
+          ease: 'back.out(1.2)',
+          clearProps: 'transform,opacity,visibility'
+        }
+      );
+    }
+  }
+}
+
+// switch view with per page entrance choreography and spam safe acceleration
 function switchView(nextView, isInitial, silentSfx) {
   if (!VALID_VIEWS.includes(nextView)) {
     nextView = 'home';
@@ -802,36 +952,7 @@ function switchView(nextView, isInitial, silentSfx) {
     return;
   }
 
-  if (activeSection && hasGsap && !reducedMotion.matches) {
-    const panel = activeSection.querySelector('.panel-sharp, .home-stack');
-    if (panel) {
-      gsap.killTweensOf(panel);
-      gsap.fromTo(
-        panel,
-        {
-          autoAlpha: 0,
-          x: fastMode ? 22 : 40,
-          y: (fastMode ? 10 : 18) * direction,
-          skewX: fastMode ? -3 : -5,
-          scale: 0.97
-        },
-        {
-          autoAlpha: 1,
-          x: 0,
-          y: 0,
-          skewX: 0,
-          scale: 1,
-          duration: fastMode ? 0.24 : 0.36,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility'
-        }
-      );
-    }
-
-    if (nextView === 'work') {
-      animateWorkRows(Array.from(workList.querySelectorAll('.work-row')), fastMode, fastMode ? 0.04 : 0.09);
-    }
-  }
+  animateViewEntrance(nextView, activeSection, fastMode, direction);
 
   if (!isInitial && !silentSfx) {
     playSfx('nav');
