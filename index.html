@@ -25,7 +25,7 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="projects.js" defer></script>
+  <script src="data.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body data-view="home">
@@ -45,8 +45,8 @@
     <header class="menu-col">
       <a class="brand-mark" href="#home" data-nav="home">
         <span class="brand-inner">
-          <span class="brand-name">Goh Wei Li</span>
-          <span class="brand-role">Game Design &amp; Code</span>
+          <span class="brand-name" id="brandName">Goh Wei Li</span>
+          <span class="brand-role" id="brandRole">Game Design &amp; Code</span>
         </span>
       </a>
 
@@ -78,25 +78,19 @@
       <section class="view active" id="view-home" aria-labelledby="homeHeading">
         <div class="home-stack">
           <div class="hero-block">
-            <h1 class="hero-name" id="homeHeading">Goh Wei Li</h1>
-            <p class="hero-role">Game Development &amp; Technology Student</p>
+            <h1 class="hero-name" id="homeHeading"></h1>
+            <p class="hero-role" id="homeRole"></p>
 
             <div class="hero-bio">
-              <p>
-                Year 2 student at Nanyang Polytechnic focused on game design and gameplay programming. I build gameplay systems, levels, and shaders, and worked on a Meta Quest VR title released on the Meta Store.
-              </p>
+              <p id="homeBio"></p>
             </div>
 
             <div class="action-row">
               <a class="game-btn primary" href="#work" data-nav="work"><span class="btn-label">View Work</span></a>
-              <a class="game-btn secondary" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer"><span class="btn-label">GitHub</span></a>
+              <a class="game-btn secondary" id="homeGithubBtn" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer"><span class="btn-label">GitHub</span></a>
             </div>
 
-            <ul class="achievements-line" aria-label="Highlights">
-              <li>Meta Quest Store Release</li>
-              <li>NYP Director's List (x2)</li>
-              <li>ITE Top Student</li>
-            </ul>
+            <ul class="achievements-line" id="achievementsList" aria-label="Highlights"></ul>
           </div>
 
           <div class="featured-wrap" aria-label="Featured projects">
@@ -114,13 +108,7 @@
             <p class="panel-note"><span id="workCount">9</span> projects &middot; Select for full breakdown</p>
           </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter projects by category" id="filterBar">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span class="btn-label">All</span></button>
-            <button type="button" class="filter-btn" data-filter="gameplay" aria-pressed="false"><span class="btn-label">Gameplay</span></button>
-            <button type="button" class="filter-btn" data-filter="vr" aria-pressed="false"><span class="btn-label">VR</span></button>
-            <button type="button" class="filter-btn" data-filter="shaders-cpp" aria-pressed="false"><span class="btn-label">Shaders &amp; C++</span></button>
-            <button type="button" class="filter-btn" data-filter="level-design" aria-pressed="false"><span class="btn-label">Level Design</span></button>
-          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category" id="filterBar"></div>
 
           <div class="work-list" id="workList"></div>
           <p class="empty-state" id="workEmpty" hidden>No projects match this filter right now. Select All to view the full list.</p>
@@ -132,89 +120,18 @@
         <div class="panel-sharp panel-about">
           <div class="panel-tab-row">
             <h2 class="panel-tab" id="aboutHeading"><span class="tab-label">About</span></h2>
-            <a class="game-btn small primary" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer"><span class="btn-label">Resume PDF</span></a>
+            <a class="game-btn small primary" id="aboutResumeBtn" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer"><span class="btn-label">Resume PDF</span></a>
           </div>
 
-          <p class="about-lead">
-            I focus on game design and gameplay programming, with attention to game feel and how players read and interact with systems. Former ITE Top Student, now studying at Nanyang Polytechnic.
-          </p>
+          <p class="about-lead" id="aboutLead"></p>
 
           <div class="about-sheet">
             <div class="about-block">
               <div class="section-kicker">Education &amp; Experience</div>
-              <div class="timeline">
-                <article class="tl-item tl-current">
-                  <div class="tl-year">2025 - 2028</div>
-                  <h3 class="tl-title">Nanyang Polytechnic, Diploma in Game Development &amp; Technology</h3>
-                  <p class="tl-desc">Cumulative GPA 3.88. Director's List for Sem 2 2025/26 and Sem 1 2026/27.</p>
-                  <p class="tl-distinctions">
-                    6 Distinctions: DX1135 Game Project Management, DX1137 CG Simulation Project, DX1226 2D Game Engine Application, DX1227 Gameplay Programming, DX1228 Game Physics Programming, DX1231 2D Game Project.
-                  </p>
-                </article>
-
-                <article class="tl-item">
-                  <div class="tl-year">2023 - 2024</div>
-                  <h3 class="tl-title">Vthere Studios, Game Developer Intern</h3>
-                  <p class="tl-desc">
-                    Worked on <em>The Mysterious Case of the Stolen Artefact</em> (Meta Quest). Coded core VR interactions and NPC systems in Unity using Agile and Plastic SCM, integrated rigged 3D characters and baked lighting with artists, and optimised scenes for Meta Quest 3.
-                  </p>
-                </article>
-
-                <article class="tl-item">
-                  <div class="tl-year">2022 - 2025</div>
-                  <h3 class="tl-title">ITE College Central, Higher Nitec in Immersive Applications &amp; Game</h3>
-                  <p class="tl-desc">GPA 3.9. Fast-tracked in 2.5 years and graduated as Top Student of the Course.</p>
-                </article>
-
-                <article class="tl-item">
-                  <div class="tl-year">2023</div>
-                  <h3 class="tl-title">Google IT Support Certificate</h3>
-                  <p class="tl-desc">Coursera certification covering networking, systems administration, and troubleshooting.</p>
-                </article>
-              </div>
+              <div class="timeline" id="aboutTimeline"></div>
             </div>
 
-            <aside class="skills-col" aria-label="Skills">
-              <div class="section-kicker">Core Stack</div>
-              <div class="skill-group">
-                <h3>Engines &amp; Graphics</h3>
-                <ul class="skill-tags">
-                  <li>Unity 6</li>
-                  <li>URP</li>
-                  <li>Unreal Engine 5</li>
-                  <li>OpenGL</li>
-                  <li>HLSL / ShaderLab</li>
-                  <li>Blender</li>
-                </ul>
-              </div>
-              <div class="skill-group">
-                <h3>Programming</h3>
-                <ul class="skill-tags">
-                  <li>C#</li>
-                  <li>C++</li>
-                  <li>Kotlin</li>
-                  <li>Jetpack Compose</li>
-                  <li>Python</li>
-                  <li>Lua</li>
-                  <li>HTML / CSS / JS</li>
-                  <li>SQL</li>
-                  <li>Winsock / TCP</li>
-                </ul>
-              </div>
-              <div class="skill-group">
-                <h3>Design &amp; Workflow</h3>
-                <ul class="skill-tags">
-                  <li>Game Design</li>
-                  <li>Level Design</li>
-                  <li>Blockout</li>
-                  <li>GDD</li>
-                  <li>Git</li>
-                  <li>Plastic SCM</li>
-                  <li>Agile / Trello</li>
-                  <li>Audacity</li>
-                </ul>
-              </div>
-            </aside>
+            <aside class="skills-col" id="aboutSkills" aria-label="Skills"></aside>
           </div>
         </div>
       </section>
@@ -224,40 +141,22 @@
         <div class="panel-sharp panel-contact">
           <div class="panel-tab-row">
             <h2 class="panel-tab" id="contactHeading"><span class="tab-label">Contact</span></h2>
-            <p class="panel-note">Yishun, Singapore &middot; <span id="sgtClock">SGT</span></p>
+            <p class="panel-note"><span id="contactLocation"></span> &middot; <span id="sgtClock">SGT</span></p>
           </div>
 
           <div class="contact-status">
             <span class="status-dot" aria-hidden="true"></span>
-            <p class="contact-lead">
-              Open to game design and programming internships, team collaborations, and game jams.
-            </p>
+            <p class="contact-lead" id="contactLead"></p>
           </div>
 
           <div class="contact-section">
             <div class="section-kicker">Direct Channels</div>
-            <div class="contact-rows">
-              <div class="contact-row">
-                <span class="contact-label">Email</span>
-                <a class="contact-value" href="mailto:gohweili280@gmail.com">gohweili280@gmail.com</a>
-                <button type="button" class="copy-btn" data-copy="gohweili280@gmail.com" data-label="Email"><span class="btn-label">Copy</span></button>
-              </div>
-
-              <div class="contact-row">
-                <span class="contact-label">Phone</span>
-                <a class="contact-value" href="tel:+6588895562">+65 8889 5562</a>
-                <button type="button" class="copy-btn" data-copy="+65 8889 5562" data-label="Phone"><span class="btn-label">Copy</span></button>
-              </div>
-            </div>
+            <div class="contact-rows" id="contactRows"></div>
           </div>
 
           <div class="contact-links">
             <div class="section-kicker">Profiles &amp; Resume</div>
-            <div class="action-row">
-              <a class="game-btn primary" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer"><span class="btn-label">GitHub</span></a>
-              <a class="game-btn secondary" href="https://www.linkedin.com/in/wei-li-goh-598117271/" target="_blank" rel="noopener noreferrer"><span class="btn-label">LinkedIn</span></a>
-              <a class="game-btn secondary" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer"><span class="btn-label">Resume PDF</span></a>
-            </div>
+            <div class="action-row" id="contactActions"></div>
           </div>
         </div>
       </section>

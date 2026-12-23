@@ -1,6 +1,12 @@
 // portfolio navigation spam proof gsap motion open stage svgs image tiles and modal
 
 const VALID_VIEWS = ['home', 'work', 'about', 'contact'];
+const DATA = window.PORTFOLIO_DATA || {};
+const PROFILE = DATA.profile || {};
+const CONTACT = DATA.contact || {};
+const ABOUT = DATA.about || {};
+const FILTERS = DATA.filters || [];
+const ALL_PROJECTS = DATA.projects || [];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const supportsHover = window.matchMedia('(hover: hover)');
 const hasGsap = typeof window.gsap !== 'undefined';
@@ -15,8 +21,23 @@ let hasTiltSensor = false;
 
 const bgShapes = document.getElementById('bgShapes');
 const bgUwShapes = document.getElementById('bgUwShapes');
+const brandName = document.getElementById('brandName');
+const brandRole = document.getElementById('brandRole');
+const homeHeading = document.getElementById('homeHeading');
+const homeRole = document.getElementById('homeRole');
+const homeBio = document.getElementById('homeBio');
+const homeGithubBtn = document.getElementById('homeGithubBtn');
+const achievementsList = document.getElementById('achievementsList');
 const featuredStrip = document.getElementById('featuredStrip');
 const workCount = document.getElementById('workCount');
+const aboutLead = document.getElementById('aboutLead');
+const aboutResumeBtn = document.getElementById('aboutResumeBtn');
+const aboutTimeline = document.getElementById('aboutTimeline');
+const aboutSkills = document.getElementById('aboutSkills');
+const contactLocation = document.getElementById('contactLocation');
+const contactLead = document.getElementById('contactLead');
+const contactRows = document.getElementById('contactRows');
+const contactActions = document.getElementById('contactActions');
 const sgtClock = document.getElementById('sgtClock');
 const sideNav = document.querySelector('.side-nav');
 const brandMark = document.querySelector('.brand-mark');
@@ -509,22 +530,24 @@ function animateMenuMood(view, isInitial) {
   }
 }
 
-// keep live singapore time updated on the contact view
+// keep live local time updated on the contact view
 function updateSgtClock() {
   if (!sgtClock) {
     return;
   }
+  const tz = PROFILE.timezone || 'Asia/Singapore';
+  const label = PROFILE.timezoneLabel || 'SGT';
   try {
     const formatter = new Intl.DateTimeFormat('en-SG', {
-      timeZone: 'Asia/Singapore',
+      timeZone: tz,
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
       hour12: true
     });
-    sgtClock.textContent = formatter.format(new Date()) + ' SGT';
+    sgtClock.textContent = formatter.format(new Date()) + ' ' + label;
   } catch (err) {
-    sgtClock.textContent = 'UTC+8';
+    sgtClock.textContent = label;
   }
 }
 
@@ -648,6 +671,225 @@ function switchView(nextView, isInitial) {
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
+// return only projects that are not hidden
+function getVisibleProjects() {
+  return ALL_PROJECTS.filter(function (project) {
+    return project.visible !== false;
+  });
+}
+
+// render profile info on the sidebar and home view from data file
+function renderProfileAndHome() {
+  if (PROFILE.pageTitle) {
+    document.title = PROFILE.pageTitle;
+  }
+  if (brandName && PROFILE.name) {
+    brandName.textContent = PROFILE.name;
+  }
+  if (brandRole && PROFILE.brandRole) {
+    brandRole.textContent = PROFILE.brandRole;
+  }
+  if (homeHeading && PROFILE.name) {
+    homeHeading.textContent = PROFILE.name;
+  }
+  if (homeRole && PROFILE.role) {
+    homeRole.textContent = PROFILE.role;
+  }
+  if (homeBio && PROFILE.bio) {
+    homeBio.textContent = PROFILE.bio;
+  }
+  if (homeGithubBtn && CONTACT.github) {
+    homeGithubBtn.href = CONTACT.github;
+  }
+  if (achievementsList) {
+    achievementsList.innerHTML = '';
+    (PROFILE.achievements || []).forEach(function (item) {
+      const li = document.createElement('li');
+      li.textContent = item;
+      achievementsList.appendChild(li);
+    });
+  }
+}
+
+// render category filter buttons from data file
+function renderFilters() {
+  if (!filterBar) {
+    return;
+  }
+  filterBar.innerHTML = '';
+  FILTERS.forEach(function (item) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-btn' + (item.id === currentFilter ? ' active' : '');
+    btn.dataset.filter = item.id;
+    btn.setAttribute('aria-pressed', item.id === currentFilter ? 'true' : 'false');
+    const span = document.createElement('span');
+    span.className = 'btn-label';
+    span.textContent = item.label;
+    btn.appendChild(span);
+    filterBar.appendChild(btn);
+  });
+}
+
+// render about timeline rail and skill tags from data file
+function renderAbout() {
+  if (aboutLead && PROFILE.aboutLead) {
+    aboutLead.textContent = PROFILE.aboutLead;
+  }
+  if (aboutResumeBtn && CONTACT.resumePdf) {
+    aboutResumeBtn.href = CONTACT.resumePdf;
+  }
+
+  if (aboutTimeline) {
+    aboutTimeline.innerHTML = '';
+    (ABOUT.timeline || []).forEach(function (entry) {
+      if (entry.visible === false) {
+        return;
+      }
+      const article = document.createElement('article');
+      article.className = 'tl-item' + (entry.current ? ' tl-current' : '');
+
+      const year = document.createElement('div');
+      year.className = 'tl-year';
+      year.textContent = entry.year || '';
+
+      const title = document.createElement('h3');
+      title.className = 'tl-title';
+      title.textContent = entry.title || '';
+
+      const desc = document.createElement('p');
+      desc.className = 'tl-desc';
+      desc.textContent = entry.description || '';
+
+      article.appendChild(year);
+      article.appendChild(title);
+      article.appendChild(desc);
+
+      if (entry.distinctions) {
+        const dist = document.createElement('p');
+        dist.className = 'tl-distinctions';
+        dist.textContent = entry.distinctions;
+        article.appendChild(dist);
+      }
+
+      aboutTimeline.appendChild(article);
+    });
+  }
+
+  if (aboutSkills) {
+    aboutSkills.innerHTML = '';
+    const kicker = document.createElement('div');
+    kicker.className = 'section-kicker';
+    kicker.textContent = 'Core Stack';
+    aboutSkills.appendChild(kicker);
+
+    (ABOUT.skills || []).forEach(function (skillGroup) {
+      if (skillGroup.visible === false) {
+        return;
+      }
+      const box = document.createElement('div');
+      box.className = 'skill-group';
+
+      const heading = document.createElement('h3');
+      heading.textContent = skillGroup.group || '';
+      box.appendChild(heading);
+
+      const list = document.createElement('ul');
+      list.className = 'skill-tags';
+      (skillGroup.items || []).forEach(function (tag) {
+        const li = document.createElement('li');
+        li.textContent = tag;
+        list.appendChild(li);
+      });
+
+      box.appendChild(list);
+      aboutSkills.appendChild(box);
+    });
+  }
+}
+
+// render contact details copy rows and profile links from data file
+function renderContact() {
+  if (contactLocation && PROFILE.location) {
+    contactLocation.textContent = PROFILE.location;
+  }
+  if (contactLead && PROFILE.availability) {
+    contactLead.textContent = PROFILE.availability;
+  }
+
+  if (contactRows) {
+    contactRows.innerHTML = '';
+    const channels = [];
+    if (CONTACT.email) {
+      channels.push({ label: 'Email', value: CONTACT.email, href: 'mailto:' + CONTACT.email });
+    }
+    if (CONTACT.phone) {
+      const cleanPhone = CONTACT.phone.replace(/\s+/g, '');
+      channels.push({ label: 'Phone', value: CONTACT.phone, href: 'tel:' + cleanPhone });
+    }
+
+    channels.forEach(function (ch) {
+      const row = document.createElement('div');
+      row.className = 'contact-row';
+
+      const label = document.createElement('span');
+      label.className = 'contact-label';
+      label.textContent = ch.label;
+
+      const link = document.createElement('a');
+      link.className = 'contact-value';
+      link.href = ch.href;
+      link.textContent = ch.value;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.dataset.copy = ch.value;
+      btn.dataset.label = ch.label;
+
+      const btnLabel = document.createElement('span');
+      btnLabel.className = 'btn-label';
+      btnLabel.textContent = 'Copy';
+      btn.appendChild(btnLabel);
+
+      btn.addEventListener('click', function () {
+        copyText(ch.value, ch.label);
+      });
+
+      row.appendChild(label);
+      row.appendChild(link);
+      row.appendChild(btn);
+      contactRows.appendChild(row);
+    });
+  }
+
+  if (contactActions) {
+    contactActions.innerHTML = '';
+    const links = [
+      { label: 'GitHub', url: CONTACT.github, primary: true },
+      { label: 'LinkedIn', url: CONTACT.linkedin, primary: false },
+      { label: 'Resume PDF', url: CONTACT.resumePdf, primary: false }
+    ];
+
+    links.forEach(function (item) {
+      if (!item.url) {
+        return;
+      }
+      const a = document.createElement('a');
+      a.className = 'game-btn ' + (item.primary ? 'primary' : 'secondary');
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      const span = document.createElement('span');
+      span.className = 'btn-label';
+      span.textContent = item.label;
+      a.appendChild(span);
+      contactActions.appendChild(a);
+    });
+  }
+}
+
 // render three image only featured project tiles with hover reveal
 function renderFeaturedStrip() {
   if (!featuredStrip) {
@@ -655,7 +897,7 @@ function renderFeaturedStrip() {
   }
   featuredStrip.innerHTML = '';
 
-  const featured = PROJECTS.filter(function (project) {
+  const featured = getVisibleProjects().filter(function (project) {
     return project.featured === true;
   }).slice(0, 3);
 
@@ -823,7 +1065,7 @@ function attachSubtleTilt(el, maxDeg, perspective) {
 function renderWorkList(animateRows) {
   workList.innerHTML = '';
 
-  const filtered = PROJECTS.filter(function (project) {
+  const filtered = getVisibleProjects().filter(function (project) {
     if (currentFilter === 'all') {
       return true;
     }
@@ -1090,13 +1332,6 @@ filterBar.addEventListener('click', function (event) {
   renderWorkList(true);
 });
 
-// wire contact copy buttons
-document.querySelectorAll('.copy-btn').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    copyText(btn.dataset.copy, btn.dataset.label || 'Copied');
-  });
-});
-
 // hide hover preview when pointer or focus leaves work list
 workList.addEventListener('mouseleave', hideWorkPreview);
 workList.addEventListener('focusout', function (event) {
@@ -1164,7 +1399,11 @@ window.addEventListener('resize', function () {
   animateMenuMood(currentView || 'home', true);
 });
 
-// initial page render
+// initial page render from single data file
+renderProfileAndHome();
+renderFilters();
+renderAbout();
+renderContact();
 updateSgtClock();
 setInterval(updateSgtClock, 1000);
 renderFeaturedStrip();
