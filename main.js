@@ -14,6 +14,10 @@ let toastTimer = null;
 const bgShapes = document.getElementById('bgShapes');
 const bgUwShapes = document.getElementById('bgUwShapes');
 const featuredStrip = document.getElementById('featuredStrip');
+const workNavCount = document.getElementById('workNavCount');
+const sgtClock = document.getElementById('sgtClock');
+const sideNav = document.querySelector('.side-nav');
+const brandMark = document.querySelector('.brand-mark');
 const workList = document.getElementById('workList');
 const workEmpty = document.getElementById('workEmpty');
 const filterBar = document.getElementById('filterBar');
@@ -465,6 +469,52 @@ function clearNavFocus() {
   }
 }
 
+// animate subtle per page left menu mood without moving the sidebar anchor
+function animateMenuMood(view, isInitial) {
+  if (!hasGsap || reducedMotion.matches || window.innerWidth <= 800) {
+    return;
+  }
+
+  const navAngles = { home: -3, work: -5.5, about: 0, contact: -1.5 };
+  const brandAngles = { home: -2, work: -3, about: 0, contact: 0 };
+  const dur = isInitial ? 0 : 0.36;
+
+  if (sideNav) {
+    gsap.to(sideNav, {
+      rotation: navAngles[view] !== undefined ? navAngles[view] : -3,
+      duration: dur,
+      ease: 'power2.out'
+    });
+  }
+
+  if (brandMark) {
+    gsap.to(brandMark, {
+      rotation: brandAngles[view] !== undefined ? brandAngles[view] : -2,
+      duration: dur,
+      ease: 'power2.out'
+    });
+  }
+}
+
+// keep live singapore time updated on the contact view
+function updateSgtClock() {
+  if (!sgtClock) {
+    return;
+  }
+  try {
+    const formatter = new Intl.DateTimeFormat('en-SG', {
+      timeZone: 'Asia/Singapore',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+    sgtClock.textContent = formatter.format(new Date()) + ' SGT';
+  } catch (err) {
+    sgtClock.textContent = 'UTC+8';
+  }
+}
+
 // run a fast one time opening entrance animation on initial page load
 function runOpeningEntrance(activeSection) {
   if (!hasGsap || reducedMotion.matches) {
@@ -547,6 +597,7 @@ function switchView(nextView, isInitial) {
   });
 
   transitionBgShapes(nextView, isInitial, seq, fastMode);
+  animateMenuMood(nextView, isInitial);
 
   if (isInitial) {
     runOpeningEntrance(activeSection);
@@ -625,6 +676,9 @@ function renderWorkList(animateRows) {
   });
 
   workEmpty.hidden = filtered.length > 0;
+  if (workNavCount) {
+    workNavCount.textContent = String(filtered.length);
+  }
 
   const createdRows = [];
   filtered.forEach(function (project) {
@@ -921,6 +975,8 @@ window.addEventListener('hashchange', function () {
 });
 
 // initial page render
+updateSgtClock();
+setInterval(updateSgtClock, 1000);
 renderFeaturedStrip();
 renderWorkList(false);
 switchView(getViewFromHash(), true);

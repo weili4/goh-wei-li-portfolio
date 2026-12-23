@@ -57,6 +57,7 @@
         </a>
         <a class="nav-item" href="#work" data-nav="work">
           <span class="nav-text">Work</span>
+          <span class="nav-count" id="workNavCount" aria-hidden="true">9</span>
           <span class="nav-key" aria-hidden="true">2</span>
         </a>
         <a class="nav-item" href="#about" data-nav="about">
@@ -127,7 +128,7 @@
         </div>
       </section>
 
-      <!-- about view with compact spacing to fit cleanly on standard laptop screens -->
+      <!-- about view with structured profile sheet splitting timeline and skills -->
       <section class="view" id="view-about" aria-labelledby="aboutHeading" hidden>
         <div class="panel-sharp panel-about">
           <div class="panel-tab-row">
@@ -139,60 +140,62 @@
             I focus on game design and gameplay programming, with attention to game feel and how players read and interact with systems. Former ITE Top Student, now studying at Nanyang Polytechnic.
           </p>
 
-          <div class="timeline">
-            <article class="tl-item">
-              <div class="tl-year">2025 - 2028</div>
-              <h3 class="tl-title">Nanyang Polytechnic, Diploma in Game Development &amp; Technology</h3>
-              <p class="tl-desc">Cumulative GPA 3.88. Director's List for Sem 2 2025/26 and Sem 1 2026/27.</p>
-              <p class="tl-distinctions">
-                6 Distinctions: DX1135 Game Project Management, DX1137 CG Simulation Project, DX1226 2D Game Engine Application, DX1227 Gameplay Programming, DX1228 Game Physics Programming, DX1231 2D Game Project.
-              </p>
-            </article>
+          <div class="about-sheet">
+            <div class="timeline">
+              <article class="tl-item">
+                <div class="tl-year">2025 - 2028</div>
+                <h3 class="tl-title">Nanyang Polytechnic, Diploma in Game Development &amp; Technology</h3>
+                <p class="tl-desc">Cumulative GPA 3.88. Director's List for Sem 2 2025/26 and Sem 1 2026/27.</p>
+                <p class="tl-distinctions">
+                  6 Distinctions: DX1135 Game Project Management, DX1137 CG Simulation Project, DX1226 2D Game Engine Application, DX1227 Gameplay Programming, DX1228 Game Physics Programming, DX1231 2D Game Project.
+                </p>
+              </article>
 
-            <article class="tl-item">
-              <div class="tl-year">2023 - 2024</div>
-              <h3 class="tl-title">Vthere Studios, Game Developer Intern</h3>
-              <p class="tl-desc">
-                Worked on <em>The Mysterious Case of the Stolen Artefact</em> (Meta Quest). Coded core VR interactions and NPC systems in Unity using Agile and Plastic SCM, integrated rigged 3D characters and baked lighting with artists, and optimised scenes for Meta Quest 3.
-              </p>
-            </article>
+              <article class="tl-item">
+                <div class="tl-year">2023 - 2024</div>
+                <h3 class="tl-title">Vthere Studios, Game Developer Intern</h3>
+                <p class="tl-desc">
+                  Worked on <em>The Mysterious Case of the Stolen Artefact</em> (Meta Quest). Coded core VR interactions and NPC systems in Unity using Agile and Plastic SCM, integrated rigged 3D characters and baked lighting with artists, and optimised scenes for Meta Quest 3.
+                </p>
+              </article>
 
-            <article class="tl-item">
-              <div class="tl-year">2022 - 2025</div>
-              <h3 class="tl-title">ITE College Central, Higher Nitec in Immersive Applications &amp; Game</h3>
-              <p class="tl-desc">GPA 3.9. Fast-tracked in 2.5 years and graduated as Top Student of the Course.</p>
-            </article>
+              <article class="tl-item">
+                <div class="tl-year">2022 - 2025</div>
+                <h3 class="tl-title">ITE College Central, Higher Nitec in Immersive Applications &amp; Game</h3>
+                <p class="tl-desc">GPA 3.9. Fast-tracked in 2.5 years and graduated as Top Student of the Course.</p>
+              </article>
 
-            <article class="tl-item">
-              <div class="tl-year">2023</div>
-              <h3 class="tl-title">Google IT Support Certificate</h3>
-              <p class="tl-desc">Coursera certification covering networking, systems administration, and troubleshooting.</p>
-            </article>
-          </div>
-
-          <div class="skills-grid">
-            <div class="skill-group">
-              <h3>Engines &amp; Graphics</h3>
-              <p>Unity 6, URP, Unreal Engine 5, OpenGL, HLSL / ShaderLab, Blender (basic)</p>
+              <article class="tl-item">
+                <div class="tl-year">2023</div>
+                <h3 class="tl-title">Google IT Support Certificate</h3>
+                <p class="tl-desc">Coursera certification covering networking, systems administration, and troubleshooting.</p>
+              </article>
             </div>
-            <div class="skill-group">
-              <h3>Programming</h3>
-              <p>C#, C++, Kotlin, Jetpack Compose, Python, Lua, HTML, CSS, JavaScript, SQL, Winsock / TCP</p>
-            </div>
-            <div class="skill-group">
-              <h3>Design &amp; Workflow</h3>
-              <p>Game &amp; Level Design, Blockout, GDD, Gamification, Git, Plastic SCM, Agile, Trello, Audacity</p>
-            </div>
+
+            <aside class="skills-col" aria-label="Skills">
+              <div class="skill-group">
+                <h3>Engines &amp; Graphics</h3>
+                <p>Unity 6, URP, Unreal Engine 5, OpenGL, HLSL / ShaderLab, Blender (basic)</p>
+              </div>
+              <div class="skill-group">
+                <h3>Programming</h3>
+                <p>C#, C++, Kotlin, Jetpack Compose, Python, Lua, HTML, CSS, JavaScript, SQL, Winsock / TCP</p>
+              </div>
+              <div class="skill-group">
+                <h3>Design &amp; Workflow</h3>
+                <p>Game &amp; Level Design, Blockout, GDD, Gamification, Git, Plastic SCM, Agile, Trello, Audacity</p>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      <!-- contact view centered vertically on desktop -->
+      <!-- contact view with friendlier rounded quick action layout and live singapore time -->
       <section class="view view-contact" id="view-contact" aria-labelledby="contactHeading" hidden>
         <div class="panel-sharp panel-contact">
           <div class="panel-tab-row">
             <h2 class="panel-tab" id="contactHeading"><span class="tab-label">Contact</span></h2>
-            <p class="panel-note">Yishun, Singapore (UTC+8)</p>
+            <p class="panel-note">Yishun, Singapore &middot; <span id="sgtClock">SGT</span></p>
           </div>
 
           <p class="contact-lead">
