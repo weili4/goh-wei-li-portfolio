@@ -13,7 +13,6 @@ window.PORTFOLIO_DATA = {
     pageTitle: 'Goh Wei Li | Game Design and Programming',
     bio: 'Year 2 student at Nanyang Polytechnic focused on game design and gameplay programming. I build gameplay systems, levels, and shaders, and worked on a Meta Quest VR title released on the Meta Store.',
     aboutLead: 'I focus on game design and gameplay programming, with attention to game feel and how players read and interact with systems. Former ITE Top Student, now studying at Nanyang Polytechnic.',
-    availability: 'Open to game design and programming internships, team collaborations, and game jams.',
     location: 'Yishun, Singapore',
     timezone: 'Asia/Singapore',
     timezoneLabel: 'SGT',

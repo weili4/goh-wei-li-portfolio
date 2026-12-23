@@ -1166,34 +1166,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   font-size: 0.86rem;
 }
 
-/* structured contact availability direct channels and links */
-.contact-status {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 16px;
-  margin-bottom: 22px;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.36);
-  border-radius: 10px;
-}
-
-.status-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #10b981;
-  margin-top: 6px;
-  flex-shrink: 0;
-}
-
-.contact-lead {
-  margin: 0;
-  font-size: 0.96rem;
-  color: var(--text-light);
-  line-height: 1.45;
-}
-
+/* structured contact direct channels and links */
 .contact-section {
   margin-bottom: 22px;
 }

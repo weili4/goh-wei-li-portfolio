@@ -35,7 +35,6 @@ const aboutResumeBtn = document.getElementById('aboutResumeBtn');
 const aboutTimeline = document.getElementById('aboutTimeline');
 const aboutSkills = document.getElementById('aboutSkills');
 const contactLocation = document.getElementById('contactLocation');
-const contactLead = document.getElementById('contactLead');
 const contactRows = document.getElementById('contactRows');
 const contactActions = document.getElementById('contactActions');
 const sgtClock = document.getElementById('sgtClock');
@@ -827,9 +826,6 @@ function renderAbout() {
 function renderContact() {
   if (contactLocation && PROFILE.location) {
     contactLocation.textContent = PROFILE.location;
-  }
-  if (contactLead && PROFILE.availability) {
-    contactLead.textContent = PROFILE.availability;
   }
 
   if (contactRows) {
