@@ -46,15 +46,18 @@ const sideNav = document.querySelector('.side-nav');
 const brandMark = document.querySelector('.brand-mark');
 const sfxToggle = document.getElementById('sfxToggle');
 
-// ui sound effects manager using files in assets sfx
+// ui sound effects manager using kenney interface sounds in assets sfx
 const SFX_FILES = {
-  hover: { src: 'assets/sfx/hover.mp3', volume: 0.16 },
-  nav: { src: 'assets/sfx/nav.mp3', volume: 0.34 },
-  click: { src: 'assets/sfx/click.mp3', volume: 0.28 },
-  open: { src: 'assets/sfx/open.mp3', volume: 0.34 },
-  close: { src: 'assets/sfx/close.mp3', volume: 0.3 },
-  flip: { src: 'assets/sfx/flip.mp3', volume: 0.28 },
-  copy: { src: 'assets/sfx/copy.mp3', volume: 0.34 }
+  hover: { src: 'assets/sfx/hover.ogg', volume: 0.48, pitchJitter: true },
+  nav: { src: 'assets/sfx/nav.ogg', volume: 0.72 },
+  click: { src: 'assets/sfx/click.ogg', volume: 0.65 },
+  confirm: { src: 'assets/sfx/confirm.ogg', volume: 0.68 },
+  open: { src: 'assets/sfx/open.ogg', volume: 0.72 },
+  close: { src: 'assets/sfx/close.ogg', volume: 0.68 },
+  lightboxOpen: { src: 'assets/sfx/lightbox-open.ogg', volume: 0.72 },
+  lightboxClose: { src: 'assets/sfx/lightbox-close.ogg', volume: 0.66 },
+  flip: { src: 'assets/sfx/flip.ogg', volume: 0.65 },
+  copy: { src: 'assets/sfx/copy.ogg', volume: 0.72 }
 };
 const sfxCache = {};
 let sfxEnabled = true;
@@ -78,14 +81,14 @@ function syncSfxToggleUi() {
   sfxToggle.setAttribute('aria-label', sfxEnabled ? 'Sound effects on' : 'Sound effects off');
 }
 
-// play a named ui sound effect safely
+// play a named ui sound effect safely with optional subtle pitch shift
 function playSfx(name) {
   if (!sfxEnabled || !SFX_FILES[name]) {
     return;
   }
   if (name === 'hover') {
     const now = Date.now();
-    if (now - lastHoverSfxAt < 70) {
+    if (now - lastHoverSfxAt < 65) {
       return;
     }
     lastHoverSfxAt = now;
@@ -101,6 +104,9 @@ function playSfx(name) {
   try {
     const clip = base.cloneNode();
     clip.volume = spec.volume;
+    if (spec.pitchJitter) {
+      clip.playbackRate = 0.95 + Math.random() * 0.11;
+    }
     const p = clip.play();
     if (p && typeof p.catch === 'function') {
       p.catch(function () {});
@@ -1361,7 +1367,7 @@ function openLightbox(item, triggerEl) {
   }
 
   mediaLightbox.hidden = false;
-  playSfx('open');
+  playSfx('lightboxOpen');
   if (hasGsap && !reducedMotion.matches && lightboxShell) {
     gsap.killTweensOf(lightboxShell);
     gsap.fromTo(
@@ -1381,7 +1387,7 @@ function closeLightbox() {
     return;
   }
   mediaLightbox.hidden = true;
-  playSfx('close');
+  playSfx('lightboxClose');
   if (lightboxStage) {
     lightboxStage.innerHTML = '';
   }
@@ -1643,6 +1649,22 @@ document.querySelectorAll('[data-nav]').forEach(function (link) {
       switchView(target, false);
     }
   });
+});
+
+// play hover ticks and confirm sounds across all buttons and links
+document.addEventListener('pointerover', function (event) {
+  const target = event.target.closest('.game-btn, .filter-btn, .sort-select, .copy-btn, .modal-nav-btn, .modal-mobile-btn, .modal-close, .modal-cta, .media-trigger, .lightbox-close, .sfx-toggle, .brand-mark');
+  if (!target || (event.relatedTarget && target.contains(event.relatedTarget))) {
+    return;
+  }
+  playSfx('hover');
+});
+
+document.addEventListener('click', function (event) {
+  const cta = event.target.closest('.game-btn, .modal-cta');
+  if (cta && !cta.hasAttribute('data-nav')) {
+    playSfx('confirm');
+  }
 });
 
 // wire sound effects toggle button beside the brand mark
