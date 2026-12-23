@@ -1,4 +1,4 @@
-// portfolio navigation spam proof gsap motion chromatic svgs featured strip and modal
+// portfolio navigation spam proof gsap motion open stage svgs image tiles and modal
 
 const VALID_VIEWS = ['home', 'work', 'about', 'contact'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -61,25 +61,23 @@ function cloverPaths(fill) {
   );
 }
 
-// return sharp overlapping chromatic and difference blend shapes for each view
+// place main shapes in the open right area and one smaller shape peeking past left panel edge
 function getShapeMarkup(view) {
   if (view === 'home') {
     return `
-      <svg class="float-shape blend-diff" data-arc="38" data-float="-14" data-spin="30" style="left:36%; top:5%; width:clamp(220px, 28vw, 350px); height:clamp(220px, 28vw, 350px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="30" style="right:4%; top:8%; width:clamp(200px, 24vw, 310px); height:clamp(200px, 24vw, 310px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-34" data-float="14" data-spin="-36" style="left:48%; top:34%; width:clamp(160px, 19vw, 230px); height:clamp(160px, 19vw, 230px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="-28" data-float="14" data-spin="-36" style="right:14%; top:34%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <circle cx="0" cy="0" r="88" fill="#ffffff"/>
         </g>
       </svg>
-      <svg class="float-shape" data-arc="26" data-float="-12" data-spin="26" style="left:16%; bottom:7%; width:clamp(130px, 15vw, 185px); height:clamp(130px, 15vw, 185px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="22" data-float="-10" data-spin="28" style="left:19%; bottom:8%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
-          <circle cx="-5" cy="-3" r="80" fill="none" stroke="#ff2d55" stroke-width="14"/>
-          <circle cx="5" cy="3" r="80" fill="none" stroke="#19e66b" stroke-width="14"/>
-          <circle cx="0" cy="0" r="80" fill="none" stroke="#ffffff" stroke-width="14"/>
+          <circle cx="0" cy="0" r="80" fill="none" stroke="#ffffff" stroke-width="16"/>
         </g>
       </svg>
     `;
@@ -87,20 +85,18 @@ function getShapeMarkup(view) {
 
   if (view === 'work') {
     return `
-      <svg class="float-shape blend-diff" data-arc="40" data-float="-14" data-spin="34" style="left:44%; top:5%; width:clamp(230px, 28vw, 340px); height:clamp(230px, 28vw, 340px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="36" data-float="-14" data-spin="34" style="right:3%; top:10%; width:clamp(190px, 22vw, 290px); height:clamp(190px, 22vw, 290px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="${starPoints(5, 106, 44)}"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-34" data-float="14" data-spin="-40" style="left:33%; top:34%; width:clamp(170px, 20vw, 250px); height:clamp(170px, 20vw, 250px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="-30" data-float="14" data-spin="-40" style="right:8%; bottom:12%; width:clamp(145px, 17vw, 215px); height:clamp(145px, 17vw, 215px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="${polyPoints(8, 92)}"/>
         </g>
       </svg>
-      <svg class="float-shape" data-arc="26" data-float="-12" data-spin="28" style="left:15%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="26" style="left:18%; bottom:10%; width:clamp(96px, 11vw, 138px); height:clamp(96px, 11vw, 138px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
-          <polygon fill="#ff2d55" transform="translate(-5,-3)" points="${starPoints(5, 92, 38)}"/>
-          <polygon fill="#19e66b" transform="translate(5,3)" points="${starPoints(5, 92, 38)}"/>
           <polygon fill="#ffffff" points="${starPoints(5, 92, 38)}"/>
         </g>
       </svg>
@@ -109,40 +105,36 @@ function getShapeMarkup(view) {
 
   if (view === 'about') {
     return `
-      <svg class="float-shape blend-diff" data-arc="38" data-float="-14" data-spin="0" style="left:28%; top:8%; width:clamp(240px, 32vw, 380px); height:clamp(150px, 20vw, 240px);" viewBox="0 0 380 240">
+      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="0" style="right:3%; top:14%; width:clamp(200px, 24vw, 310px); height:clamp(125px, 15vw, 195px);" viewBox="0 0 380 240">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="64,18 324,18 362,222 18,222"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-32" data-float="14" data-spin="0" style="left:42%; top:32%; width:clamp(190px, 24vw, 290px); height:clamp(120px, 15vw, 180px);" viewBox="0 0 280 180">
+      <svg class="float-shape blend-diff" data-arc="-28" data-float="14" data-spin="0" style="right:8%; bottom:14%; width:clamp(160px, 19vw, 240px); height:clamp(100px, 12vw, 150px);" viewBox="0 0 280 180">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
         </g>
       </svg>
-      <svg class="float-shape" data-arc="24" data-float="-10" data-spin="0" style="left:13%; bottom:8%; width:clamp(160px, 18vw, 220px); height:clamp(100px, 12vw, 140px);" viewBox="0 0 240 150">
+      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="0" style="left:18%; bottom:10%; width:clamp(120px, 13vw, 165px); height:clamp(76px, 9vw, 105px);" viewBox="0 0 240 150">
         <g class="shape-inner">
-          <polygon fill="#ff2d55" transform="translate(-5,-3)" points="34,16 206,16 226,134 14,134"/>
-          <polygon fill="#19e66b" transform="translate(5,3)" points="34,16 206,16 226,134 14,134"/>
-          <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
+          <polygon fill="none" stroke="#ffffff" stroke-width="14" points="34,16 206,16 226,134 14,134"/>
         </g>
       </svg>
     `;
   }
 
   return `
-    <svg class="float-shape" data-arc="38" data-float="-14" data-spin="32" style="left:38%; top:8%; width:clamp(210px, 26vw, 320px); height:clamp(210px, 26vw, 320px);" viewBox="-130 -130 260 260">
+    <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="32" style="right:4%; top:12%; width:clamp(190px, 22vw, 285px); height:clamp(190px, 22vw, 285px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
-        <g transform="translate(-5,-3)">${cloverPaths('#ff2d55')}</g>
-        <g transform="translate(5,3)">${cloverPaths('#19e66b')}</g>
-        <g>${cloverPaths('#ffffff')}</g>
+        ${cloverPaths('#ffffff')}
       </g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="-34" data-float="14" data-spin="-38" style="left:50%; top:34%; width:clamp(165px, 20vw, 240px); height:clamp(165px, 20vw, 240px);" viewBox="-130 -130 260 260">
+    <svg class="float-shape blend-diff" data-arc="-30" data-float="14" data-spin="-38" style="right:10%; bottom:12%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
         <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
       </g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="24" data-float="-10" data-spin="42" style="left:16%; bottom:8%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
+    <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="42" style="left:18%; bottom:10%; width:clamp(96px, 11vw, 140px); height:clamp(96px, 11vw, 140px);" viewBox="-120 -120 240 240">
       <g class="shape-inner">
         ${cloverPaths('#ffffff')}
       </g>
@@ -196,8 +188,8 @@ function transitionBgShapes(nextView, isInitial, seq, fastMode) {
   });
 
   const activeShapes = Array.from(bgShapes.querySelectorAll('.float-shape'));
-  const exitDur = fastMode ? 0.22 : 0.56;
-  const enterDur = fastMode ? 0.44 : 0.78;
+  const exitDur = fastMode ? 0.2 : 0.54;
+  const enterDur = fastMode ? 0.42 : 0.76;
   const enterDelayBase = fastMode ? 0.02 : 0.05;
 
   if (!isInitial && activeShapes.length > 0) {
@@ -209,7 +201,7 @@ function transitionBgShapes(nextView, isInitial, seq, fastMode) {
       }
       gsap.killTweensOf(el);
 
-      const arc = parseFloat(el.dataset.arc || '30');
+      const arc = parseFloat(el.dataset.arc || '28');
       gsap.to(el, {
         y: '108vh',
         rotation: arc > 0 ? 16 : -16,
@@ -267,7 +259,7 @@ function transitionBgShapes(nextView, isInitial, seq, fastMode) {
       return;
     }
 
-    const arc = parseFloat(svg.dataset.arc || '30');
+    const arc = parseFloat(svg.dataset.arc || '28');
     gsap.set(svg, {
       x: -arc,
       y: '-92vh',
@@ -308,7 +300,7 @@ function getViewFromHash() {
   return VALID_VIEWS.includes(clean) ? clean : 'home';
 }
 
-// switch view with cel shaded skew stack transition and spam safe acceleration
+// switch view with cel shaded stack snap and spam safe acceleration
 function switchView(nextView, isInitial) {
   if (!VALID_VIEWS.includes(nextView)) {
     nextView = 'home';
@@ -350,15 +342,15 @@ function switchView(nextView, isInitial) {
   transitionBgShapes(nextView, isInitial, seq, fastMode);
 
   if (activeSection && hasGsap && !reducedMotion.matches) {
-    const panel = activeSection.querySelector('.panel-sharp, .home-grid');
+    const panel = activeSection.querySelector('.panel-sharp, .home-stack');
     if (panel) {
       gsap.killTweensOf(panel);
       gsap.fromTo(
         panel,
         {
           autoAlpha: 0,
-          x: fastMode ? 24 : 44,
-          y: fastMode ? 10 : 18,
+          x: fastMode ? 22 : 40,
+          y: fastMode ? 10 : 16,
           skewX: fastMode ? -3 : -5,
           scale: 0.97
         },
@@ -368,7 +360,7 @@ function switchView(nextView, isInitial) {
           y: 0,
           skewX: 0,
           scale: 1,
-          duration: fastMode ? 0.24 : 0.38,
+          duration: fastMode ? 0.24 : 0.36,
           ease: 'power3.out',
           clearProps: 'transform,opacity'
         }
@@ -381,7 +373,7 @@ function switchView(nextView, isInitial) {
   }
 }
 
-// render three featured project preview cards on home
+// render three image only featured project tiles with hover reveal
 function renderFeaturedStrip() {
   if (!featuredStrip) {
     return;
@@ -393,20 +385,21 @@ function renderFeaturedStrip() {
   }).slice(0, 3);
 
   featured.forEach(function (project) {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'featured-card';
-    card.innerHTML = `
-      <img class="featured-thumb" src="${project.thumb || ''}" alt="${project.title} preview" width="112" height="63">
-      <div class="featured-meta">
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'featured-tile';
+    tile.setAttribute('aria-label', project.title + ' ' + (project.featuredTag || project.status));
+    tile.innerHTML = `
+      <img class="featured-thumb" src="${project.thumb || ''}" alt="${project.title} preview" width="320" height="180">
+      <span class="featured-overlay">
         <span class="featured-tag">${project.featuredTag || project.status}</span>
-        <div class="featured-title">${project.title}</div>
-      </div>
+        <span class="featured-title">${project.title}</span>
+      </span>
     `;
-    card.addEventListener('click', function () {
-      openModal(project, card);
+    tile.addEventListener('click', function () {
+      openModal(project, tile);
     });
-    featuredStrip.appendChild(card);
+    featuredStrip.appendChild(tile);
   });
 }
 

@@ -41,13 +41,17 @@
 
 Every foreground/background pair is checked against WCAG 2.x AA (4.5:1 normal text, 3.0:1 large text & UI boundaries).
 
-### Per-View Background Planes
-| View | `--bg-a` (Primary Base) | `--bg-b` (Diagonal Plane) | `--accent` (Key Moment Only) |
+### Per-View Background Planes (Dark Base + Crisp White Ink + 1 Main Accent)
+| View | `--bg-a` (Dark Base) | `--bg-b` (Single Main Accent Plane) | `--accent` (Key Highlight) |
 | :--- | :--- | :--- | :--- |
-| `#home` | `#12101a` (Deep Ink) | `#f4c418` (Signal Gold) | `#ff2d6f` (Magenta) |
-| `#work` | `#0d0e14` (Charcoal) | `#e63946` (Crimson) | `#f4c418` (Signal Gold) |
-| `#about` | `#0c2685` (Royal Cobalt) | `#08b2ff` (Electric Cyan) | `#f4c418` (Signal Gold) |
-| `#contact` | `#170f2e` (Deep Indigo) | `#10b981` (Emerald) | `#f4c418` (Signal Gold) |
+| `#home` | `#12101a` (Deep Ink) | `#f4c418` (Signal Gold) | `#f4c418` |
+| `#work` | `#0d0e14` (Charcoal) | `#e63946` (Crimson) | `#f4c418` |
+| `#about` | `#0c247a` (Royal Cobalt) | `#08b2ff` (Electric Cyan) | `#f4c418` |
+| `#contact` | `#170f2e` (Deep Indigo) | `#10b981` (Emerald) | `#f4c418` |
+
+- Chromatic green/pink offset borders are reserved **strictly for the active left-side menu tab** and tiny hover accents — never on large content panels, the bio box, or the main headline.
+- Background halftone dots and diagonal hatching stay subtle (low opacity) so text stays calm and effortless to read.
+- `html` uses `overflow-y: scroll; scrollbar-gutter: stable;` with a locked `280px` desktop sidebar column so the left menu never shifts horizontally when switching between short and tall views.
 
 ### Foreground Surfaces & Verified Ratios
 - **Primary dark content panel (`rgba(17, 14, 23, 0.94)` over `#110e17`):**

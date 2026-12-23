@@ -31,17 +31,15 @@
 <body data-view="home">
   <a class="skip-link" href="#mainContent">Skip to content</a>
 
-  <!-- background stage keeps diagonal bands animated textures and shapes in one stacking context -->
+  <!-- background stage keeps diagonal plane subtle textures and shapes in one stacking context -->
   <div class="bg-stage" aria-hidden="true">
     <div class="bg-plane" id="bgPlane"></div>
-    <div class="bg-band" id="bgBand"></div>
-    <div class="bg-slash"></div>
     <div class="bg-halftone"></div>
     <div class="bg-hatch"></div>
     <div class="bg-shapes" id="bgShapes"></div>
   </div>
 
-  <!-- asymmetrical shell with sticky centered desktop sidebar and mobile top bar -->
+  <!-- asymmetrical shell with locked sticky desktop sidebar and mobile top bar -->
   <div class="shell">
     <header class="menu-col">
       <a class="brand-mark" href="#home" data-nav="home">
@@ -73,11 +71,11 @@
       <div class="menu-spacer" aria-hidden="true"></div>
     </header>
 
-    <!-- right side content intersecting the diagonal seam -->
+    <!-- right side content area -->
     <main class="content-col" id="mainContent" tabindex="-1">
-      <!-- home view with hero bio achievements and three featured projects -->
+      <!-- home view with clean aligned hero dark achievements strip and image only featured tiles -->
       <section class="view active" id="view-home" aria-labelledby="homeHeading">
-        <div class="home-grid">
+        <div class="home-stack">
           <div class="hero-block">
             <h1 class="hero-name" id="homeHeading">Goh Wei Li</h1>
             <p class="hero-role">Game Development &amp; Technology Student</p>
@@ -100,14 +98,14 @@
             </ul>
           </div>
 
-          <div class="featured-col" aria-label="Featured projects">
+          <div class="featured-wrap" aria-label="Featured projects">
             <div class="featured-head">Featured Projects</div>
             <div class="featured-strip" id="featuredStrip"></div>
           </div>
         </div>
       </section>
 
-      <!-- work view with sharp cel shaded window filters and stable height project list -->
+      <!-- work view with sharp window filters and stable height project list -->
       <section class="view" id="view-work" aria-labelledby="workHeading" hidden>
         <div class="panel-sharp panel-work">
           <div class="panel-tab-row">
@@ -128,9 +126,9 @@
         </div>
       </section>
 
-      <!-- about view with sharp cel shaded window timeline distinctions skills and resume link -->
+      <!-- about view with compact spacing to fit cleanly on standard laptop screens -->
       <section class="view" id="view-about" aria-labelledby="aboutHeading" hidden>
-        <div class="panel-sharp">
+        <div class="panel-sharp panel-about">
           <div class="panel-tab-row">
             <h2 class="panel-tab" id="aboutHeading"><span class="tab-label">About</span></h2>
             <a class="game-btn small primary" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer"><span class="btn-label">Resume PDF</span></a>
@@ -188,9 +186,9 @@
         </div>
       </section>
 
-      <!-- contact view with sharp cel shaded window email phone and social links -->
-      <section class="view" id="view-contact" aria-labelledby="contactHeading" hidden>
-        <div class="panel-sharp">
+      <!-- contact view centered vertically on desktop -->
+      <section class="view view-contact" id="view-contact" aria-labelledby="contactHeading" hidden>
+        <div class="panel-sharp panel-contact">
           <div class="panel-tab-row">
             <h2 class="panel-tab" id="contactHeading"><span class="tab-label">Contact</span></h2>
             <p class="panel-note">Yishun, Singapore (UTC+8)</p>
@@ -224,7 +222,7 @@
     </main>
   </div>
 
-  <!-- sharp cel shaded case study modal dialog -->
+  <!-- sharp case study modal dialog -->
   <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card" id="modalCard">
       <div class="modal-head">
