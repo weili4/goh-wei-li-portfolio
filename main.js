@@ -1856,7 +1856,7 @@ function populateModalContent(project) {
 
   modalBody.innerHTML = `
     <div class="modal-meta">
-      <div class="meta-cell"><span>Role</span><strong>${project.role}</strong></div>
+      <div class="meta-cell"><span>Team</span><strong>${project.team || project.role || ''}</strong></div>
       <div class="meta-cell"><span>Stack</span><strong>${project.stack}</strong></div>
       <div class="meta-cell"><span>Year</span><strong>${project.year}</strong></div>
     </div>
