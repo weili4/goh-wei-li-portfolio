@@ -2704,6 +2704,20 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   }
 }
 
+/* stop skewed light backgrounds from bleeding a 1px fringe past dark borders */
+.brand-mark,
+.nav-item::before,
+.game-btn,
+.filter-btn,
+.copy-btn,
+.modal-nav-btn,
+.modal-close,
+.modal-cta,
+.lightbox-nav-btn,
+.media-play-icon {
+  background-clip: padding-box;
+}
+
 /* reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,

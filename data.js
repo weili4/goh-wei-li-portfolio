@@ -157,10 +157,10 @@ window.PORTFOLIO_DATA = {
         url: 'https://github.com/NYPCloudComputingGame/NYPCloudComputingGame'
       },
       media: [
-        { type: 'image', src: 'assets/media/cloud-1.png', caption: 'Gameplay view' },
+        { type: 'image', src: 'assets/media/cloud-1.png', caption: 'Main menu screen' },
         { type: 'image', src: 'assets/media/cloud-2.png', caption: 'Dialogue and character portrait' },
-        { type: 'image', src: 'assets/media/cloud-3.png', caption: 'Cut the Wires Bezier minigame' },
-        { type: 'image', src: 'assets/media/cloud-4.png', caption: 'World area and minimap' }
+        { type: 'image', src: 'assets/media/cloud-3.png', caption: 'Main scene' },
+        { type: 'image', src: 'assets/media/cloud-4.png', caption: 'Cut the Wires minigame' }
       ]
     },
     {
@@ -174,7 +174,7 @@ window.PORTFOLIO_DATA = {
       thumb: 'assets/media/2d-wiu-1.png',
       categories: ['gameplay'],
       status: 'Public Repo',
-      title: '2D Game Project (DX1231)',
+      title: '2D Game Project',
       summary: 'Team 2D platformer in Unity where you switch between characters with different abilities.',
       role: 'Gameplay & Systems Programmer',
       stack: 'Unity 6, C#, ShaderLab, Audacity',
@@ -186,16 +186,16 @@ window.PORTFOLIO_DATA = {
         'SpriteHitFlash.shader for hit feedback and audio mixing in Audacity',
         'Game trailer edited in Premiere Pro'
       ],
-      notBuilt: 'Team coursework project for DX1231. Other gameplay modules, levels, and art were made by my teammates.',
+      notBuilt: 'Team coursework project. I did not make the inventory system, pickups, or the boss, and I did not make each character ability itself, only the ability system. Other gameplay modules, levels, and art were made by my teammates.',
       link: {
         label: 'GitHub Repository',
         url: 'https://github.com/weili4/BOOM_TEAM_3_UNITY_WIU'
       },
       media: [
         { type: 'youtube', src: 'https://www.youtube.com/embed/oPE5fhjjo04', caption: 'Game trailer' },
-        { type: 'image', src: 'assets/media/2d-wiu-1.png', caption: 'Platformer gameplay' },
-        { type: 'image', src: 'assets/media/2d-wiu-2.png', caption: 'Character abilities in action' },
-        { type: 'image', src: 'assets/media/2d-wiu-3.png', caption: 'Level and dialogue UI' }
+        { type: 'image', src: 'assets/media/2d-wiu-1.png', caption: 'Dialogue UI' },
+        { type: 'image', src: 'assets/media/2d-wiu-2.png', caption: 'Level screenshot' },
+        { type: 'image', src: 'assets/media/2d-wiu-3.png', caption: 'Barbara using the dash ability' }
       ]
     },
     {
@@ -208,7 +208,7 @@ window.PORTFOLIO_DATA = {
       thumb: 'assets/media/fps-1.png',
       categories: ['gameplay'],
       status: 'Private Repo',
-      title: '3D FPS Weapon & Combat Systems',
+      title: '3D Game Engine Assignment 1',
       summary: 'Unity 3D FPS assignment with weapon switching, weapon wheel, combat tracker, and destructible props.',
       role: 'Solo Developer',
       stack: 'Unity, C#, Object Pooling',
@@ -374,9 +374,9 @@ window.PORTFOLIO_DATA = {
       link: null,
       media: [
         { type: 'youtube', src: 'https://www.youtube.com/embed/Ykp8eRIBFg0', caption: 'Gladiator Arena trailer' },
-        { type: 'image', src: 'assets/media/gladiator-1.png', caption: 'Console exploration screen' },
+        { type: 'image', src: 'assets/media/gladiator-1.png', caption: 'Dialogue choice screen' },
         { type: 'image', src: 'assets/media/gladiator-2.png', caption: 'Dialogue and character sprites' },
-        { type: 'image', src: 'assets/media/gladiator-3.png', caption: 'Turn-based combat link' }
+        { type: 'image', src: 'assets/media/gladiator-3.png', caption: 'Turn-based combat screen' }
       ]
     },
     {
@@ -408,7 +408,7 @@ window.PORTFOLIO_DATA = {
         { type: 'youtube', src: 'https://www.youtube.com/embed/AlQyQVL1N9k', caption: 'Game trailer' },
         { type: 'youtube', src: 'https://www.youtube.com/embed/UzA-3gDJHU0', caption: 'Full gameplay video' },
         { type: 'image', src: 'assets/media/dungeon-1.png', caption: 'Top-down dungeon gameplay' },
-        { type: 'image', src: 'assets/media/dungeon-2.png', caption: 'Level blockout view' }
+        { type: 'image', src: 'assets/media/dungeon-2.png', caption: 'Dark section of the level' }
       ]
     },
     {
@@ -461,7 +461,7 @@ window.PORTFOLIO_DATA = {
         '2D platformer movement and gravity-modifying mechanics in Unity',
         'Playable itch.io release build and game trailer edited in Premiere Pro'
       ],
-      notBuilt: 'Solo ITE coursework project.',
+      notBuilt: 'Solo ITE coursework project. I did pretty much everything myself, and the assets are just squares.',
       link: {
         label: 'Play on itch.io',
         url: 'https://happytrickstar.itch.io/cube-game-2'
@@ -470,7 +470,7 @@ window.PORTFOLIO_DATA = {
         { type: 'youtube', src: 'https://www.youtube.com/embed/XtBEuku_sYM', caption: 'Game trailer' },
         { type: 'image', src: 'assets/media/cube-game-1.png', caption: 'Gravity platformer gameplay' },
         { type: 'image', src: 'assets/media/cube-game-2.png', caption: 'Level layout and obstacles' },
-        { type: 'image', src: 'assets/media/cube-game-3.png', caption: 'Title and gameplay shot' }
+        { type: 'image', src: 'assets/media/cube-game-3.png', caption: 'Game icon' }
       ]
     },
     {
@@ -483,7 +483,7 @@ window.PORTFOLIO_DATA = {
       thumb: 'assets/media/archers-curse-1.png',
       categories: ['gameplay'],
       status: 'Playable',
-      title: "Archer's Curse",
+      title: "Archer's Curse (Construct 3)",
       summary: 'Solo top-down game built in Construct 3 for my ITE Gamification Concept module.',
       role: 'Solo Developer',
       stack: 'Construct 3',
@@ -493,7 +493,7 @@ window.PORTFOLIO_DATA = {
         'Top-down player controls, shooting mechanics, and game loop in Construct 3',
         'Playable itch.io release build and gameplay recording'
       ],
-      notBuilt: 'Solo ITE coursework project.',
+      notBuilt: 'Solo ITE coursework project. I did everything myself.',
       link: {
         label: 'Play on itch.io',
         url: 'https://happytrickstar.itch.io/archers-curse'
@@ -530,8 +530,8 @@ window.PORTFOLIO_DATA = {
       },
       media: [
         { type: 'youtube', src: 'https://www.youtube.com/embed/N_kchslv8O0', caption: 'Gameplay video' },
-        { type: 'image', src: 'assets/media/agm-2021-1.png', caption: 'Scratch game screen' },
-        { type: 'image', src: 'assets/media/agm-2021-2.png', caption: 'Competition entry preview' }
+        { type: 'image', src: 'assets/media/agm-2021-1.png', caption: 'Gameplay screen' },
+        { type: 'image', src: 'assets/media/agm-2021-2.png', caption: 'Main menu screen' }
       ]
     }
   ]
