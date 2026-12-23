@@ -1,0 +1,15 @@
+{
+  "name": "Goh Wei Li Portfolio",
+  "short_name": "Wei Li",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#12101a",
+  "theme_color": "#12101a",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
