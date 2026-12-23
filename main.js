@@ -12,6 +12,7 @@ let lastFocusedElement = null;
 let toastTimer = null;
 
 const bgShapes = document.getElementById('bgShapes');
+const bgUwShapes = document.getElementById('bgUwShapes');
 const featuredStrip = document.getElementById('featuredStrip');
 const workList = document.getElementById('workList');
 const workEmpty = document.getElementById('workEmpty');
@@ -233,8 +234,83 @@ function startSingleIdle(svg, index, seq) {
   }
 }
 
+// return subtle far left and far right margin shapes shown only on ultrawide and 4k screens
+function getUltrawideShapeMarkup(view) {
+  if (view === 'home') {
+    return `
+      <svg class="uw-shape blend-diff" data-float="-12" data-spin="44" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <path fill="#525060" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>
+        </g>
+      </svg>
+      <svg class="uw-shape blend-diff" data-float="12" data-spin="-48" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 300px); height:clamp(190px, 12vw, 300px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <circle cx="0" cy="0" r="84" fill="none" stroke="#626072" stroke-width="14"/>
+        </g>
+      </svg>
+    `;
+  }
+
+  if (view === 'work') {
+    return `
+      <svg class="uw-shape blend-diff" data-float="-12" data-spin="46" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <polygon fill="#525060" points="${starPoints(5, 100, 42)}"/>
+        </g>
+      </svg>
+      <svg class="uw-shape blend-diff" data-float="12" data-spin="-50" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 290px); height:clamp(190px, 12vw, 290px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <polygon fill="none" stroke="#626072" stroke-width="14" points="${polyPoints(8, 86)}"/>
+        </g>
+      </svg>
+    `;
+  }
+
+  if (view === 'about') {
+    return `
+      <svg class="uw-shape blend-diff" data-float="-12" data-spin="0" style="left:2.5%; top:28%; width:clamp(190px, 12vw, 290px); height:clamp(120px, 8vw, 185px);" viewBox="0 0 280 180">
+        <g class="shape-inner">
+          <polygon fill="#525060" points="38,16 242,16 266,164 14,164"/>
+        </g>
+      </svg>
+      <svg class="uw-shape blend-diff" data-float="12" data-spin="0" style="right:2.5%; bottom:24%; width:clamp(200px, 12vw, 300px); height:clamp(126px, 8vw, 190px);" viewBox="0 0 280 180">
+        <g class="shape-inner">
+          <polygon fill="none" stroke="#626072" stroke-width="14" points="18,16 262,16 232,164 48,164"/>
+        </g>
+      </svg>
+    `;
+  }
+
+  return `
+    <svg class="uw-shape blend-diff" data-float="-12" data-spin="46" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-130 -130 260 260">
+      <g class="shape-inner">
+        ${cloverPaths('#525060')}
+      </g>
+    </svg>
+    <svg class="uw-shape blend-diff" data-float="12" data-spin="-50" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 290px); height:clamp(190px, 12vw, 290px);" viewBox="-130 -130 260 260">
+      <g class="shape-inner">
+        <g transform="rotate(45)">${cloverPaths('#626072')}</g>
+      </g>
+    </svg>
+  `;
+}
+
+// update subtle ultrawide margin shapes for the active view
+function renderUltrawideShapes(view, seq) {
+  if (!bgUwShapes) {
+    return;
+  }
+  bgUwShapes.innerHTML = getUltrawideShapeMarkup(view);
+  const nodes = Array.from(bgUwShapes.querySelectorAll('.uw-shape'));
+  nodes.forEach(function (svg, index) {
+    startSingleIdle(svg, index, seq);
+  });
+}
+
 // spam proof shape transition speeds up stale exits and redirects cleanly to latest view
 function transitionBgShapes(nextView, isInitial, seq, fastMode) {
+  renderUltrawideShapes(nextView, seq);
+
   if (!hasGsap || reducedMotion.matches) {
     bgShapes.innerHTML = getShapeMarkup(nextView);
     isTransitioning = false;
