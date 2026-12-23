@@ -12,8 +12,8 @@ window.PORTFOLIO_DATA = {
     brandRole: 'Game Design & Code',
     role: 'Game Development & Technology Student',
     pageTitle: 'Goh Wei Li | Game Design and Programming',
-    bio: 'Year 2 student at Nanyang Polytechnic studying Game Development & Technology. I focus on game design and gameplay programming, mostly building gameplay systems, level blockouts, NPC AI, and shaders. I also worked on a Meta Quest VR game that shipped on the Meta Store.',
-    aboutLead: 'I like building gameplay systems, NPC AI, and level designs that feel good to play and make sense to the player. Former ITE Top Student, currently in Year 2 at Nanyang Polytechnic.',
+    bio: 'I am a Year 2 student at Nanyang Polytechnic studying the Diploma in Game Development & Technology. I like studying game design and building gameplay systems, level blockouts, and NPC AI. I also worked on a Meta Quest VR game that shipped on the Meta Store.',
+    aboutLead: 'I like studying game design and building gameplay systems, NPC AI, and level blockouts that feel good to play. Former ITE Top Student, now in Year 2 at Nanyang Polytechnic.',
     location: 'Yishun, Singapore',
     timezone: 'Asia/Singapore',
     timezoneLabel: 'SGT',
@@ -51,16 +51,16 @@ window.PORTFOLIO_DATA = {
       {
         visible: true,
         current: false,
-        year: '2022 - 2025',
-        title: 'ITE College Central, Higher Nitec in Immersive Applications & Game',
-        description: 'GPA 3.9. Fast-tracked in 2.5 years and graduated as Top Student of the Course.'
+        year: '2023',
+        title: 'Google IT Support Certificate',
+        description: 'Coursera certificate covering networking, systems administration, and troubleshooting.'
       },
       {
         visible: true,
         current: false,
-        year: '2023',
-        title: 'Google IT Support Certificate',
-        description: 'Coursera certificate covering networking, systems administration, and troubleshooting.'
+        year: '2022 - 2025',
+        title: 'ITE College Central, Higher Nitec in Immersive Applications & Game',
+        description: 'GPA 3.9. Fast-tracked in 2.5 years and graduated as Top Student of the Course.'
       }
     ],
 
@@ -136,7 +136,7 @@ window.PORTFOLIO_DATA = {
       relevance: 95,
       sortDate: '2026-12',
       sides: 9,
-      thumb: 'assets/media/cloud-1.png',
+      thumb: 'assets/media/cloud-3.png',
       categories: ['gameplay'],
       status: 'Public Repo',
       title: 'NYP Cloud Computing Game',
@@ -171,7 +171,7 @@ window.PORTFOLIO_DATA = {
       relevance: 90,
       sortDate: '2026-08',
       sides: 8,
-      thumb: 'assets/media/2d-wiu-1.png',
+      thumb: 'assets/media/2d-wiu-2.png',
       categories: ['gameplay'],
       status: 'Public Repo',
       title: '2D Game Project',
