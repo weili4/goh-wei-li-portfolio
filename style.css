@@ -299,13 +299,14 @@ body[data-view="contact"] .bg-plane {
   border: 3px solid var(--ink-solid);
   box-shadow: -3px -3px 0 var(--chroma-a), 6px 6px 0 var(--ink-solid);
   transform: skewX(-10deg) rotate(-2deg);
-  transition: transform 0.14s var(--ease-snap), background 0.14s ease, box-shadow 0.14s ease;
+  transition: transform 0.35s var(--ease-io), background 0.14s ease, box-shadow 0.14s ease, border-radius 0.35s var(--ease-io);
 }
 
 .brand-inner {
   display: flex;
   flex-direction: column;
   transform: skewX(10deg);
+  transition: transform 0.35s var(--ease-io);
 }
 
 .brand-name {
@@ -431,7 +432,7 @@ body[data-view="work"] .nav-count {
   color: var(--text-light);
   text-shadow: 3px 3px 0 var(--ink-solid);
   z-index: 1;
-  transition: transform 0.14s var(--ease-snap), color 0.12s ease;
+  transition: transform 0.18s var(--ease-snap), color 0.14s ease, margin-left 0.35s var(--ease-io);
 }
 
 .nav-item:nth-child(2) { margin-left: 8px; }
@@ -448,7 +449,7 @@ body[data-view="work"] .nav-count {
   box-shadow: -3px -2px 0 var(--chroma-a), 5px 5px 0 var(--chroma-b);
   transform: skewX(-10deg) scaleX(0);
   transform-origin: left;
-  transition: transform 0.16s var(--ease-snap);
+  transition: transform 0.22s var(--ease-snap), border-radius 0.35s var(--ease-io);
 }
 
 .nav-item::after {
@@ -1351,6 +1352,153 @@ body[data-view="work"] .nav-count {
 
 .modal-cta:active {
   transform: skewX(-10deg) translateY(1px) scale(0.97);
+}
+
+/* clickable hidden trigger on bottom left decorative shape */
+.easter-trigger {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* desktop hover preview card placed in open bottom left below sidebar so it never covers row text */
+.work-preview {
+  position: fixed;
+  left: 36px;
+  bottom: 24px;
+  z-index: 500;
+  width: 248px;
+  background: var(--ink-solid);
+  border: 3px solid #ffffff;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.work-preview[hidden] {
+  display: none;
+}
+
+.work-preview-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  background: #161422;
+}
+
+.work-preview-placeholder {
+  display: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #181524 0px,
+    #181524 10px,
+    #211d30 10px,
+    #211d30 20px
+  );
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  align-items: flex-end;
+}
+
+.work-preview-cap {
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.work-preview-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.work-preview-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.08;
+}
+
+@media (hover: none), (max-width: 1080px) {
+  .work-preview {
+    display: none !important;
+  }
+}
+
+/* hidden shader wireframe mode toggled by bottom left shape or konami code */
+body.wireframe-mode .bg-plane {
+  background: transparent;
+  outline: 2px solid #19e66b;
+}
+
+body.wireframe-mode .float-shape path,
+body.wireframe-mode .float-shape circle,
+body.wireframe-mode .float-shape polygon,
+body.wireframe-mode .uw-shape path,
+body.wireframe-mode .uw-shape circle,
+body.wireframe-mode .uw-shape polygon {
+  fill: transparent !important;
+  stroke: #19e66b !important;
+  stroke-width: 3 !important;
+}
+
+body.wireframe-mode .panel-sharp,
+body.wireframe-mode .hero-bio,
+body.wireframe-mode .achievements-line,
+body.wireframe-mode .work-row,
+body.wireframe-mode .featured-tile,
+body.wireframe-mode .contact-row,
+body.wireframe-mode .game-btn,
+body.wireframe-mode .filter-btn,
+body.wireframe-mode .brand-mark,
+body.wireframe-mode .modal-card {
+  background: rgba(12, 16, 18, 0.92) !important;
+  color: #19e66b !important;
+  border-color: #19e66b !important;
+  box-shadow: none !important;
+}
+
+body.wireframe-mode .panel-tab,
+body.wireframe-mode .hero-role,
+body.wireframe-mode .featured-head,
+body.wireframe-mode .nav-item.active::before {
+  background: transparent !important;
+  color: #19e66b !important;
+  border: 2px solid #19e66b !important;
+  box-shadow: none !important;
+}
+
+body.wireframe-mode .nav-item,
+body.wireframe-mode .nav-item.active,
+body.wireframe-mode .hero-name,
+body.wireframe-mode .row-summary,
+body.wireframe-mode .row-status,
+body.wireframe-mode .tl-year,
+body.wireframe-mode .tl-title,
+body.wireframe-mode .tl-desc,
+body.wireframe-mode .tl-distinctions,
+body.wireframe-mode .skill-group h3,
+body.wireframe-mode .skill-group p,
+body.wireframe-mode .contact-label,
+body.wireframe-mode .contact-value,
+body.wireframe-mode .panel-note,
+body.wireframe-mode .modal-section p,
+body.wireframe-mode .modal-section li,
+body.wireframe-mode .meta-cell strong,
+body.wireframe-mode .meta-cell span {
+  color: #19e66b !important;
+  text-shadow: none !important;
 }
 
 /* sharp toast notification */

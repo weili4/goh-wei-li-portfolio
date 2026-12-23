@@ -1,7 +1,9 @@
 // portfolio navigation spam proof gsap motion open stage svgs image tiles and modal
 
 const VALID_VIEWS = ['home', 'work', 'about', 'contact'];
+const KONAMI_SEQ = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const supportsHover = window.matchMedia('(hover: hover)');
 const hasGsap = typeof window.gsap !== 'undefined';
 
 let currentView = null;
@@ -10,6 +12,9 @@ let navSeq = 0;
 let isTransitioning = false;
 let lastFocusedElement = null;
 let toastTimer = null;
+let konamiIndex = 0;
+let shapeTapCount = 0;
+let shapeTapTimer = null;
 
 const bgShapes = document.getElementById('bgShapes');
 const bgUwShapes = document.getElementById('bgUwShapes');
@@ -21,6 +26,11 @@ const brandMark = document.querySelector('.brand-mark');
 const workList = document.getElementById('workList');
 const workEmpty = document.getElementById('workEmpty');
 const filterBar = document.getElementById('filterBar');
+const workPreview = document.getElementById('workPreview');
+const workPreviewImg = document.getElementById('workPreviewImg');
+const workPreviewPlaceholder = document.getElementById('workPreviewPlaceholder');
+const workPreviewTag = document.getElementById('workPreviewTag');
+const workPreviewTitle = document.getElementById('workPreviewTitle');
 const modalBg = document.getElementById('modalBg');
 const modalCard = document.getElementById('modalCard');
 const modalStatus = document.getElementById('modalStatus');
@@ -66,143 +76,143 @@ function cloverPaths(fill) {
   );
 }
 
-// place six clean overlapping shapes per page across the diagonal seam and open margins
+// place six clean overlapping shapes per page with depth values for mouse parallax
 function getShapeMarkup(view) {
   if (view === 'home') {
     return `
-      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="30" style="right:2%; top:4%; width:clamp(190px, 22vw, 290px); height:clamp(190px, 22vw, 290px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="30" data-depth="20" style="right:2%; top:4%; width:clamp(190px, 22vw, 290px); height:clamp(190px, 22vw, 290px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="-36" style="right:11%; top:18%; width:clamp(135px, 16vw, 200px); height:clamp(135px, 16vw, 200px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="-36" data-depth="-24" style="right:11%; top:18%; width:clamp(135px, 16vw, 200px); height:clamp(135px, 16vw, 200px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <circle cx="0" cy="0" r="88" fill="#ffffff"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="24" style="right:1%; top:34%; width:clamp(95px, 11vw, 140px); height:clamp(95px, 11vw, 140px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="24" data-depth="14" style="right:1%; top:34%; width:clamp(95px, 11vw, 140px); height:clamp(95px, 11vw, 140px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <path fill="#ffffff" d="M 0,-92 C 48,-96 92,-46 88,6 C 94,54 42,96 -6,92 C -58,96 -96,44 -88,-8 C -92,-58 -46,-86 0,-92 Z"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-24" data-float="14" data-spin="40" style="right:4%; bottom:5%; width:clamp(145px, 17vw, 210px); height:clamp(145px, 17vw, 210px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="-24" data-float="14" data-spin="40" data-depth="-18" style="right:4%; bottom:5%; width:clamp(145px, 17vw, 210px); height:clamp(145px, 17vw, 210px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <circle cx="0" cy="0" r="84" fill="#ffffff"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-28" style="left:14%; top:6%; width:clamp(105px, 12vw, 155px); height:clamp(105px, 12vw, 155px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-28" data-depth="12" style="left:14%; top:6%; width:clamp(105px, 12vw, 155px); height:clamp(105px, 12vw, 155px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="32" style="left:18%; bottom:6%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff easter-trigger" data-arc="-20" data-float="12" data-spin="32" data-depth="-15" style="left:18%; bottom:6%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <circle cx="0" cy="0" r="82" fill="none" stroke="#ffffff" stroke-width="18"/>
-        </g>
+        </g></g>
       </svg>
     `;
   }
 
   if (view === 'work') {
     return `
-      <svg class="float-shape blend-diff" data-arc="36" data-float="-14" data-spin="34" style="right:2%; top:5%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="36" data-float="-14" data-spin="34" data-depth="20" style="right:2%; top:5%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="${starPoints(5, 106, 44)}"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-40" style="right:10%; top:20%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-40" data-depth="-24" style="right:10%; top:20%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="${polyPoints(8, 92)}"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="24" data-float="-12" data-spin="26" style="right:1%; top:38%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="24" data-float="-12" data-spin="26" data-depth="14" style="right:1%; top:38%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="${starPoints(4, 96, 30)}"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-24" data-float="14" data-spin="36" style="right:4%; bottom:6%; width:clamp(145px, 17vw, 210px); height:clamp(145px, 17vw, 210px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="-24" data-float="14" data-spin="36" data-depth="-18" style="right:4%; bottom:6%; width:clamp(145px, 17vw, 210px); height:clamp(145px, 17vw, 210px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="${polyPoints(6, 92)}"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-30" style="left:14%; top:6%; width:clamp(105px, 12vw, 150px); height:clamp(105px, 12vw, 150px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-30" data-depth="12" style="left:14%; top:6%; width:clamp(105px, 12vw, 150px); height:clamp(105px, 12vw, 150px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="${starPoints(5, 96, 40)}"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="28" style="left:18%; bottom:7%; width:clamp(120px, 13vw, 170px); height:clamp(120px, 13vw, 170px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff easter-trigger" data-arc="-20" data-float="12" data-spin="28" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 13vw, 170px); height:clamp(120px, 13vw, 170px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="${polyPoints(8, 88)}"/>
-        </g>
+        </g></g>
       </svg>
     `;
   }
 
   if (view === 'about') {
     return `
-      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="0" style="right:2%; top:6%; width:clamp(195px, 23vw, 295px); height:clamp(122px, 14vw, 185px);" viewBox="0 0 380 240">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="0" data-depth="20" style="right:2%; top:6%; width:clamp(195px, 23vw, 295px); height:clamp(122px, 14vw, 185px);" viewBox="0 0 380 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="64,18 324,18 362,222 18,222"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="0" style="right:9%; top:20%; width:clamp(155px, 18vw, 230px); height:clamp(98px, 11vw, 145px);" viewBox="0 0 280 180">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="0" data-depth="-24" style="right:9%; top:20%; width:clamp(155px, 18vw, 230px); height:clamp(98px, 11vw, 145px);" viewBox="0 0 280 180">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="0" style="right:2%; bottom:8%; width:clamp(170px, 20vw, 250px); height:clamp(108px, 13vw, 160px);" viewBox="0 0 280 180">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="0" data-depth="14" style="right:2%; bottom:8%; width:clamp(170px, 20vw, 250px); height:clamp(108px, 13vw, 160px);" viewBox="0 0 280 180">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="18,16 262,16 232,164 48,164"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-22" data-float="12" data-spin="0" style="right:11%; bottom:18%; width:clamp(120px, 14vw, 175px); height:clamp(76px, 9vw, 112px);" viewBox="0 0 240 150">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="-22" data-float="12" data-spin="0" data-depth="-18" style="right:11%; bottom:18%; width:clamp(120px, 14vw, 175px); height:clamp(76px, 9vw, 112px);" viewBox="0 0 240 150">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="0" style="left:14%; top:7%; width:clamp(130px, 15vw, 185px); height:clamp(82px, 9vw, 118px);" viewBox="0 0 240 150">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="0" data-depth="12" style="left:14%; top:7%; width:clamp(130px, 15vw, 185px); height:clamp(82px, 9vw, 118px);" viewBox="0 0 240 150">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="0" style="left:18%; bottom:7%; width:clamp(140px, 16vw, 195px); height:clamp(88px, 10vw, 124px);" viewBox="0 0 240 150">
-        <g class="shape-inner">
+      <svg class="float-shape blend-diff easter-trigger" data-arc="-18" data-float="12" data-spin="0" data-depth="-15" style="left:18%; bottom:7%; width:clamp(140px, 16vw, 195px); height:clamp(88px, 10vw, 124px);" viewBox="0 0 240 150">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="none" stroke="#ffffff" stroke-width="14" points="34,16 206,16 226,134 14,134"/>
-        </g>
+        </g></g>
       </svg>
     `;
   }
 
   return `
-    <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="32" style="right:2%; top:6%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-130 -130 260 260">
-      <g class="shape-inner">
+    <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="32" data-depth="20" style="right:2%; top:6%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-130 -130 260 260">
+      <g class="shape-parallax"><g class="shape-inner">
         ${cloverPaths('#ffffff')}
-      </g>
+      </g></g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-38" style="right:10%; top:21%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-130 -130 260 260">
-      <g class="shape-inner">
+    <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-38" data-depth="-24" style="right:10%; top:21%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-130 -130 260 260">
+      <g class="shape-parallax"><g class="shape-inner">
         <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
-      </g>
+      </g></g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="28" style="right:3%; bottom:6%; width:clamp(150px, 17vw, 220px); height:clamp(150px, 17vw, 220px);" viewBox="-130 -130 260 260">
-      <g class="shape-inner">
+    <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="28" data-depth="14" style="right:3%; bottom:6%; width:clamp(150px, 17vw, 220px); height:clamp(150px, 17vw, 220px);" viewBox="-130 -130 260 260">
+      <g class="shape-parallax"><g class="shape-inner">
         ${cloverPaths('#ffffff')}
-      </g>
+      </g></g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="-22" data-float="12" data-spin="-30" style="right:12%; bottom:18%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-130 -130 260 260">
-      <g class="shape-inner">
+    <svg class="float-shape blend-diff" data-arc="-22" data-float="12" data-spin="-30" data-depth="-18" style="right:12%; bottom:18%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-130 -130 260 260">
+      <g class="shape-parallax"><g class="shape-inner">
         <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
-      </g>
+      </g></g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="36" style="left:14%; top:7%; width:clamp(110px, 12vw, 160px); height:clamp(110px, 12vw, 160px);" viewBox="-130 -130 260 260">
-      <g class="shape-inner">
+    <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="36" data-depth="12" style="left:14%; top:7%; width:clamp(110px, 12vw, 160px); height:clamp(110px, 12vw, 160px);" viewBox="-130 -130 260 260">
+      <g class="shape-parallax"><g class="shape-inner">
         ${cloverPaths('#ffffff')}
-      </g>
+      </g></g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="-42" style="left:18%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-130 -130 260 260">
-      <g class="shape-inner">
+    <svg class="float-shape blend-diff easter-trigger" data-arc="-18" data-float="12" data-spin="-42" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-130 -130 260 260">
+      <g class="shape-parallax"><g class="shape-inner">
         <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
-      </g>
+      </g></g>
     </svg>
   `;
 }
@@ -242,59 +252,59 @@ function startSingleIdle(svg, index, seq) {
 function getUltrawideShapeMarkup(view) {
   if (view === 'home') {
     return `
-      <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="44" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="44" data-depth="16" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-48" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 300px); height:clamp(190px, 12vw, 300px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-48" data-depth="-16" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 300px); height:clamp(190px, 12vw, 300px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <circle cx="0" cy="0" r="84" fill="none" stroke="#ffffff" stroke-width="16"/>
-        </g>
+        </g></g>
       </svg>
     `;
   }
 
   if (view === 'work') {
     return `
-      <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="46" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="46" data-depth="16" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="${starPoints(5, 100, 42)}"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-50" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 290px); height:clamp(190px, 12vw, 290px);" viewBox="-120 -120 240 240">
-        <g class="shape-inner">
+      <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-50" data-depth="-16" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 290px); height:clamp(190px, 12vw, 290px);" viewBox="-120 -120 240 240">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="none" stroke="#ffffff" stroke-width="16" points="${polyPoints(8, 86)}"/>
-        </g>
+        </g></g>
       </svg>
     `;
   }
 
   if (view === 'about') {
     return `
-      <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="0" style="left:2.5%; top:28%; width:clamp(190px, 12vw, 290px); height:clamp(120px, 8vw, 185px);" viewBox="0 0 280 180">
-        <g class="shape-inner">
+      <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="0" data-depth="16" style="left:2.5%; top:28%; width:clamp(190px, 12vw, 290px); height:clamp(120px, 8vw, 185px);" viewBox="0 0 280 180">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
-        </g>
+        </g></g>
       </svg>
-      <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="0" style="right:2.5%; bottom:24%; width:clamp(200px, 12vw, 300px); height:clamp(126px, 8vw, 190px);" viewBox="0 0 280 180">
-        <g class="shape-inner">
+      <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="0" data-depth="-16" style="right:2.5%; bottom:24%; width:clamp(200px, 12vw, 300px); height:clamp(126px, 8vw, 190px);" viewBox="0 0 280 180">
+        <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="none" stroke="#ffffff" stroke-width="16" points="18,16 262,16 232,164 48,164"/>
-        </g>
+        </g></g>
       </svg>
     `;
   }
 
   return `
-    <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="46" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-130 -130 260 260">
-      <g class="shape-inner">
+    <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="46" data-depth="16" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-130 -130 260 260">
+      <g class="shape-parallax"><g class="shape-inner">
         ${cloverPaths('#ffffff')}
-      </g>
+      </g></g>
     </svg>
-    <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-50" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 290px); height:clamp(190px, 12vw, 290px);" viewBox="-130 -130 260 260">
-      <g class="shape-inner">
+    <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-50" data-depth="-16" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 290px); height:clamp(190px, 12vw, 290px);" viewBox="-130 -130 260 260">
+      <g class="shape-parallax"><g class="shape-inner">
         <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
-      </g>
+      </g></g>
     </svg>
   `;
 }
@@ -598,6 +608,7 @@ function switchView(nextView, isInitial) {
 
   transitionBgShapes(nextView, isInitial, seq, fastMode);
   animateMenuMood(nextView, isInitial);
+  hideWorkPreview();
 
   if (isInitial) {
     runOpeningEntrance(activeSection);
@@ -664,6 +675,82 @@ function renderFeaturedStrip() {
   });
 }
 
+// show desktop hover preview card for a work project row
+function showWorkPreview(project) {
+  if (!workPreview || !supportsHover.matches || window.innerWidth <= 1080 || !modalBg.hidden) {
+    return;
+  }
+
+  const firstMedia = (project.media || []).find(function (m) {
+    return m.type === 'image' || m.type === 'gif';
+  });
+  const src = (firstMedia && firstMedia.src) || project.thumb || '';
+
+  workPreviewTag.textContent = project.featuredTag || project.status;
+  workPreviewTitle.textContent = project.title;
+
+  if (src) {
+    workPreviewImg.src = src;
+    workPreviewImg.alt = project.title + ' preview';
+    workPreviewImg.style.display = 'block';
+    workPreviewPlaceholder.style.display = 'none';
+  } else {
+    workPreviewImg.style.display = 'none';
+    workPreviewPlaceholder.textContent = project.stack;
+    workPreviewPlaceholder.style.display = 'flex';
+  }
+
+  const wasHidden = workPreview.hidden;
+  workPreview.hidden = false;
+
+  if (wasHidden && hasGsap && !reducedMotion.matches) {
+    gsap.killTweensOf(workPreview);
+    gsap.fromTo(
+      workPreview,
+      { autoAlpha: 0, y: 12, scale: 0.96 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.2, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+    );
+  }
+}
+
+// hide desktop hover preview card cleanly
+function hideWorkPreview() {
+  if (!workPreview || workPreview.hidden) {
+    return;
+  }
+  workPreview.hidden = true;
+}
+
+// toggle hidden shader wireframe mode
+function toggleWireframeMode() {
+  const isOn = document.body.classList.toggle('wireframe-mode');
+  showToast(isOn ? 'Wireframe mode on' : 'Wireframe mode off');
+}
+
+// shift background shapes smoothly at different depths as mouse moves
+function handleMouseParallax(event) {
+  if (!hasGsap || reducedMotion.matches || !supportsHover.matches) {
+    return;
+  }
+  const nx = (event.clientX / window.innerWidth) * 2 - 1;
+  const ny = (event.clientY / window.innerHeight) * 2 - 1;
+
+  document.querySelectorAll('.float-shape, .uw-shape').forEach(function (svg) {
+    const layer = svg.querySelector('.shape-parallax');
+    if (!layer) {
+      return;
+    }
+    const depth = parseFloat(svg.dataset.depth || '14');
+    gsap.to(layer, {
+      x: nx * depth,
+      y: ny * depth,
+      duration: 0.75,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+  });
+}
+
 // render filtered project rows smoothly without collapsing window height
 function renderWorkList(animateRows) {
   workList.innerHTML = '';
@@ -698,6 +785,12 @@ function renderWorkList(animateRows) {
     `;
     row.addEventListener('click', function () {
       openModal(project, row);
+    });
+    row.addEventListener('mouseenter', function () {
+      showWorkPreview(project);
+    });
+    row.addEventListener('focus', function () {
+      showWorkPreview(project);
     });
     workList.appendChild(row);
     createdRows.push(row);
@@ -802,6 +895,7 @@ function openModal(project, triggerEl) {
   const closeFootBtn = document.getElementById('modalCloseFoot');
   closeFootBtn.addEventListener('click', closeModal);
 
+  hideWorkPreview();
   modalBg.hidden = false;
   document.documentElement.classList.add('modal-open');
 
@@ -939,6 +1033,34 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   });
 });
 
+// hide hover preview when pointer or focus leaves work list
+workList.addEventListener('mouseleave', hideWorkPreview);
+workList.addEventListener('focusout', function (event) {
+  if (!workList.contains(event.relatedTarget)) {
+    hideWorkPreview();
+  }
+});
+
+// subtle mouse parallax on background shapes for hover capable devices
+window.addEventListener('mousemove', handleMouseParallax, { passive: true });
+
+// hidden wireframe easter egg triggered by five clicks on bottom left shape
+bgShapes.addEventListener('click', function (event) {
+  if (!event.target.closest('.easter-trigger')) {
+    return;
+  }
+  shapeTapCount += 1;
+  clearTimeout(shapeTapTimer);
+  if (shapeTapCount >= 5) {
+    shapeTapCount = 0;
+    toggleWireframeMode();
+    return;
+  }
+  shapeTapTimer = setTimeout(function () {
+    shapeTapCount = 0;
+  }, 3500);
+});
+
 // wire modal close and keyboard shortcuts
 modalClose.addEventListener('click', closeModal);
 modalBg.addEventListener('click', function (event) {
@@ -948,6 +1070,17 @@ modalBg.addEventListener('click', function (event) {
 });
 
 document.addEventListener('keydown', function (event) {
+  const keyLower = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (keyLower === KONAMI_SEQ[konamiIndex]) {
+    konamiIndex += 1;
+    if (konamiIndex === KONAMI_SEQ.length) {
+      konamiIndex = 0;
+      toggleWireframeMode();
+    }
+  } else {
+    konamiIndex = keyLower === KONAMI_SEQ[0] ? 1 : 0;
+  }
+
   if (event.key === 'Escape') {
     closeModal();
     return;
@@ -961,6 +1094,23 @@ document.addEventListener('keydown', function (event) {
 
   const tag = document.activeElement ? document.activeElement.tagName : '';
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+    return;
+  }
+
+  if (currentView === 'work' && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+    const rows = Array.from(workList.querySelectorAll('.work-row'));
+    if (rows.length > 0) {
+      event.preventDefault();
+      const idx = rows.indexOf(document.activeElement);
+      let nextIdx = 0;
+      if (event.key === 'ArrowDown') {
+        nextIdx = idx < 0 ? 0 : (idx + 1) % rows.length;
+      } else {
+        nextIdx = idx <= 0 ? rows.length - 1 : idx - 1;
+      }
+      rows[nextIdx].focus();
+      rows[nextIdx].scrollIntoView({ block: 'nearest' });
+    }
     return;
   }
 
