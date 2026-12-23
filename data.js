@@ -352,56 +352,6 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: 'unity-shaders',
-      visible: true,
-      featured: false,
-      relevance: 76,
-      sortDate: '2026-12',
-      sides: 6,
-      thumb: '',
-      categories: ['shaders-cpp'],
-      status: 'Private Repo',
-      title: 'Unity URP Toon & Rendering Shaders',
-      summary: 'Custom URP shader assignment written in HLSL with a custom shadow depth renderer.',
-      role: 'Solo Developer',
-      stack: 'Unity, URP, HLSL, C#',
-      year: 'Nov - Dec 2026',
-      overview: 'A solo Shader Optimisation assignment at NYP where I had to write custom URP shaders and a shadow depth pipeline from scratch in HLSL instead of relying on default Unity materials.',
-      built: [
-        'Custom shaders: ToonShader, ShadowDepth, WaterShader, BackgroundShader, WireframeOverlay, TransparentShader',
-        'ShadowMapRenderer.cs custom shadow depth pipeline'
-      ],
-      notBuilt: '3D showcase meshes used coursework assets. All listed shaders and rendering scripts were written by me.',
-      link: null,
-      media: []
-    },
-    {
-      id: 'cpp-tcp-chat',
-      visible: true,
-      featured: false,
-      relevance: 74,
-      sortDate: '2026-11',
-      sides: 6,
-      thumb: '',
-      categories: ['shaders-cpp'],
-      status: 'Private Repo',
-      title: 'Multiplayer TCP Chat Server & Client',
-      summary: 'Multi-threaded C++ Winsock server with persistent rooms and chunked image transfer.',
-      role: 'Solo Developer',
-      stack: 'C++, Winsock, Win32 Threads',
-      year: 'Oct - Nov 2026',
-      overview: 'A solo Multiplayer Programming lab assignment where I had to build a multi-client TCP chat server and client in C++ using Winsock, with room management and binary image sending.',
-      built: [
-        'CreateThread and select() networking loop with CRITICAL_SECTION locks',
-        'Custom CPacket protocol supporting persistent rooms and room master controls',
-        '60-second timed room invite flow',
-        'Chunked hex PNG and JPG image transfer over TCP'
-      ],
-      notBuilt: 'Solo C++ coursework project with no third-party networking frameworks.',
-      link: null,
-      media: []
-    },
-    {
       id: 'gladiator-arena',
       visible: true,
       featured: false,
@@ -490,6 +440,99 @@ window.PORTFOLIO_DATA = {
         { type: 'image', src: 'assets/media/mobile-app-1.png', caption: 'App home and menu screen' },
         { type: 'image', src: 'assets/media/mobile-app-2.png', caption: 'Ordering and item details' },
         { type: 'image', src: 'assets/media/mobile-app-3.png', caption: 'Cart and app features' }
+      ]
+    },
+    {
+      id: 'cube-game-2',
+      visible: true,
+      featured: false,
+      relevance: 58,
+      sortDate: '2023-10',
+      sides: 4,
+      thumb: 'assets/media/cube-game-1.png',
+      categories: ['gameplay'],
+      status: 'Playable',
+      title: 'Cube Game 2',
+      summary: 'My first 2D Unity game from ITE, a platformer where you can modify gravity.',
+      role: 'Solo Developer',
+      stack: 'Unity 2D, C#, Premiere Pro',
+      year: '2023',
+      overview: 'My first 2D game made in Unity for an ITE Game Programming assignment. I built a platformer built around modifying gravity, and I also researched game trailer practices and edited a trailer for it in Premiere Pro.',
+      built: [
+        '2D platformer movement and gravity-modifying mechanics in Unity',
+        'Playable itch.io release build and game trailer edited in Premiere Pro'
+      ],
+      notBuilt: 'Solo ITE coursework project.',
+      link: {
+        label: 'Play on itch.io',
+        url: 'https://happytrickstar.itch.io/cube-game-2'
+      },
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/XtBEuku_sYM', caption: 'Game trailer' },
+        { type: 'image', src: 'assets/media/cube-game-1.png', caption: 'Gravity platformer gameplay' },
+        { type: 'image', src: 'assets/media/cube-game-2.png', caption: 'Level layout and obstacles' },
+        { type: 'image', src: 'assets/media/cube-game-3.png', caption: 'Title and gameplay shot' }
+      ]
+    },
+    {
+      id: 'archers-curse',
+      visible: true,
+      featured: false,
+      relevance: 54,
+      sortDate: '2023-06',
+      sides: 4,
+      thumb: 'assets/media/archers-curse-1.png',
+      categories: ['gameplay'],
+      status: 'Playable',
+      title: "Archer's Curse",
+      summary: 'Solo top-down game built in Construct 3 for my ITE Gamification Concept module.',
+      role: 'Solo Developer',
+      stack: 'Construct 3',
+      year: '2023',
+      overview: 'A solo top-down game I made in Construct 3 for my Gamification Concept module in ITE, applying the gamification and game loop ideas taught in class.',
+      built: [
+        'Top-down player controls, shooting mechanics, and game loop in Construct 3',
+        'Playable itch.io release build and gameplay recording'
+      ],
+      notBuilt: 'Solo ITE coursework project.',
+      link: {
+        label: 'Play on itch.io',
+        url: 'https://happytrickstar.itch.io/archers-curse'
+      },
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/8z_VZM2LDe4', caption: 'Gameplay video' },
+        { type: 'image', src: 'assets/media/archers-curse-1.png', caption: 'Top-down Construct 3 gameplay' }
+      ]
+    },
+    {
+      id: 'agm-competition-2021',
+      visible: true,
+      featured: false,
+      relevance: 50,
+      sortDate: '2021-08',
+      sides: 3,
+      thumb: 'assets/media/agm-2021-1.png',
+      categories: ['gameplay'],
+      status: 'Gold Award',
+      title: 'Kill The Virus (AGM Competition)',
+      summary: 'Simple Scratch game made in Secondary 2 that won the Gold Award in the 2021 game making competition.',
+      role: 'Solo Developer',
+      stack: 'Scratch',
+      year: '2021',
+      overview: 'A simple game I made in Scratch during Secondary 2 for the 2021 game making competition, where it won the Gold Award.',
+      built: [
+        'Complete arcade game loop, scoring, and enemy waves in Scratch',
+        'Playable Scratch build and gameplay video'
+      ],
+      notBuilt: 'Solo Secondary 2 competition entry.',
+      link: {
+        label: 'Play on Scratch',
+        url: 'https://scratch.mit.edu/projects/566935032'
+      },
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/N_kchslv8O0', caption: 'Gameplay video' },
+        { type: 'image', src: 'assets/media/agm-2021-1.png', caption: 'Scratch game screen' },
+        { type: 'image', src: 'assets/media/agm-2021-2.png', caption: 'Competition entry preview' }
       ]
     }
   ]
