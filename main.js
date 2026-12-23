@@ -9,6 +9,7 @@ const FILTERS = DATA.filters || [];
 const ALL_PROJECTS = DATA.projects || [];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const supportsHover = window.matchMedia('(hover: hover)');
+const compactLayout = window.matchMedia('(max-width: 920px), (orientation: portrait) and (max-width: 1100px)');
 const hasGsap = typeof window.gsap !== 'undefined';
 
 let currentView = null;
@@ -619,7 +620,7 @@ function animateMenuMood(view, isInitial) {
     return;
   }
 
-  if (window.innerWidth <= 800) {
+  if (compactLayout.matches) {
     if (sideNav) { gsap.set(sideNav, { clearProps: 'transform' }); }
     if (brandMark) { gsap.set(brandMark, { clearProps: 'transform' }); }
     return;
@@ -1069,7 +1070,7 @@ function renderFeaturedStrip() {
 
 // show desktop hover preview card beside hovered row with bottom right fallback
 function showWorkPreview(project, rowEl) {
-  if (!workPreview || !supportsHover.matches || window.innerWidth <= 800 || !modalBg.hidden) {
+  if (!workPreview || !supportsHover.matches || compactLayout.matches || !modalBg.hidden) {
     return;
   }
 
@@ -1215,7 +1216,7 @@ function attachSubtleTilt(el, maxDeg, perspective) {
     return;
   }
   el.addEventListener('mousemove', function (event) {
-    if (window.innerWidth <= 800 || reducedMotion.matches) {
+    if (compactLayout.matches || reducedMotion.matches) {
       return;
     }
     const rect = el.getBoundingClientRect();
