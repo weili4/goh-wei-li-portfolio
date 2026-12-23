@@ -45,8 +45,10 @@ const sgtClock = document.getElementById('sgtClock');
 const sideNav = document.querySelector('.side-nav');
 const brandMark = document.querySelector('.brand-mark');
 const sfxToggle = document.getElementById('sfxToggle');
+const sfxVolume = document.getElementById('sfxVolume');
+const sfxVolVal = document.getElementById('sfxVolVal');
 
-// ui sound effects manager with balanced audio mix
+// ui sound effects manager with balanced audio mix and master volume
 const SFX_FILES = {
   hover: { src: 'assets/sfx/hover.mp3?v=2', volume: 0.24 },
   nav: { src: 'assets/sfx/nav.ogg?v=2', volume: 0.34 },
@@ -61,29 +63,50 @@ const SFX_FILES = {
 };
 const sfxCache = {};
 let sfxEnabled = true;
+let sfxMasterVolume = 1;
+let lastNonZeroVolume = 1;
 let lastHoverSfxAt = 0;
 
 try {
-  if (window.localStorage && localStorage.getItem('portfolio_sfx') === 'off') {
-    sfxEnabled = false;
+  if (window.localStorage) {
+    if (localStorage.getItem('portfolio_sfx') === 'off') {
+      sfxEnabled = false;
+    }
+    const savedVol = parseFloat(localStorage.getItem('portfolio_sfx_vol'));
+    if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) {
+      sfxMasterVolume = savedVol;
+      if (savedVol > 0) {
+        lastNonZeroVolume = savedVol;
+      } else {
+        sfxEnabled = false;
+      }
+    }
   }
 } catch (err) {
   sfxEnabled = true;
 }
 
-// sync sound toggle button state
+// sync sound toggle button and volume slider display
 function syncSfxToggleUi() {
-  if (!sfxToggle) {
-    return;
+  const effectiveVol = sfxEnabled ? sfxMasterVolume : 0;
+  const pct = Math.round(effectiveVol * 100);
+  if (sfxToggle) {
+    sfxToggle.classList.toggle('is-muted', !sfxEnabled || effectiveVol === 0);
+    sfxToggle.setAttribute('aria-pressed', sfxEnabled && effectiveVol > 0 ? 'true' : 'false');
+    sfxToggle.setAttribute('aria-label', sfxEnabled && effectiveVol > 0 ? 'Sound effects on' : 'Sound effects off');
   }
-  sfxToggle.classList.toggle('is-muted', !sfxEnabled);
-  sfxToggle.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
-  sfxToggle.setAttribute('aria-label', sfxEnabled ? 'Sound effects on' : 'Sound effects off');
+  if (sfxVolume) {
+    sfxVolume.value = String(pct);
+    sfxVolume.style.setProperty('--vol-pct', pct + '%');
+  }
+  if (sfxVolVal) {
+    sfxVolVal.textContent = pct + '%';
+  }
 }
 
-// play a named ui sound effect safely with optional subtle pitch shift
+// play a named ui sound effect safely scaled by master volume
 function playSfx(name) {
-  if (!sfxEnabled || !SFX_FILES[name]) {
+  if (!sfxEnabled || sfxMasterVolume <= 0 || !SFX_FILES[name]) {
     return;
   }
   if (name === 'hover') {
@@ -103,7 +126,7 @@ function playSfx(name) {
   const base = sfxCache[name];
   try {
     const clip = base.cloneNode();
-    clip.volume = spec.volume;
+    clip.volume = Math.max(0, Math.min(1, spec.volume * sfxMasterVolume));
     if (spec.pitchJitter) {
       clip.playbackRate = 0.95 + Math.random() * 0.11;
     }
@@ -687,7 +710,7 @@ function runOpeningEntrance(activeSection) {
 }
 
 // switch view with cel shaded stack snap and spam safe acceleration
-function switchView(nextView, isInitial) {
+function switchView(nextView, isInitial, silentSfx) {
   if (!VALID_VIEWS.includes(nextView)) {
     nextView = 'home';
   }
@@ -768,7 +791,7 @@ function switchView(nextView, isInitial) {
     }
   }
 
-  if (!isInitial) {
+  if (!isInitial && !silentSfx) {
     playSfx('nav');
   }
 
@@ -991,7 +1014,7 @@ function renderContact() {
   }
 }
 
-// switch to work tab first then open the chosen project modal
+// switch to work tab and open the chosen project modal immediately together
 function openProjectInWork(project) {
   if (currentFilter !== 'all') {
     currentFilter = 'all';
@@ -1000,22 +1023,14 @@ function openProjectInWork(project) {
   }
 
   if (currentView !== 'work') {
-    switchView('work', false);
+    switchView('work', false, true);
     if (window.location.hash !== '#work') {
       window.location.hash = '#work';
     }
   }
 
-  const targetSeq = navSeq;
-  const delay = reducedMotion.matches ? 0 : 260;
-
-  setTimeout(function () {
-    if (navSeq !== targetSeq || currentView !== 'work') {
-      return;
-    }
-    const matchingRow = workList.querySelector('[data-project-id="' + project.id + '"]');
-    openModal(project, matchingRow || null);
-  }, delay);
+  const matchingRow = workList.querySelector('[data-project-id="' + project.id + '"]');
+  openModal(project, matchingRow || null);
 }
 
 // render three image only featured project tiles with hover reveal
@@ -1667,20 +1682,56 @@ document.addEventListener('click', function (event) {
   }
 });
 
-// wire sound effects toggle button beside the brand mark
+// wire sound effects toggle button and volume slider beside the brand mark
 if (sfxToggle) {
   syncSfxToggleUi();
   sfxToggle.addEventListener('click', function () {
-    sfxEnabled = !sfxEnabled;
+    if (sfxEnabled && sfxMasterVolume > 0) {
+      sfxEnabled = false;
+    } else {
+      sfxEnabled = true;
+      if (sfxMasterVolume <= 0) {
+        sfxMasterVolume = lastNonZeroVolume > 0 ? lastNonZeroVolume : 0.8;
+      }
+    }
     try {
       if (window.localStorage) {
         localStorage.setItem('portfolio_sfx', sfxEnabled ? 'on' : 'off');
+        localStorage.setItem('portfolio_sfx_vol', String(sfxMasterVolume));
       }
     } catch (err) {
       // ignore storage blocks
     }
     syncSfxToggleUi();
     if (sfxEnabled) {
+      playSfx('click');
+    }
+  });
+}
+
+if (sfxVolume) {
+  sfxVolume.addEventListener('input', function () {
+    const val = Math.max(0, Math.min(100, parseInt(sfxVolume.value, 10) || 0)) / 100;
+    sfxMasterVolume = val;
+    if (val > 0) {
+      lastNonZeroVolume = val;
+      sfxEnabled = true;
+    } else {
+      sfxEnabled = false;
+    }
+    try {
+      if (window.localStorage) {
+        localStorage.setItem('portfolio_sfx', sfxEnabled ? 'on' : 'off');
+        localStorage.setItem('portfolio_sfx_vol', String(sfxMasterVolume));
+      }
+    } catch (err) {
+      // ignore storage blocks
+    }
+    syncSfxToggleUi();
+  });
+
+  sfxVolume.addEventListener('change', function () {
+    if (sfxEnabled && sfxMasterVolume > 0) {
       playSfx('click');
     }
   });

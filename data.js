@@ -18,7 +18,6 @@ window.PORTFOLIO_DATA = {
     timezone: 'Asia/Singapore',
     timezoneLabel: 'SGT',
     achievements: [
-      'Meta Quest Store Release',
       "NYP Director's List (x2)",
       'ITE Top Student'
     ]

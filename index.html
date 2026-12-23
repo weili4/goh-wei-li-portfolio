@@ -50,18 +50,26 @@
             <span class="brand-role" id="brandRole">Game Design &amp; Code</span>
           </span>
         </a>
-        <button type="button" class="sfx-toggle" id="sfxToggle" aria-pressed="true" aria-label="Sound effects on" title="Toggle UI sound effects">
-          <span class="sfx-icon" aria-hidden="true">
-            <svg class="sfx-svg-on" width="20" height="20" viewBox="0 0 24 24">
-              <path d="M4 9H8L13 5V19L8 15H4V9Z" fill="currentColor"/>
-              <path d="M16.5 8.5C17.8 9.8 17.8 14.2 16.5 15.5M19.2 6C21.6 8.4 21.6 15.6 19.2 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
-            </svg>
-            <svg class="sfx-svg-off" width="20" height="20" viewBox="0 0 24 24">
-              <path d="M4 9H8L13 5V19L8 15H4V9Z" fill="currentColor"/>
-              <path d="M16.5 9L21.5 15M21.5 9L16.5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
-            </svg>
-          </span>
-        </button>
+        <div class="sfx-control" id="sfxControl">
+          <button type="button" class="sfx-toggle" id="sfxToggle" aria-pressed="true" aria-label="Sound effects on" title="Toggle UI sound effects">
+            <span class="sfx-icon" aria-hidden="true">
+              <svg class="sfx-svg-on" width="20" height="20" viewBox="0 0 24 24">
+                <path d="M4 9H8L13 5V19L8 15H4V9Z" fill="currentColor"/>
+                <path d="M16.5 8.5C17.8 9.8 17.8 14.2 16.5 15.5M19.2 6C21.6 8.4 21.6 15.6 19.2 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+              </svg>
+              <svg class="sfx-svg-off" width="20" height="20" viewBox="0 0 24 24">
+                <path d="M4 9H8L13 5V19L8 15H4V9Z" fill="currentColor"/>
+                <path d="M16.5 9L21.5 15M21.5 9L16.5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+              </svg>
+            </span>
+          </button>
+          <div class="sfx-slider-pop" id="sfxSliderPop">
+            <div class="sfx-slider-inner">
+              <input type="range" class="sfx-range" id="sfxVolume" min="0" max="100" value="100" aria-label="Sound effects volume">
+              <span class="sfx-vol-val" id="sfxVolVal">100%</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <nav class="side-nav" aria-label="Primary">

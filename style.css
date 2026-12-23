@@ -297,6 +297,101 @@ body[data-view="contact"] .bg-plane {
   gap: 12px;
 }
 
+.sfx-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sfx-slider-pop {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  padding: 8px 12px;
+  background: var(--ink-window);
+  border: 2px solid #ffffff;
+  box-shadow: 5px 5px 0 var(--ink-solid);
+  transform: translateY(-50%) translateX(-10px) skewX(-8deg) scaleX(0.88);
+  transform-origin: left center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-snap), visibility 0.18s ease;
+}
+
+.sfx-slider-pop::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -6px;
+  bottom: -6px;
+  width: 14px;
+}
+
+.sfx-control:hover .sfx-slider-pop,
+.sfx-control:focus-within .sfx-slider-pop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0) skewX(-8deg) scaleX(1);
+}
+
+.sfx-slider-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: skewX(8deg);
+}
+
+.sfx-range {
+  --vol-pct: 100%;
+  width: 96px;
+  height: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(90deg, var(--accent) 0% var(--vol-pct), rgba(255, 255, 255, 0.22) var(--vol-pct) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  outline: none;
+  cursor: pointer;
+}
+
+.sfx-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 18px;
+  background: #ffffff;
+  border: 2px solid var(--ink-solid);
+  box-shadow: 2px 2px 0 var(--ink-solid);
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s var(--ease-snap);
+}
+
+.sfx-range::-webkit-slider-thumb:hover {
+  background: var(--accent);
+  transform: scale(1.1);
+}
+
+.sfx-range::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 0;
+  background: #ffffff;
+  border: 2px solid var(--ink-solid);
+  box-shadow: 2px 2px 0 var(--ink-solid);
+  cursor: pointer;
+}
+
+.sfx-vol-val {
+  min-width: 34px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .sfx-toggle {
   width: 44px;
   height: 44px;
@@ -2145,64 +2240,33 @@ body[data-view="contact"] .nav-item:focus-visible::before {
     display: none;
   }
 
-  .brand-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
+  .sfx-slider-pop {
+    left: auto;
+    right: 0;
+    top: calc(100% + 8px);
+    transform: translateY(-6px) scale(0.95);
+    transform-origin: top right;
+  }
 
-.sfx-toggle {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--ink-window);
-  color: var(--accent);
-  border: 2px solid #ffffff;
-  box-shadow: 4px 4px 0 var(--ink-solid);
-  transform: skewX(-10deg) rotate(-2deg);
-  transition: transform 0.16s var(--ease-snap), background 0.14s ease, color 0.14s ease, border-radius 0.35s var(--ease-io);
-}
+  .sfx-slider-pop::before {
+    left: 0;
+    right: 0;
+    top: -10px;
+    bottom: auto;
+    width: auto;
+    height: 10px;
+  }
 
-.sfx-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transform: skewX(10deg);
-}
+  .sfx-control:hover .sfx-slider-pop,
+  .sfx-control:focus-within .sfx-slider-pop {
+    transform: translateY(0) scale(1);
+  }
 
-.sfx-toggle .sfx-svg-off {
-  display: none;
-}
+  .sfx-slider-inner {
+    transform: none;
+  }
 
-.sfx-toggle.is-muted {
-  color: var(--text-muted);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.sfx-toggle.is-muted .sfx-svg-on {
-  display: none;
-}
-
-.sfx-toggle.is-muted .sfx-svg-off {
-  display: block;
-}
-
-.sfx-toggle:active {
-  transform: skewX(-10deg) scale(0.94);
-}
-
-body[data-view="about"] .sfx-toggle {
-  transform: skewX(-4deg) rotate(-0.6deg);
-}
-
-body[data-view="contact"] .sfx-toggle {
-  border-radius: 6px;
-  transform: skewX(-4deg) rotate(-0.8deg);
-}
-
-.brand-mark {
+  .brand-mark {
     padding: 7px 14px;
     transform: skewX(-8deg);
   }
