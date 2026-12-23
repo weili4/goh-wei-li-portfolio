@@ -78,6 +78,10 @@ html {
   border: 2px solid #110e17;
 }
 
+::-webkit-scrollbar-button {
+  display: none;
+}
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
@@ -1657,7 +1661,11 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   border: 1px solid var(--ink-solid);
 }
 
-.modal-card::-webkit-scrollbar-thumb:hover {
+.modal-card::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
 
@@ -1665,15 +1673,16 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .modal-counter {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
+  line-height: 1;
   color: var(--text-paper-muted);
-  padding: 1px 7px;
+  padding: 3px 7px;
   border: 1px solid rgba(17, 14, 23, 0.28);
 }
 
@@ -1717,9 +1726,10 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
+  line-height: 1;
   text-transform: uppercase;
   color: var(--modal-accent);
-  margin-bottom: 4px;
+  margin: 0;
 }
 
 .modal-title {
