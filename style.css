@@ -1806,6 +1806,10 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   transform: skewX(-8deg) scale(0.94);
 }
 
+.modal-nav-btn[hidden] {
+  display: none;
+}
+
 .modal-card {
   width: 100%;
   max-width: 720px;
@@ -1869,6 +1873,10 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   border-top: 2px solid rgba(17, 14, 23, 0.2);
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.modal-mobile-nav[hidden] {
+  display: none;
 }
 
 .modal-mobile-btn {

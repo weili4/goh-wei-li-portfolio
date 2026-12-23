@@ -16,6 +16,7 @@ let currentView = null;
 let currentFilter = 'all';
 let currentSort = 'relevance';
 let currentDisplayedProjects = [];
+let currentModalList = [];
 let currentModalIndex = -1;
 let currentLightboxList = [];
 let currentLightboxIndex = 0;
@@ -1387,7 +1388,7 @@ function renderWorkReel() {
         return;
       }
       const matchingRow = workList.querySelector('[data-project-id="' + project.id + '"]');
-      openModal(project, matchingRow || card);
+      openModal(project, matchingRow || card, allWithThumbs);
     });
     workReelTrack.appendChild(card);
   });
@@ -2035,10 +2036,17 @@ function renderMediaSlots(mediaItems) {
 
 // fill modal content for the selected project and wire lightbox triggers
 function populateModalContent(project) {
-  const list = currentDisplayedProjects.length > 0 ? currentDisplayedProjects : getVisibleProjects();
+  const list = currentModalList.length > 0 ? currentModalList : getVisibleProjects();
   currentModalIndex = list.findIndex(function (p) {
     return p.id === project.id;
   });
+
+  const hasMultiple = list.length > 1;
+  if (modalPrev) { modalPrev.hidden = !hasMultiple; }
+  if (modalNext) { modalNext.hidden = !hasMultiple; }
+  if (modalPrevMobile && modalPrevMobile.parentElement) {
+    modalPrevMobile.parentElement.hidden = !hasMultiple;
+  }
 
   modalStatus.textContent = project.status;
   modalTitle.textContent = project.title;
@@ -2114,7 +2122,7 @@ function populateModalContent(project) {
 
 // step to previous or next project inside the open modal with smooth slide
 function stepModal(direction) {
-  const list = currentDisplayedProjects.length > 0 ? currentDisplayedProjects : getVisibleProjects();
+  const list = currentModalList.length > 0 ? currentModalList : getVisibleProjects();
   if (list.length <= 1 || modalBg.hidden) {
     return;
   }
@@ -2139,8 +2147,15 @@ function stepModal(direction) {
 }
 
 // open case study modal and move keyboard focus inside
-function openModal(project, triggerEl) {
+function openModal(project, triggerEl, customList) {
   lastFocusedElement = triggerEl || document.activeElement;
+  if (customList && customList.length > 0) {
+    currentModalList = customList;
+  } else if (currentDisplayedProjects.some(function (p) { return p.id === project.id; })) {
+    currentModalList = currentDisplayedProjects;
+  } else {
+    currentModalList = getVisibleProjects();
+  }
   populateModalContent(project);
 
   hideWorkPreview();
@@ -2158,10 +2173,10 @@ function openModal(project, triggerEl) {
       { autoAlpha: 0, y: 36, scale: 0.92, rotateX: 8, transformPerspective: 1000 },
       { autoAlpha: 1, y: 0, scale: 1, rotateX: 0, duration: 0.34, ease: 'back.out(1.25)', clearProps: 'transform,opacity,visibility' }
     );
-    if (modalPrev) {
+    if (modalPrev && !modalPrev.hidden) {
       gsap.fromTo(modalPrev, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.28, delay: 0.08, ease: 'power3.out', clearProps: 'x,opacity,visibility' });
     }
-    if (modalNext) {
+    if (modalNext && !modalNext.hidden) {
       gsap.fromTo(modalNext, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.28, delay: 0.08, ease: 'power3.out', clearProps: 'x,opacity,visibility' });
     }
     if (sections.length > 0) {
