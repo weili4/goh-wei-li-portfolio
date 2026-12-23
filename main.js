@@ -61,23 +61,38 @@ function cloverPaths(fill) {
   );
 }
 
-// place main shapes in the open right area and one smaller shape peeking past left panel edge
+// place six clean overlapping shapes per page across the diagonal seam and open margins
 function getShapeMarkup(view) {
   if (view === 'home') {
     return `
-      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="30" style="right:4%; top:8%; width:clamp(200px, 24vw, 310px); height:clamp(200px, 24vw, 310px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="30" style="right:2%; top:4%; width:clamp(190px, 22vw, 290px); height:clamp(190px, 22vw, 290px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-28" data-float="14" data-spin="-36" style="right:14%; top:34%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="-36" style="right:11%; top:18%; width:clamp(135px, 16vw, 200px); height:clamp(135px, 16vw, 200px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <circle cx="0" cy="0" r="88" fill="#ffffff"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="22" data-float="-10" data-spin="28" style="left:19%; bottom:8%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="24" style="right:1%; top:34%; width:clamp(95px, 11vw, 140px); height:clamp(95px, 11vw, 140px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
-          <circle cx="0" cy="0" r="80" fill="none" stroke="#ffffff" stroke-width="16"/>
+          <path fill="#ffffff" d="M 0,-92 C 48,-96 92,-46 88,6 C 94,54 42,96 -6,92 C -58,96 -96,44 -88,-8 C -92,-58 -46,-86 0,-92 Z"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="-24" data-float="14" data-spin="40" style="right:4%; bottom:5%; width:clamp(145px, 17vw, 210px); height:clamp(145px, 17vw, 210px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <circle cx="0" cy="0" r="84" fill="#ffffff"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-28" style="left:14%; top:6%; width:clamp(105px, 12vw, 155px); height:clamp(105px, 12vw, 155px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="32" style="left:18%; bottom:6%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <circle cx="0" cy="0" r="82" fill="none" stroke="#ffffff" stroke-width="18"/>
         </g>
       </svg>
     `;
@@ -85,19 +100,34 @@ function getShapeMarkup(view) {
 
   if (view === 'work') {
     return `
-      <svg class="float-shape blend-diff" data-arc="36" data-float="-14" data-spin="34" style="right:3%; top:10%; width:clamp(190px, 22vw, 290px); height:clamp(190px, 22vw, 290px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="36" data-float="-14" data-spin="34" style="right:2%; top:5%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="${starPoints(5, 106, 44)}"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-30" data-float="14" data-spin="-40" style="right:8%; bottom:12%; width:clamp(145px, 17vw, 215px); height:clamp(145px, 17vw, 215px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-40" style="right:10%; top:20%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="${polyPoints(8, 92)}"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="26" style="left:18%; bottom:10%; width:clamp(96px, 11vw, 138px); height:clamp(96px, 11vw, 138px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="24" data-float="-12" data-spin="26" style="right:1%; top:38%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
-          <polygon fill="#ffffff" points="${starPoints(5, 92, 38)}"/>
+          <polygon fill="#ffffff" points="${starPoints(4, 96, 30)}"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="-24" data-float="14" data-spin="36" style="right:4%; bottom:6%; width:clamp(145px, 17vw, 210px); height:clamp(145px, 17vw, 210px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="${polyPoints(6, 92)}"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-30" style="left:14%; top:6%; width:clamp(105px, 12vw, 150px); height:clamp(105px, 12vw, 150px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="${starPoints(5, 96, 40)}"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="28" style="left:18%; bottom:7%; width:clamp(120px, 13vw, 170px); height:clamp(120px, 13vw, 170px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="${polyPoints(8, 88)}"/>
         </g>
       </svg>
     `;
@@ -105,17 +135,32 @@ function getShapeMarkup(view) {
 
   if (view === 'about') {
     return `
-      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="0" style="right:3%; top:14%; width:clamp(200px, 24vw, 310px); height:clamp(125px, 15vw, 195px);" viewBox="0 0 380 240">
+      <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="0" style="right:2%; top:6%; width:clamp(195px, 23vw, 295px); height:clamp(122px, 14vw, 185px);" viewBox="0 0 380 240">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="64,18 324,18 362,222 18,222"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="-28" data-float="14" data-spin="0" style="right:8%; bottom:14%; width:clamp(160px, 19vw, 240px); height:clamp(100px, 12vw, 150px);" viewBox="0 0 280 180">
+      <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="0" style="right:9%; top:20%; width:clamp(155px, 18vw, 230px); height:clamp(98px, 11vw, 145px);" viewBox="0 0 280 180">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="0" style="left:18%; bottom:10%; width:clamp(120px, 13vw, 165px); height:clamp(76px, 9vw, 105px);" viewBox="0 0 240 150">
+      <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="0" style="right:2%; bottom:8%; width:clamp(170px, 20vw, 250px); height:clamp(108px, 13vw, 160px);" viewBox="0 0 280 180">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="18,16 262,16 232,164 48,164"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="-22" data-float="12" data-spin="0" style="right:11%; bottom:18%; width:clamp(120px, 14vw, 175px); height:clamp(76px, 9vw, 112px);" viewBox="0 0 240 150">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="0" style="left:14%; top:7%; width:clamp(130px, 15vw, 185px); height:clamp(82px, 9vw, 118px);" viewBox="0 0 240 150">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="0" style="left:18%; bottom:7%; width:clamp(140px, 16vw, 195px); height:clamp(88px, 10vw, 124px);" viewBox="0 0 240 150">
         <g class="shape-inner">
           <polygon fill="none" stroke="#ffffff" stroke-width="14" points="34,16 206,16 226,134 14,134"/>
         </g>
@@ -124,19 +169,34 @@ function getShapeMarkup(view) {
   }
 
   return `
-    <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="32" style="right:4%; top:12%; width:clamp(190px, 22vw, 285px); height:clamp(190px, 22vw, 285px);" viewBox="-130 -130 260 260">
+    <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="32" style="right:2%; top:6%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
         ${cloverPaths('#ffffff')}
       </g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="-30" data-float="14" data-spin="-38" style="right:10%; bottom:12%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-130 -130 260 260">
+    <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-38" style="right:10%; top:21%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
         <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
       </g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="42" style="left:18%; bottom:10%; width:clamp(96px, 11vw, 140px); height:clamp(96px, 11vw, 140px);" viewBox="-120 -120 240 240">
+    <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="28" style="right:3%; bottom:6%; width:clamp(150px, 17vw, 220px); height:clamp(150px, 17vw, 220px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
         ${cloverPaths('#ffffff')}
+      </g>
+    </svg>
+    <svg class="float-shape blend-diff" data-arc="-22" data-float="12" data-spin="-30" style="right:12%; bottom:18%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-130 -130 260 260">
+      <g class="shape-inner">
+        <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
+      </g>
+    </svg>
+    <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="36" style="left:14%; top:7%; width:clamp(110px, 12vw, 160px); height:clamp(110px, 12vw, 160px);" viewBox="-130 -130 260 260">
+      <g class="shape-inner">
+        ${cloverPaths('#ffffff')}
+      </g>
+    </svg>
+    <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="-42" style="left:18%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-130 -130 260 260">
+      <g class="shape-inner">
+        <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
       </g>
     </svg>
   `;
@@ -248,6 +308,7 @@ function transitionBgShapes(nextView, isInitial, seq, fastMode) {
           delay: index * 0.08,
           ease: 'power3.out',
           onComplete: function () {
+            gsap.set(svg, { clearProps: 'opacity,visibility' });
             settledCount += 1;
             if (settledCount === newShapes.length && seq === navSeq) {
               isTransitioning = false;
@@ -277,6 +338,7 @@ function transitionBgShapes(nextView, isInitial, seq, fastMode) {
       delay: enterDelayBase + index * (fastMode ? 0.03 : 0.07),
       ease: 'power3.inOut',
       onComplete: function () {
+        gsap.set(svg, { clearProps: 'opacity,visibility' });
         settledCount += 1;
         if (settledCount === newShapes.length && seq === navSeq) {
           isTransitioning = false;
