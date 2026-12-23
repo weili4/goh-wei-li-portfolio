@@ -77,13 +77,11 @@ Every foreground/background pair is checked against WCAG 2.x AA (4.5:1 normal te
 
 ## 5. Layout, Navigation & Routing
 
-### Asymmetrical Desktop Layout & Mobile Top Nav
-- **Desktop (`> 800px`):**
-  - Two-column asymmetrical grid: left column holds the `GOH WEI LI / GAME DESIGN & CODE` badge above a stacked, slightly tilted, borderless vertical game menu (`Home`, `Work`, `About`, `Contact`).
-  - Right column holds the active page content occupying the middle-to-right area so it intersects the diagonal background seam directly, using a clean matte ink surface integrated with the background instead of a rigid white-bordered card box.
-  - The Work project list maintains a stable desktop `min-height` so switching category filters never shrinks or snaps the window height.
-- **Mobile (`<= 800px`):**
-  - Collapses cleanly to a single column with a compact horizontal top navigation bar (4 equal targets, `>= 44x44px` touch areas, zero horizontal overflow).
+### Sculpted Asymmetric UI Windows & Unclipped Buttons
+- **No generic flat rectangular cards** and **no `clip-path` slicing borders off buttons**.
+- **Sculpted windows:** Content panels and case-study modals use sweeping asymmetric curved bottom corners, a thick curved colored under-rim peeking along the bottom and right edges, a curved header tab hugging the top-left corner, and a crisp geometric emblem breaking out of the corner boundary.
+- **Unclipped buttons:** Action buttons use clean `skewX(-10deg)` with intact borders, solid offset drop shadows, and counter-skewed upright labels so borders are never cut off.
+- **Slanted project ribbons:** Work rows use clean slanted game-menu ribbons that snap to high-contrast inverted ink with a crisp chromatic edge rim on hover/focus, while `.work-list` holds a stable desktop `min-height: 784px` so category filters never collapse or jump.
 
 ### Hash Routing
 - Views map to `#home`, `#work`, `#about`, and `#contact` (defaulting to `#home` when empty or unrecognized).
@@ -124,24 +122,21 @@ Every foreground/background pair is checked against WCAG 2.x AA (4.5:1 normal te
 - Never apply `isolation: isolate`, `filter`, `backdrop-filter`, or `opacity < 1` on `.bg-shapes` or any wrapper between `.bg-plane` and the `.blend-diff` SVG shapes, so `mix-blend-mode: difference` always inverts cleanly across the diagonal split and overlapping shapes.
 - Foreground `.shell` (`position: relative; z-index: 10;`) and `.modal-bg` (`z-index: 700;`) sit cleanly above `.bg-stage` on solid/high-opacity surfaces so text remains legible even while shapes glide behind them.
 
-### Bold, Clean Per-Page SVG Silhouettes & Intentional Overlaps
-Each page renders 2–3 bold, instantly recognizable silhouettes in pure `#ffffff` (`mix-blend-mode: difference`) with subtle, crisp halftone or diagonal-hatch accents — no cluttered double-stacked outlines. Shapes are placed so they intentionally cross the diagonal `.bg-plane` seam and overlap each other, creating crisp geometric color inversions:
-- **Home:** Bold organic wobbly circle crossing the diagonal seam + overlapping secondary circle with subtle halftone crescent + lower seam accent circle.
-- **Work:** Classic crisp 5-point star crossing the diagonal seam + overlapping clean 8-sided octagon with subtle diagonal hatch + small 4-point accent star (plus clean polygon emblems on each project row).
-- **About:** Clean bold trapezium crossing the diagonal seam + overlapping secondary trapezium with subtle halftone accent + lower accent trapezium.
-- **Contact:** Clean bold 4-petal clover crossing the diagonal seam + overlapping rotated 4-petal clover with subtle diagonal hatch + crisp accent ring.
+### Bespoke Vector Silhouettes & Chromatic Edge Overlaps
+Each view uses crafted smooth cubic-Bezier inline SVGs with subtle chromatic RGB edge offsets and deliberate `mix-blend-mode: difference` crossings over multi-band diagonal background planes:
+- **Home:** Sculpted 6-petal teardrop flower with chromatic RGB edge + overlapping mini-flower + bold organic wobbly circle crossing the diagonal seam.
+- **Work:** Crisp 5-point star + overlapping clean octagon crossing the diagonal seam.
+- **About:** Bold angled trapezium + overlapping secondary trapezium crossing the diagonal seam.
+- **Contact:** Sculpted 4-petal botanical clover with chromatic RGB edge + overlapping mini-clover crossing the diagonal seam.
 
 ---
 
-## 7. GSAP Background-Driven Transitions & Game-Feel Micro-Interactions
+## 7. GSAP Smooth Single-Tween Motion & Micro-Interactions
 
 ### GSAP Motion Engine (`assets/vendor/gsap.min.js`)
-- **Diagonal plane morph:** Switching views smoothly morphs `.bg-plane` `clip-path` and `--bg-a` / `--bg-b` colors (`0.65s cubic-bezier(0.45, 0, 0.55, 1)`) in sync with the GSAP shape timeline.
-- **Curved top-to-bottom shape travel (`power3.inOut`):**
-  - Outgoing shapes glide downward along a gentle curved arc (`y`, subtle `x`, `rotation`, `autoAlpha: 0`) with light stagger before cleanup.
-  - Incoming shapes glide smoothly from above along a curved arc into their resting positions, then hand off seamlessly to 60fps `sine.inOut` yoyo floating and slow linear rotation on inner `<g>` groups.
-  - Strictly GPU-composited transforms only (`x`, `y`, `rotation`, `scale`, `autoAlpha`, `clip-path`).
-- **Smooth Work filter transitions:** Clicking category filters keeps the Work list height stable (`min-height` on desktop) while GSAP fades and slides the filtered rows cleanly into place.
+- **Zero choppy multi-keyframe jerks:** Each shape enters along one continuous mathematical arc (parallel `y` with `power3.inOut` and `x` with `sine.inOut`) directly to its resting coordinate `(0, 0)`. Idle floating and slow rotation begin only in `onComplete` after the shape settles, eliminating mid-flight wobble or sudden jumps.
+- **Background-driven plane morph:** Layered diagonal background bands glide smoothly (`0.7s cubic-bezier(0.45, 0, 0.55, 1)`) in sync with the GSAP shape transition.
+- **Smooth Work filter transitions:** `.work-list` holds a stable desktop `min-height: 784px` while GSAP smoothly reveals filtered rows.
 
 ### Game-Feel Micro-Interactions
 - **Interactive affordances:** Every button, nav item, filter chip, project row, and link has `cursor: pointer`, a snappy hover response wrapped in `@media (hover: hover)`, a clear `:focus-visible` outline, and an immediate `:active` press snap (`transform: translateY(1px) scale(0.98)` — tactile on both mouse click and mobile tap).

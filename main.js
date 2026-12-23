@@ -1,4 +1,4 @@
-// portfolio navigation clean svg shapes gsap animations work filters and modal
+// portfolio navigation bespoke chromatic svgs smooth gsap motion filters and modal
 
 const VALID_VIEWS = ['home', 'work', 'about', 'contact'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,7 +34,7 @@ function polyPoints(sides, radius) {
   return pts.join(' ');
 }
 
-// build star polygon coordinates for svg shapes
+// build crisp star coordinates for svg shapes
 function starPoints(points, outerRadius, innerRadius) {
   const pts = [];
   for (let i = 0; i < points * 2; i++) {
@@ -47,32 +47,37 @@ function starPoints(points, outerRadius, innerRadius) {
   return pts.join(' ');
 }
 
-// build clean bold svg silhouettes positioned to cross the diagonal seam and overlap each other
-function getShapeMarkup(view, uid) {
-  const dotsId = 'dots' + uid;
-  const hatchId = 'hatch' + uid;
+// build smooth teardrop flower petals rotated around center
+function petalCluster(count, outerLen, width, fill) {
+  let out = '';
+  const step = 360 / count;
+  const d = 'M 0,-10 C ' + width + ',-' + (outerLen * 0.45) + ' ' + (width * 1.15) + ',-' + outerLen + ' 0,-' + outerLen + ' C -' + (width * 1.15) + ',-' + outerLen + ' -' + width + ',-' + (outerLen * 0.45) + ' 0,-10 Z';
+  for (let i = 0; i < count; i++) {
+    out += '<path d="' + d + '" fill="' + fill + '" transform="rotate(' + (i * step) + ')"/>';
+  }
+  out += '<circle cx="0" cy="0" r="18" fill="' + fill + '"/>';
+  return out;
+}
 
+// return bespoke svg shapes positioned to cross the diagonal seam and overlap cleanly
+function getShapeMarkup(view) {
   if (view === 'home') {
     return `
-      <svg class="float-shape blend-diff" data-curve="34" data-float-y="-16" data-spin="28" style="left:38%; top:8%; width:clamp(240px, 30vw, 370px); height:clamp(240px, 30vw, 370px);" viewBox="-120 -120 240 240">
-        <defs>
-          <pattern id="${dotsId}" width="11" height="11" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="1.9" fill="#110e17"/>
-          </pattern>
-        </defs>
+      <svg class="float-shape blend-diff" data-arc="42" data-float="-14" data-spin="30" style="left:36%; top:6%; width:clamp(220px, 28vw, 350px); height:clamp(220px, 28vw, 350px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>
-          <path fill="url(#${dotsId})" d="M 14,-74 C 50,-78 76,-36 70,6 C 72,42 36,72 -4,68 C -24,64 -34,34 -26,-4 C -20,-44 -6,-70 14,-74 Z" opacity="0.45"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-curve="-32" data-float-y="18" data-spin="-36" style="left:50%; top:34%; width:clamp(170px, 21vw, 250px); height:clamp(170px, 21vw, 250px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape" data-arc="-36" data-float="14" data-spin="-38" style="left:16%; bottom:5%; width:clamp(190px, 22vw, 270px); height:clamp(190px, 22vw, 270px);" viewBox="-130 -130 260 260">
         <g class="shape-inner">
-          <circle cx="0" cy="0" r="88" fill="#ffffff"/>
+          <g transform="translate(-5,-3)">${petalCluster(6, 102, 34, '#e11d48')}</g>
+          <g transform="translate(5,3)">${petalCluster(6, 102, 34, '#22c55e')}</g>
+          <g>${petalCluster(6, 102, 34, '#ffffff')}</g>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-curve="24" data-float-y="-12" data-spin="42" style="left:22%; bottom:6%; width:clamp(130px, 16vw, 190px); height:clamp(130px, 16vw, 190px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="28" data-float="-10" data-spin="24" style="left:28%; bottom:10%; width:clamp(90px, 10vw, 130px); height:clamp(90px, 10vw, 130px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
-          <circle cx="0" cy="0" r="82" fill="none" stroke="#ffffff" stroke-width="18"/>
+          ${petalCluster(6, 96, 32, '#ffffff')}
         </g>
       </svg>
     `;
@@ -80,25 +85,21 @@ function getShapeMarkup(view, uid) {
 
   if (view === 'work') {
     return `
-      <svg class="float-shape blend-diff" data-curve="36" data-float-y="-16" data-spin="32" style="left:44%; top:6%; width:clamp(240px, 29vw, 350px); height:clamp(240px, 29vw, 350px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="40" data-float="-14" data-spin="34" style="left:44%; top:5%; width:clamp(230px, 28vw, 340px); height:clamp(230px, 28vw, 340px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="${starPoints(5, 106, 44)}"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-curve="-30" data-float-y="16" data-spin="-38" style="left:35%; top:34%; width:clamp(180px, 22vw, 260px); height:clamp(180px, 22vw, 260px);" viewBox="-120 -120 240 240">
-        <defs>
-          <pattern id="${hatchId}" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-            <line x1="0" y1="0" x2="0" y2="11" stroke="#110e17" stroke-width="2.5"/>
-          </pattern>
-        </defs>
+      <svg class="float-shape blend-diff" data-arc="-34" data-float="14" data-spin="-40" style="left:33%; top:34%; width:clamp(170px, 20vw, 250px); height:clamp(170px, 20vw, 250px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="${polyPoints(8, 92)}"/>
-          <polygon fill="url(#${hatchId})" points="${polyPoints(8, 72)}" opacity="0.4"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-curve="22" data-float-y="-14" data-spin="44" style="right:6%; bottom:8%; width:clamp(130px, 15vw, 185px); height:clamp(130px, 15vw, 185px);" viewBox="-110 -110 220 220">
+      <svg class="float-shape" data-arc="26" data-float="-12" data-spin="28" style="left:14%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
-          <polygon fill="#ffffff" points="${starPoints(4, 92, 30)}"/>
+          <polygon fill="#ff2d55" transform="translate(-5,-3)" points="${starPoints(5, 92, 38)}"/>
+          <polygon fill="#19e66b" transform="translate(5,3)" points="${starPoints(5, 92, 38)}"/>
+          <polygon fill="#ffffff" points="${starPoints(5, 92, 38)}"/>
         </g>
       </svg>
     `;
@@ -106,104 +107,84 @@ function getShapeMarkup(view, uid) {
 
   if (view === 'about') {
     return `
-      <svg class="float-shape blend-diff" data-curve="32" data-float-y="-15" data-spin="0" style="left:32%; top:10%; width:clamp(240px, 32vw, 390px); height:clamp(150px, 20vw, 240px);" viewBox="0 0 380 240">
-        <defs>
-          <pattern id="${dotsId}" width="11" height="11" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="1.8" fill="#110e17"/>
-          </pattern>
-        </defs>
+      <svg class="float-shape blend-diff" data-arc="38" data-float="-14" data-spin="0" style="left:28%; top:8%; width:clamp(240px, 32vw, 380px); height:clamp(150px, 20vw, 240px);" viewBox="0 0 380 240">
         <g class="shape-inner">
-          <polygon fill="#ffffff" points="64,18 326,18 362,222 18,222"/>
-          <polygon fill="url(#${dotsId})" points="88,48 302,48 324,192 52,192" opacity="0.38"/>
+          <polygon fill="#ffffff" points="64,18 324,18 362,222 18,222"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-curve="-30" data-float-y="16" data-spin="0" style="left:46%; top:34%; width:clamp(190px, 24vw, 290px); height:clamp(120px, 15vw, 180px);" viewBox="0 0 280 180">
+      <svg class="float-shape blend-diff" data-arc="-32" data-float="14" data-spin="0" style="left:42%; top:32%; width:clamp(190px, 24vw, 290px); height:clamp(120px, 15vw, 180px);" viewBox="0 0 280 180">
         <g class="shape-inner">
           <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-curve="20" data-float-y="-12" data-spin="0" style="left:18%; bottom:8%; width:clamp(150px, 18vw, 220px); height:clamp(95px, 12vw, 140px);" viewBox="0 0 240 150">
+      <svg class="float-shape" data-arc="24" data-float="-10" data-spin="0" style="left:12%; bottom:8%; width:clamp(160px, 18vw, 220px); height:clamp(100px, 12vw, 140px);" viewBox="0 0 240 150">
         <g class="shape-inner">
-          <polygon fill="none" stroke="#ffffff" stroke-width="14" points="34,16 206,16 226,134 14,134"/>
+          <polygon fill="#ff2d55" transform="translate(-5,-3)" points="34,16 206,16 226,134 14,134"/>
+          <polygon fill="#19e66b" transform="translate(5,3)" points="34,16 206,16 226,134 14,134"/>
+          <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
         </g>
       </svg>
     `;
   }
 
   return `
-    <svg class="float-shape blend-diff" data-curve="34" data-float-y="-16" data-spin="34" style="left:40%; top:10%; width:clamp(220px, 28vw, 340px); height:clamp(220px, 28vw, 340px);" viewBox="-140 -140 280 280">
-      <defs>
-        <pattern id="${hatchId}" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="11" stroke="#110e17" stroke-width="2.5"/>
-        </pattern>
-      </defs>
+    <svg class="float-shape" data-arc="38" data-float="-14" data-spin="32" style="left:38%; top:8%; width:clamp(220px, 27vw, 330px); height:clamp(220px, 27vw, 330px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
-        <circle cx="-44" cy="-44" r="58" fill="#ffffff"/>
-        <circle cx="44" cy="-44" r="58" fill="#ffffff"/>
-        <circle cx="-44" cy="44" r="58" fill="#ffffff"/>
-        <circle cx="44" cy="44" r="58" fill="#ffffff"/>
-        <circle cx="44" cy="-44" r="40" fill="url(#${hatchId})" opacity="0.4"/>
-        <circle cx="-44" cy="44" r="40" fill="url(#${hatchId})" opacity="0.4"/>
+        <g transform="translate(-5,-3)">${petalCluster(4, 104, 48, '#e11d48')}</g>
+        <g transform="translate(5,3)">${petalCluster(4, 104, 48, '#22c55e')}</g>
+        <g>${petalCluster(4, 104, 48, '#ffffff')}</g>
       </g>
     </svg>
-    <svg class="float-shape blend-diff" data-curve="-32" data-float-y="16" data-spin="-40" style="left:52%; top:36%; width:clamp(165px, 21vw, 240px); height:clamp(165px, 21vw, 240px);" viewBox="-140 -140 280 280">
+    <svg class="float-shape blend-diff" data-arc="-34" data-float="14" data-spin="-38" style="left:50%; top:34%; width:clamp(165px, 20vw, 240px); height:clamp(165px, 20vw, 240px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
-        <circle cx="0" cy="-52" r="48" fill="#ffffff"/>
-        <circle cx="52" cy="0" r="48" fill="#ffffff"/>
-        <circle cx="0" cy="52" r="48" fill="#ffffff"/>
-        <circle cx="-52" cy="0" r="48" fill="#ffffff"/>
+        <g transform="rotate(45)">${petalCluster(4, 98, 44, '#ffffff')}</g>
       </g>
     </svg>
-    <svg class="float-shape blend-diff" data-curve="22" data-float-y="-12" data-spin="46" style="left:24%; bottom:8%; width:clamp(130px, 16vw, 185px); height:clamp(130px, 16vw, 185px);" viewBox="-120 -120 240 240">
+    <svg class="float-shape blend-diff" data-arc="24" data-float="-10" data-spin="42" style="left:18%; bottom:8%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
       <g class="shape-inner">
-        <circle cx="0" cy="0" r="80" fill="none" stroke="#ffffff" stroke-width="16"/>
+        ${petalCluster(4, 94, 42, '#ffffff')}
       </g>
     </svg>
   `;
 }
 
-// start smooth idle float and rotation on settled svg inner groups
-function startIdleMotion(svgNodes) {
+// start gentle idle float and spin only after a shape settles into place
+function startSingleIdle(svg, index) {
   if (!hasGsap || reducedMotion.matches) {
     return;
   }
+  const inner = svg.querySelector('.shape-inner');
+  if (!inner) {
+    return;
+  }
+  const floatY = parseFloat(svg.dataset.float || '-12');
+  const spinDur = parseFloat(svg.dataset.spin || '0');
 
-  svgNodes.forEach(function (svg, index) {
-    const inner = svg.querySelector('.shape-inner');
-    if (!inner) {
-      return;
-    }
-
-    const floatY = parseFloat(svg.dataset.floatY || '-14');
-    const spinDuration = parseFloat(svg.dataset.spin || '0');
-
-    gsap.to(inner, {
-      y: floatY,
-      duration: 3.6 + index * 0.7,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut'
-    });
-
-    if (spinDuration !== 0) {
-      gsap.to(inner, {
-        rotation: spinDuration > 0 ? 360 : -360,
-        duration: Math.abs(spinDuration),
-        repeat: -1,
-        ease: 'none',
-        transformOrigin: '50% 50%'
-      });
-    }
+  gsap.to(inner, {
+    y: floatY,
+    duration: 3.4 + index * 0.6,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut'
   });
+
+  if (spinDur !== 0) {
+    gsap.to(inner, {
+      rotation: spinDur > 0 ? 360 : -360,
+      duration: Math.abs(spinDur),
+      repeat: -1,
+      ease: 'none',
+      transformOrigin: '50% 50%'
+    });
+  }
 }
 
-// animate background shapes smoothly from top to bottom along curved arcs with gsap
+// animate shapes along one smooth continuous curve with zero sudden jumps
 function transitionBgShapes(nextView, isInitial) {
   shapeBatchId += 1;
-  const uid = shapeBatchId;
 
   if (!hasGsap || reducedMotion.matches) {
-    bgShapes.innerHTML = getShapeMarkup(nextView, uid);
+    bgShapes.innerHTML = getShapeMarkup(nextView);
     return;
   }
 
@@ -216,18 +197,25 @@ function transitionBgShapes(nextView, isInitial) {
       }
       gsap.killTweensOf(el);
 
-      const curve = parseFloat(el.dataset.curve || '28');
+      const arc = parseFloat(el.dataset.arc || '30');
       gsap.to(el, {
-        keyframes: [
-          { x: curve, y: '44vh', rotation: curve > 0 ? 10 : -10, autoAlpha: 0.92, duration: 0.3, ease: 'power2.in' },
-          { x: -curve * 0.6, y: '112vh', rotation: curve > 0 ? 22 : -22, autoAlpha: 0, duration: 0.34, ease: 'power2.out' }
-        ],
-        delay: index * 0.04,
+        y: '110vh',
+        rotation: arc > 0 ? 18 : -18,
+        autoAlpha: 0,
+        duration: 0.65,
+        delay: index * 0.05,
+        ease: 'power3.inOut',
         onComplete: function () {
           if (el.parentNode) {
             el.remove();
           }
         }
+      });
+      gsap.to(el, {
+        x: arc,
+        duration: 0.65,
+        delay: index * 0.05,
+        ease: 'sine.inOut'
       });
     });
   } else {
@@ -235,7 +223,7 @@ function transitionBgShapes(nextView, isInitial) {
   }
 
   const temp = document.createElement('div');
-  temp.innerHTML = getShapeMarkup(nextView, uid);
+  temp.innerHTML = getShapeMarkup(nextView);
   const newShapes = Array.from(temp.children);
 
   newShapes.forEach(function (svg, index) {
@@ -244,38 +232,51 @@ function transitionBgShapes(nextView, isInitial) {
     if (isInitial) {
       gsap.fromTo(
         svg,
-        { y: -36, autoAlpha: 0, scale: 0.94 },
+        { y: -42, autoAlpha: 0, scale: 0.94 },
         {
           y: 0,
           autoAlpha: 1,
           scale: 1,
-          duration: 0.72,
-          delay: index * 0.08,
-          ease: 'power3.out'
+          duration: 0.78,
+          delay: index * 0.09,
+          ease: 'power3.out',
+          onComplete: function () {
+            startSingleIdle(svg, index);
+          }
         }
       );
       return;
     }
 
-    const curve = parseFloat(svg.dataset.curve || '28');
+    const arc = parseFloat(svg.dataset.arc || '30');
     gsap.set(svg, {
-      x: -curve,
-      y: '-105vh',
-      rotation: curve > 0 ? -18 : 18,
-      scale: 0.92,
+      x: -arc,
+      y: '-95vh',
+      rotation: arc > 0 ? -16 : 16,
+      scale: 0.94,
       autoAlpha: 0
     });
 
     gsap.to(svg, {
-      keyframes: [
-        { x: curve * 0.7, y: '-14vh', rotation: curve > 0 ? -4 : 4, scale: 1.01, autoAlpha: 1, duration: 0.44, ease: 'power2.out' },
-        { x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 0.38, ease: 'sine.inOut' }
-      ],
-      delay: 0.06 + index * 0.07
+      y: 0,
+      rotation: 0,
+      scale: 1,
+      autoAlpha: 1,
+      duration: 0.86,
+      delay: 0.06 + index * 0.08,
+      ease: 'power3.inOut',
+      onComplete: function () {
+        startSingleIdle(svg, index);
+      }
+    });
+
+    gsap.to(svg, {
+      x: 0,
+      duration: 0.86,
+      delay: 0.06 + index * 0.08,
+      ease: 'sine.inOut'
     });
   });
-
-  startIdleMotion(newShapes);
 }
 
 // read hash route and fall back to home
@@ -323,7 +324,7 @@ function switchView(nextView, isInitial) {
     gsap.fromTo(
       activeSection,
       { autoAlpha: 0, y: isInitial ? 12 : 18 },
-      { autoAlpha: 1, y: 0, duration: 0.42, ease: 'power3.out', clearProps: 'transform' }
+      { autoAlpha: 1, y: 0, duration: 0.44, ease: 'power3.out', clearProps: 'transform' }
     );
   }
 
@@ -332,7 +333,7 @@ function switchView(nextView, isInitial) {
   }
 }
 
-// render filtered project rows smoothly without collapsing panel height
+// render filtered project rows smoothly without collapsing window height
 function renderWorkList(animateRows) {
   workList.innerHTML = '';
 
@@ -371,14 +372,14 @@ function renderWorkList(animateRows) {
   if (animateRows && createdRows.length > 0 && hasGsap && !reducedMotion.matches) {
     gsap.fromTo(
       createdRows,
-      { autoAlpha: 0, y: 10 },
+      { autoAlpha: 0, x: 14 },
       {
         autoAlpha: 1,
-        y: 0,
+        x: 0,
         duration: 0.28,
         stagger: 0.035,
         ease: 'power2.out',
-        clearProps: 'transform,opacity'
+        clearProps: 'x,opacity'
       }
     );
   }
@@ -428,7 +429,7 @@ function openModal(project, triggerEl) {
   }).join('');
 
   const linkMarkup = project.link
-    ? `<a class="modal-cta" href="${project.link.url}" target="_blank" rel="noopener noreferrer">${project.link.label}</a>`
+    ? `<a class="modal-cta" href="${project.link.url}" target="_blank" rel="noopener noreferrer"><span class="btn-label">${project.link.label}</span></a>`
     : `<span class="modal-link-note">${project.linkNote || 'Code available on request.'}</span>`;
 
   modalBody.innerHTML = `
@@ -460,7 +461,7 @@ function openModal(project, triggerEl) {
 
     <div class="modal-foot">
       ${linkMarkup}
-      <button type="button" class="modal-close" id="modalCloseFoot">Close</button>
+      <button type="button" class="modal-close" id="modalCloseFoot"><span class="btn-label">Close</span></button>
     </div>
   `;
 
@@ -473,8 +474,8 @@ function openModal(project, triggerEl) {
   if (hasGsap && !reducedMotion.matches) {
     gsap.fromTo(
       modalCard,
-      { autoAlpha: 0, y: 16, scale: 0.97 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out', clearProps: 'transform' }
+      { autoAlpha: 0, y: 18, scale: 0.96 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'power3.out', clearProps: 'transform' }
     );
   }
 
@@ -549,6 +550,20 @@ function copyText(value, label) {
     showToast(value);
   }
   document.body.removeChild(area);
+}
+
+// animate home corner emblem slowly with gsap
+function initCornerEmblem() {
+  const emblem = document.querySelector('.corner-emblem');
+  if (emblem && hasGsap && !reducedMotion.matches) {
+    gsap.to(emblem, {
+      rotation: 360,
+      duration: 20,
+      repeat: -1,
+      ease: 'none',
+      transformOrigin: '50% 50%'
+    });
+  }
 }
 
 // wire navigation links and subtle background hover nudge
@@ -638,5 +653,6 @@ window.addEventListener('hashchange', function () {
 });
 
 // initial page render
+initCornerEmblem();
 renderWorkList(false);
 switchView(getViewFromHash(), true);
