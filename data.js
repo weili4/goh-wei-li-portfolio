@@ -125,7 +125,7 @@ window.PORTFOLIO_DATA = {
         { type: 'image', src: 'assets/media/vthere-victoria.jpg', caption: 'Victoria Dock scene in VR' },
         { type: 'image', src: 'assets/media/vthere-chinatown.jpg', caption: 'Chinatown exhibit scene' },
         { type: 'image', src: 'assets/media/vthere-bouncer.jpg', caption: 'NPC character with head and eye tracking' },
-        { type: 'image', src: 'assets/media/vthere-guide.jpg', caption: 'Museum guide NPC interaction' }
+        { type: 'image', src: 'assets/media/vthere-guide.jpg', caption: 'Museum guide NPC waving with rigged animation' }
       ]
     },
     {
@@ -224,9 +224,9 @@ window.PORTFOLIO_DATA = {
       link: null,
       media: [
         { type: 'youtube', src: 'https://www.youtube.com/embed/6qrye-5PMmM', caption: 'Gameplay demonstration' },
-        { type: 'image', src: 'assets/media/fps-1.png', caption: 'FPS view and weapon system' },
+        { type: 'image', src: 'assets/media/fps-1.png', caption: 'Crouching with the weapon' },
         { type: 'image', src: 'assets/media/fps-2.png', caption: 'Weapon wheel and switching' },
-        { type: 'image', src: 'assets/media/fps-3.png', caption: 'Targets and destructible props' }
+        { type: 'image', src: 'assets/media/fps-3.png', caption: 'Aiming with the bow weapon' }
       ]
     },
     {
@@ -257,9 +257,9 @@ window.PORTFOLIO_DATA = {
       },
       media: [
         { type: 'youtube', src: 'https://www.youtube.com/embed/--6IZebkc5s', caption: 'Level design walkthrough with commentary (17 min)' },
-        { type: 'image', src: 'assets/media/ue5-1.png', caption: 'Blockout layout view' },
-        { type: 'image', src: 'assets/media/ue5-2.png', caption: 'Encounter area and sightlines' },
-        { type: 'image', src: 'assets/media/ue5-3.png', caption: 'Progression flow and exit area' }
+        { type: 'image', src: 'assets/media/ue5-1.png', caption: 'Full blockout overview' },
+        { type: 'image', src: 'assets/media/ue5-2.png', caption: 'Curved hallway section of the blockout' },
+        { type: 'image', src: 'assets/media/ue5-3.png', caption: 'Inside one section of the blockout' }
       ]
     },
     {
@@ -286,9 +286,9 @@ window.PORTFOLIO_DATA = {
       link: null,
       media: [
         { type: 'youtube', src: 'https://www.youtube.com/embed/Q2lmfJV_DcA', caption: 'Level design commentary walkthrough (10 min)' },
-        { type: 'image', src: 'assets/media/pico8-ld-1.png', caption: 'Opening platforming room' },
-        { type: 'image', src: 'assets/media/pico8-ld-2.png', caption: 'Mid-level challenge section' },
-        { type: 'image', src: 'assets/media/pico8-ld-3.png', caption: 'Final climb layout' }
+        { type: 'image', src: 'assets/media/pico8-ld-1.png', caption: 'Level screenshot 1' },
+        { type: 'image', src: 'assets/media/pico8-ld-2.png', caption: 'Level screenshot 2' },
+        { type: 'image', src: 'assets/media/pico8-ld-3.png', caption: 'Level screenshot 3' }
       ]
     },
     {
@@ -317,8 +317,8 @@ window.PORTFOLIO_DATA = {
       media: [
         { type: 'youtube', src: 'https://www.youtube.com/embed/KPpdk33gRfs', caption: '2D platformer AI and inventory commentary' },
         { type: 'youtube', src: 'https://www.youtube.com/embed/LqjOKTeKlQs', caption: 'Top-down OpenGL NPC AI commentary' },
-        { type: 'image', src: 'assets/media/gp-ai-1.png', caption: '2D platformer in C++' },
-        { type: 'image', src: 'assets/media/gp-ai-2.png', caption: 'Top-down OpenGL AI scene' }
+        { type: 'image', src: 'assets/media/gp-ai-1.png', caption: '2D platformer assignment screenshot' },
+        { type: 'image', src: 'assets/media/gp-ai-2.png', caption: 'Top-down game screenshot' }
       ]
     },
     {
@@ -346,8 +346,8 @@ window.PORTFOLIO_DATA = {
       media: [
         { type: 'youtube', src: 'https://www.youtube.com/embed/flMXb1i-djc', caption: 'Boom Carnival trailer' },
         { type: 'image', src: 'assets/media/boom-1.png', caption: 'Main carnival scene' },
-        { type: 'image', src: 'assets/media/boom-2.png', caption: 'Platforming and crate puzzles' },
-        { type: 'image', src: 'assets/media/boom-3.png', caption: 'OpenGL scene view' }
+        { type: 'image', src: 'assets/media/boom-2.png', caption: 'Player on a platform with my dialogue UI at the bottom' },
+        { type: 'image', src: 'assets/media/boom-3.png', caption: 'Crate puzzle section' }
       ]
     },
     {
