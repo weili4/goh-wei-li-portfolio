@@ -1214,9 +1214,20 @@ function openModal(project, triggerEl) {
     return '<li>' + line + '</li>';
   }).join('');
 
-  const linkMarkup = project.link
-    ? `<a class="modal-cta" href="${project.link.url}" target="_blank" rel="noopener noreferrer"><span class="btn-label">${project.link.label}</span></a>`
-    : `<span class="modal-link-note">${project.linkNote || 'Code available on request.'}</span>`;
+  let footMarkup = '';
+  if (project.link) {
+    footMarkup = `
+      <div class="modal-foot">
+        <a class="modal-cta" href="${project.link.url}" target="_blank" rel="noopener noreferrer"><span class="btn-label">${project.link.label}</span></a>
+      </div>
+    `;
+  } else if (project.linkNote) {
+    footMarkup = `
+      <div class="modal-foot">
+        <span class="modal-link-note">${project.linkNote}</span>
+      </div>
+    `;
+  }
 
   modalBody.innerHTML = `
     <div class="modal-meta">
@@ -1245,9 +1256,7 @@ function openModal(project, triggerEl) {
       ${renderMediaSlots(project.media)}
     </div>
 
-    <div class="modal-foot">
-      ${linkMarkup}
-    </div>
+    ${footMarkup}
   `;
 
   hideWorkPreview();

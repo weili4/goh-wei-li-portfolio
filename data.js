@@ -198,7 +198,6 @@ window.PORTFOLIO_DATA = {
       ],
       notBuilt: 'Solo C++ coursework project; no third-party networking frameworks used.',
       link: null,
-      linkNote: 'Code available on request while the repository is private.',
       media: []
     },
     {
@@ -222,7 +221,6 @@ window.PORTFOLIO_DATA = {
       ],
       notBuilt: '3D environment and weapon meshes used standard coursework assets; all listed shaders and FPS C# scripts were written by me.',
       link: null,
-      linkNote: 'Code available on request while the repositories are private.',
       media: []
     },
     {
@@ -316,7 +314,6 @@ window.PORTFOLIO_DATA = {
       ],
       notBuilt: 'Team coursework projects; codebases remain private until cleaned for public release.',
       link: null,
-      linkNote: 'Code available on request while the repositories are private.',
       media: []
     }
   ]
