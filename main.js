@@ -1331,14 +1331,51 @@ function applyShapeParallax(nx, ny, dur) {
   });
 }
 
-// desktop mouse parallax for background shapes
-function handleMouseParallax(event) {
-  if (!supportsHover.matches) {
+// smooth damped mouse parallax for background shapes with zero entry jolt
+let parallaxTargetX = 0;
+let parallaxTargetY = 0;
+let parallaxCurX = 0;
+let parallaxCurY = 0;
+let parallaxActive = false;
+
+function tickShapeParallax() {
+  if (!parallaxActive || reducedMotion.matches) {
     return;
   }
-  const nx = (event.clientX / window.innerWidth) * 2 - 1;
-  const ny = (event.clientY / window.innerHeight) * 2 - 1;
-  applyShapeParallax(nx, ny, 0.75);
+  const dx = parallaxTargetX - parallaxCurX;
+  const dy = parallaxTargetY - parallaxCurY;
+  if (Math.abs(dx) < 0.0008 && Math.abs(dy) < 0.0008) {
+    parallaxActive = false;
+    return;
+  }
+  parallaxCurX += dx * 0.065;
+  parallaxCurY += dy * 0.065;
+
+  document.querySelectorAll('.float-shape, .uw-shape').forEach(function (svg) {
+    const layer = svg.querySelector('.shape-parallax');
+    if (!layer) {
+      return;
+    }
+    const depth = parseFloat(svg.dataset.depth || '14');
+    gsap.set(layer, {
+      x: parallaxCurX * depth,
+      y: parallaxCurY * depth
+    });
+  });
+}
+
+if (hasGsap) {
+  gsap.ticker.add(tickShapeParallax);
+}
+
+// desktop mouse parallax for background shapes
+function handleMouseParallax(event) {
+  if (!supportsHover.matches || !hasGsap || reducedMotion.matches) {
+    return;
+  }
+  parallaxTargetX = (event.clientX / window.innerWidth) * 2 - 1;
+  parallaxTargetY = (event.clientY / window.innerHeight) * 2 - 1;
+  parallaxActive = true;
 }
 
 // gentle mobile tilt parallax without permission popups and scroll fallback
@@ -1372,35 +1409,69 @@ function initMobileParallax() {
   }, { passive: true });
 }
 
-// add very subtle desktop 3d tilt to a surface while keeping text sharp
+// add very subtle damped desktop 3d tilt with gentle ramp in on mouse entry
 function attachSubtleTilt(el, maxDeg, perspective) {
   if (!el || !hasGsap || !supportsHover.matches || reducedMotion.matches) {
     return;
   }
+  let targetRX = 0;
+  let targetRY = 0;
+  let curRX = 0;
+  let curRY = 0;
+  let hovering = false;
+  let ticking = false;
+
+  function stepTilt() {
+    if (!ticking) {
+      return;
+    }
+    const factor = hovering ? 0.075 : 0.09;
+    curRX += (targetRX - curRX) * factor;
+    curRY += (targetRY - curRY) * factor;
+
+    if (!hovering && Math.abs(curRX) < 0.01 && Math.abs(curRY) < 0.01) {
+      curRX = 0;
+      curRY = 0;
+      ticking = false;
+      gsap.set(el, { clearProps: 'transform' });
+      return;
+    }
+
+    gsap.set(el, {
+      rotateX: curRX,
+      rotateY: curRY,
+      transformPerspective: perspective
+    });
+  }
+
+  gsap.ticker.add(stepTilt);
+
+  el.addEventListener('mouseenter', function () {
+    if (compactLayout.matches || reducedMotion.matches || isTransitioning) {
+      return;
+    }
+    hovering = true;
+    ticking = true;
+  });
+
   el.addEventListener('mousemove', function (event) {
-    if (compactLayout.matches || reducedMotion.matches) {
+    if (compactLayout.matches || reducedMotion.matches || isTransitioning) {
       return;
     }
     const rect = el.getBoundingClientRect();
     const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const py = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-    gsap.to(el, {
-      rotateY: px * maxDeg,
-      rotateX: -py * maxDeg,
-      transformPerspective: perspective,
-      duration: 0.4,
-      ease: 'power2.out',
-      overwrite: 'auto'
-    });
+    targetRY = px * maxDeg;
+    targetRX = -py * maxDeg;
+    hovering = true;
+    ticking = true;
   });
+
   el.addEventListener('mouseleave', function () {
-    gsap.to(el, {
-      rotateX: 0,
-      rotateY: 0,
-      duration: 0.5,
-      ease: 'power2.out',
-      clearProps: 'transform'
-    });
+    hovering = false;
+    targetRX = 0;
+    targetRY = 0;
+    ticking = true;
   });
 }
 
