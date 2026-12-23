@@ -142,6 +142,7 @@ function playSfx(name) {
   }
 }
 const workList = document.getElementById('workList');
+const workReel = document.getElementById('workReel');
 const workReelTrack = document.getElementById('workReelTrack');
 const workEmpty = document.getElementById('workEmpty');
 const filterBar = document.getElementById('filterBar');
@@ -1276,41 +1277,157 @@ function openProjectInWork(project) {
   openModal(project, matchingRow || null);
 }
 
-// render looping preview reel of the top five most relevant projects
+// damped marquee physics and click drag scrolling for the work preview reel
+let reelOffset = 0;
+let reelHalfWidth = 0;
+let reelSpeed = 48;
+let reelHovered = false;
+let reelDragging = false;
+let reelDragMoved = false;
+let reelDragStartX = 0;
+let reelDragStartOffset = 0;
+
+function wrapReelOffset() {
+  if (reelHalfWidth <= 0) {
+    return;
+  }
+  while (reelOffset <= -reelHalfWidth) {
+    reelOffset += reelHalfWidth;
+  }
+  while (reelOffset > 0) {
+    reelOffset -= reelHalfWidth;
+  }
+}
+
+function tickWorkReel(time, deltaTime) {
+  if (!workReelTrack || currentView !== 'work' || reducedMotion.matches) {
+    return;
+  }
+  if (reelHalfWidth <= 0) {
+    reelHalfWidth = workReelTrack.scrollWidth / 2;
+  }
+  if (reelHalfWidth <= 0) {
+    return;
+  }
+  if (!reelDragging) {
+    const targetSpeed = reelHovered ? 0 : 48;
+    reelSpeed += (targetSpeed - reelSpeed) * 0.2;
+    if (Math.abs(reelSpeed) > 0.1) {
+      const dt = Math.min(50, deltaTime || 16.6) / 1000;
+      reelOffset -= reelSpeed * dt;
+      wrapReelOffset();
+    }
+  }
+  workReelTrack.style.transform = 'translate3d(' + reelOffset.toFixed(2) + 'px, 0, 0)';
+}
+
+if (hasGsap) {
+  gsap.ticker.add(tickWorkReel);
+}
+
+// render looping draggable preview reel showing all projects with thumbnails
 function renderWorkReel() {
   if (!workReelTrack) {
     return;
   }
   workReelTrack.innerHTML = '';
 
-  const topFive = getVisibleProjects()
+  const allWithThumbs = getVisibleProjects()
     .filter(function (p) { return Boolean(p.thumb); })
-    .sort(function (a, b) { return (b.relevance || 0) - (a.relevance || 0); })
-    .slice(0, 5);
+    .sort(function (a, b) { return (b.relevance || 0) - (a.relevance || 0); });
 
-  const looped = topFive.concat(topFive);
+  const looped = allWithThumbs.concat(allWithThumbs);
   looped.forEach(function (project, idx) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'reel-card';
-    if (idx >= topFive.length) {
+    if (idx >= allWithThumbs.length) {
       card.setAttribute('tabindex', '-1');
       card.setAttribute('aria-hidden', 'true');
     } else {
       card.setAttribute('aria-label', 'Preview ' + project.title);
     }
     card.innerHTML = `
-      <img class="reel-thumb" src="${project.thumb}" alt="" loading="lazy">
+      <img class="reel-thumb" src="${project.thumb}" alt="" draggable="false" loading="lazy">
       <span class="reel-cap">
         <span class="reel-title">${project.title}</span>
       </span>
     `;
-    card.addEventListener('click', function () {
+    card.addEventListener('click', function (event) {
+      if (reelDragMoved) {
+        event.preventDefault();
+        return;
+      }
       const matchingRow = workList.querySelector('[data-project-id="' + project.id + '"]');
       openModal(project, matchingRow || card);
     });
     workReelTrack.appendChild(card);
   });
+
+  reelOffset = 0;
+  reelHalfWidth = 0;
+}
+
+// wire hover braking and left click horizontal drag on the work reel
+if (workReel) {
+  workReel.addEventListener('mouseenter', function () {
+    reelHovered = true;
+  });
+  workReel.addEventListener('mouseleave', function () {
+    reelHovered = false;
+  });
+  workReel.addEventListener('focusin', function () {
+    reelHovered = true;
+  });
+  workReel.addEventListener('focusout', function (event) {
+    if (!workReel.contains(event.relatedTarget)) {
+      reelHovered = false;
+    }
+  });
+
+  workReel.addEventListener('pointerdown', function (event) {
+    if (event.button !== 0 || reducedMotion.matches) {
+      return;
+    }
+    if (reelHalfWidth <= 0 && workReelTrack) {
+      reelHalfWidth = workReelTrack.scrollWidth / 2;
+    }
+    reelDragging = true;
+    reelDragMoved = false;
+    reelSpeed = 0;
+    reelDragStartX = event.clientX;
+    reelDragStartOffset = reelOffset;
+    workReel.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', function (event) {
+    if (!reelDragging) {
+      return;
+    }
+    const dx = event.clientX - reelDragStartX;
+    if (Math.abs(dx) > 6) {
+      reelDragMoved = true;
+    }
+    reelOffset = reelDragStartOffset + dx;
+    wrapReelOffset();
+    if (workReelTrack) {
+      workReelTrack.style.transform = 'translate3d(' + reelOffset.toFixed(2) + 'px, 0, 0)';
+    }
+  });
+
+  function endReelDrag() {
+    if (!reelDragging) {
+      return;
+    }
+    reelDragging = false;
+    workReel.classList.remove('is-dragging');
+    setTimeout(function () {
+      reelDragMoved = false;
+    }, 30);
+  }
+
+  window.addEventListener('pointerup', endReelDrag);
+  window.addEventListener('pointercancel', endReelDrag);
 }
 
 // render three image only featured project tiles with hover reveal
@@ -1353,12 +1470,10 @@ function showWorkPreview(project, rowEl) {
     return;
   }
 
-  const firstMedia = (project.media || []).find(function (m) {
-    return m.type === 'image' || m.type === 'gif';
-  });
-  const src = (firstMedia && firstMedia.src) || project.thumb || '';
+  const src = project.thumb || '';
+  const metaTag = [project.year, project.team].filter(Boolean).join(' · ');
 
-  workPreviewTag.textContent = project.featuredTag || project.status;
+  workPreviewTag.textContent = metaTag || project.featuredTag || '';
   workPreviewTitle.textContent = project.title;
 
   if (src) {
@@ -1383,7 +1498,7 @@ function showWorkPreview(project, rowEl) {
 
   if (fitsBeside && rowEl) {
     workPreview.classList.remove('dock-corner');
-    const cardW = Math.min(264, Math.floor(availRight));
+    const cardW = Math.min(300, Math.floor(availRight));
     workPreview.style.width = cardW + 'px';
     workPreview.style.left = Math.round(sideLeft) + 'px';
 

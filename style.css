@@ -1272,48 +1272,41 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   color: var(--text-muted);
 }
 
-/* auto scrolling preview reel for top five projects above work filters */
+/* auto scrolling draggable preview reel for all projects above work filters */
 .work-reel {
   position: relative;
   width: 100%;
   overflow: hidden;
   margin-bottom: 18px;
-  padding: 2px 0 6px;
-  mask-image: linear-gradient(90deg, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+  padding: 2px 0 8px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 3%, #000000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 3%, #000000 97%, transparent 100%);
+}
+
+.work-reel.is-dragging {
+  cursor: grabbing;
 }
 
 .work-reel-track {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   width: max-content;
-  animation: reelScroll 28s linear infinite;
   will-change: transform;
-}
-
-.work-reel:hover .work-reel-track,
-.work-reel:focus-within .work-reel-track {
-  animation-play-state: paused;
-}
-
-@keyframes reelScroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
 }
 
 .reel-card {
   position: relative;
   flex-shrink: 0;
-  width: 214px;
+  width: 248px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.36);
   background: var(--ink-solid);
   box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  cursor: inherit;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -1322,6 +1315,8 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
   transition: transform 0.26s var(--ease-snap);
 }
 
@@ -1330,7 +1325,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   inset: 0;
   display: flex;
   align-items: flex-end;
-  padding: 8px 10px;
+  padding: 9px 11px;
   text-align: left;
   background: linear-gradient(180deg, rgba(17, 14, 23, 0.05) 35%, rgba(17, 14, 23, 0.92) 100%);
 }
@@ -1338,7 +1333,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 .reel-title {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.96rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   line-height: 1.08;
@@ -2324,7 +2319,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   left: 0;
   top: 0;
   z-index: 500;
-  width: 264px;
+  width: 300px;
   background: var(--ink-solid);
   border: 3px solid #ffffff;
   box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
@@ -2723,7 +2718,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   }
 
   .reel-card {
-    width: 176px;
+    width: 198px;
   }
 
   .work-row,
