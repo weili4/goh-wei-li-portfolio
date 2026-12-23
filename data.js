@@ -11,8 +11,8 @@ window.PORTFOLIO_DATA = {
     brandRole: 'Game Design & Code',
     role: 'Game Development & Technology Student',
     pageTitle: 'Goh Wei Li | Game Design and Programming',
-    bio: 'Year 2 student at Nanyang Polytechnic focused on game design and gameplay programming. I build gameplay systems, levels, and shaders, and worked on a Meta Quest VR title released on the Meta Store.',
-    aboutLead: 'I focus on game design and gameplay programming, with attention to game feel and how players read and interact with systems. Former ITE Top Student, now studying at Nanyang Polytechnic.',
+    bio: 'Year 2 student at Nanyang Polytechnic studying Game Development & Technology. I focus on game design and gameplay programming, building gameplay systems, level blockouts, AI, and shaders. I also worked on a Meta Quest VR game that shipped on the Meta Store.',
+    aboutLead: 'I like building gameplay systems, NPC AI, and level designs that feel good to play and make sense to the player. Former ITE Top Student, currently in Year 2 at Nanyang Polytechnic.',
     location: 'Yishun, Singapore',
     timezone: 'Asia/Singapore',
     timezoneLabel: 'SGT',
@@ -38,15 +38,15 @@ window.PORTFOLIO_DATA = {
         current: true,
         year: '2025 - 2028',
         title: 'Nanyang Polytechnic, Diploma in Game Development & Technology',
-        description: "Cumulative GPA 3.88. Director's List for Sem 2 2025/26 and Sem 1 2026/27.",
+        description: "3-year full-time diploma (C70). Cumulative GPA 3.88. Director's List for Sem 2 2025/26 and Sem 1 2026/27.",
         distinctions: '6 Distinctions: DX1135 Game Project Management, DX1137 CG Simulation Project, DX1226 2D Game Engine Application, DX1227 Gameplay Programming, DX1228 Game Physics Programming, DX1231 2D Game Project.'
       },
       {
         visible: true,
         current: false,
-        year: '2023 - 2024',
+        year: '2024',
         title: 'Vthere Studios, Game Developer Intern',
-        description: 'Worked on The Mysterious Case of the Stolen Artefact (Meta Quest). Coded core VR interactions and NPC systems in Unity using Agile and Plastic SCM, integrated rigged 3D characters and baked lighting with artists, and optimised scenes for Meta Quest 3.'
+        description: 'ITE internship working on The Mysterious Case of the Stolen Artefact for Meta Quest. Coded teleport anchors, NPC pathing and head/eye tracking, and scene transitions in Unity using Agile and Plastic SCM, and optimised scenes for Meta Quest 3.'
       },
       {
         visible: true,
@@ -60,7 +60,7 @@ window.PORTFOLIO_DATA = {
         current: false,
         year: '2023',
         title: 'Google IT Support Certificate',
-        description: 'Coursera certification covering networking, systems administration, and troubleshooting.'
+        description: 'Coursera certificate covering networking, systems administration, and troubleshooting.'
       }
     ],
 
@@ -68,7 +68,7 @@ window.PORTFOLIO_DATA = {
       {
         visible: true,
         group: 'Engines & Graphics',
-        items: ['Unity 6', 'URP', 'Unreal Engine 5', 'OpenGL', 'HLSL / ShaderLab', 'Blender']
+        items: ['Unity 6', 'URP', 'Unreal Engine 5', 'OpenGL', 'HLSL / ShaderLab', 'PICO-8', 'Blender (basic)']
       },
       {
         visible: true,
@@ -98,28 +98,33 @@ window.PORTFOLIO_DATA = {
       featured: true,
       featuredTag: 'Shipped VR',
       sides: 12,
-      thumb: 'assets/media/thumb-vthere.svg',
+      thumb: 'assets/media/vthere-victoria.jpg',
       categories: ['vr', 'gameplay'],
       status: 'Shipped',
       title: 'The Mysterious Case of the Stolen Artefact',
-      summary: 'Meta Quest VR museum mystery game built during internship at Vthere Studios.',
+      summary: 'Meta Quest VR museum mystery game built during my internship at Vthere Studios.',
       role: 'VR Programmer Intern',
       stack: 'Unity, C#, Meta Quest 3, Plastic SCM',
-      year: '2023 - 2024',
-      goal: 'Rebuild core VR gameplay from an early prototype into a stable, comfortable Meta Quest title ready for release.',
+      year: '2024',
+      goal: 'Help turn an early VR prototype into a stable, comfortable Meta Quest game ready for release on the Meta Store.',
       built: [
         'Teleport anchor system for guided room movement',
         'NPC movement and pathing across museum exhibits',
         'NPC head and eye rotation tracking toward the player',
         'Scene transitions and Meta Quest 3 scene optimisation',
-        'Integration of rigged 3D characters and baked lighting with artists'
+        'Integrating rigged 3D characters and baked lighting with artists'
       ],
-      notBuilt: 'VR locomotion rig, non-UI dialogue backend, and lip sync used Unity Asset Store packages. 3D art and character assets were created by Vthere Studios colleagues.',
+      notBuilt: 'VR locomotion rig, non-UI dialogue backend, and lip sync used Unity Asset Store packages. 3D art and character assets were made by colleagues at Vthere Studios.',
       link: {
         label: 'Meta Quest Store',
         url: 'https://www.meta.com/experiences/mysterious-case-of-the-stolen-artefact/8685800541517208/'
       },
-      media: []
+      media: [
+        { type: 'image', src: 'assets/media/vthere-victoria.jpg', caption: 'Victoria Dock scene in VR' },
+        { type: 'image', src: 'assets/media/vthere-chinatown.jpg', caption: 'Chinatown exhibit scene' },
+        { type: 'image', src: 'assets/media/vthere-bouncer.jpg', caption: 'NPC character with head and eye tracking' },
+        { type: 'image', src: 'assets/media/vthere-guide.jpg', caption: 'Museum guide NPC interaction' }
+      ]
     },
     {
       id: 'nyp-cloud-game',
@@ -127,69 +132,242 @@ window.PORTFOLIO_DATA = {
       featured: true,
       featuredTag: 'Unity 6',
       sides: 9,
-      thumb: 'assets/media/thumb-cloud.svg',
+      thumb: 'assets/media/cloud-1.png',
       categories: ['gameplay'],
       status: 'Public Repo',
       title: 'NYP Cloud Computing Game',
       summary: 'Unity 6 WebGL game for NYP Open House 2027 backed by Cloud Run and Vertex AI.',
       role: 'Gameplay Programmer & Designer',
       stack: 'Unity 6, C#, WebGL, Git',
-      year: 'Nov 2026 - Jan 2027',
-      goal: 'Create snappy browser-playable minigames and responsive game feel for prospective students visiting Open House.',
+      year: 'Sep - Dec 2026',
+      goal: 'Build fun browser-playable minigames and responsive game feel for visitors at NYP Open House.',
       built: [
         'Cut the Wires, a 5-level Bezier puzzle minigame',
         'Dialogue system, camera shakes, cutscenes, minimap, and NPC AI',
         '128x128 blinking pixel-art character portraits',
-        'WebGL build integration with team Git workflow'
+        'WebGL build integration using our team Git workflow'
       ],
       notBuilt: 'Cloud Run hosting and Vertex AI backend services were built with teammates in the NYP Cloud Computing Club.',
       link: {
         label: 'GitHub Repository',
         url: 'https://github.com/NYPCloudComputingGame/NYPCloudComputingGame'
       },
-      media: []
+      media: [
+        { type: 'image', src: 'assets/media/cloud-1.png', caption: 'Gameplay view' },
+        { type: 'image', src: 'assets/media/cloud-2.png', caption: 'Dialogue and character portrait' },
+        { type: 'image', src: 'assets/media/cloud-3.png', caption: 'Cut the Wires Bezier minigame' },
+        { type: 'image', src: 'assets/media/cloud-4.png', caption: 'World area and minimap' }
+      ]
     },
     {
       id: '2d-game-dx1231',
       visible: true,
       featured: true,
-      featuredTag: 'Unity / ShaderLab',
+      featuredTag: 'Unity 6',
       sides: 8,
-      thumb: 'assets/media/thumb-2d.svg',
+      thumb: 'assets/media/2d-wiu-1.png',
       categories: ['gameplay', 'shaders-cpp'],
       status: 'Public Repo',
       title: '2D Game Project (DX1231)',
-      summary: 'Multi-character 2D platformer with modular enemy AI and custom hit-flash shader.',
+      summary: 'Team 2D platformer in Unity where you switch between characters with different abilities.',
       role: 'Gameplay & Systems Programmer',
       stack: 'Unity 6, C#, ShaderLab, Audacity',
       year: 'Aug 2026',
-      goal: 'Keep combat feedback readable, enemy behaviour modular, and level pacing tight across a team sprint.',
+      goal: 'Put everything we learned in Unity together into a team 2D platformer with readable combat feedback and distinct characters.',
       built: [
-        'NPC AI state machines, dialogue system, and character abilities',
-        'Loot drops and audio mixing using Audacity',
-        'SpriteHitFlash.shader for clear hit feedback',
-        'Multi-stage level design and task tracking via Trello and Git'
+        'Character switching system and character ability system',
+        'Helped on the dialogue system, enemy AI state machines, and loot drops',
+        'SpriteHitFlash.shader for clear hit feedback and audio mixing in Audacity',
+        'Game trailer edited in Premiere Pro'
       ],
-      notBuilt: 'Team coursework project for DX1231; other gameplay modules and art were shared with teammates.',
+      notBuilt: 'Team coursework project for DX1231; other gameplay modules, levels, and art were built by teammates.',
       link: {
         label: 'GitHub Repository',
         url: 'https://github.com/weili4/BOOM_TEAM_3_UNITY_WIU'
       },
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/oPE5fhjjo04', caption: 'Game trailer' },
+        { type: 'image', src: 'assets/media/2d-wiu-1.png', caption: 'Platformer gameplay' },
+        { type: 'image', src: 'assets/media/2d-wiu-2.png', caption: 'Character abilities in action' },
+        { type: 'image', src: 'assets/media/2d-wiu-3.png', caption: 'Level and dialogue UI' }
+      ]
+    },
+    {
+      id: '3d-fps-systems',
+      visible: true,
+      featured: false,
+      sides: 8,
+      thumb: 'assets/media/fps-1.png',
+      categories: ['gameplay'],
+      status: 'Private Repo',
+      title: '3D FPS Weapon & Combat Systems',
+      summary: 'Unity 3D FPS assignment with weapon switching, weapon wheel, combat tracker, and destructible props.',
+      role: 'Solo Developer',
+      stack: 'Unity, C#, Object Pooling',
+      year: 'Oct - Nov 2026',
+      goal: 'Build a responsive 3D FPS sandbox with smooth weapon switching, clear combat tracking, and interactive targets.',
+      built: [
+        'Coded all gameplay systems including weapon animations, weapon wheel, and weapon switching',
+        'ObjectPool.cs, raycast shooting, bullet holes, and shooting targets',
+        'Combat tracker that counts total damage dealt and enemies defeated per session',
+        'Damageable props including explosive barrels and destructible crates'
+      ],
+      notBuilt: '3D environment and weapon meshes used coursework assets; all C# gameplay scripts and animations were coded by me.',
+      link: null,
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/6qrye-5PMmM', caption: 'Gameplay demonstration' },
+        { type: 'image', src: 'assets/media/fps-1.png', caption: 'FPS view and weapon system' },
+        { type: 'image', src: 'assets/media/fps-2.png', caption: 'Weapon wheel and switching' },
+        { type: 'image', src: 'assets/media/fps-3.png', caption: 'Targets and destructible props' }
+      ]
+    },
+    {
+      id: 'ue5-fps-level',
+      visible: true,
+      featured: false,
+      sides: 7,
+      thumb: 'assets/media/ue5-1.png',
+      categories: ['level-design'],
+      status: 'Public Repo',
+      title: 'UE5 FPS Level Design Blockout',
+      summary: 'First-person level blockout in Unreal Engine 5 focused on pacing, sightlines, and one-way flow.',
+      role: 'Level Designer',
+      stack: 'Unreal Engine 5',
+      year: 'Jul 2026',
+      goal: 'Guide players through combat and exploration using level layout cues, risk-reward rooms, and clear sightlines.',
+      built: [
+        'Full FPS level blockout, encounter pacing, and optional resource rooms',
+        'One-way unlockable door progression loop and fence boundaries',
+        'Enemy placement and 17-minute commentary walkthrough explaining every design decision'
+      ],
+      notBuilt: 'Built on the base Unreal Engine 5 FPS template given in class for NYP Game Level Design.',
+      link: {
+        label: 'GitHub Repository',
+        url: 'https://github.com/weili4/game-level-design-assn-2'
+      },
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/--6IZebkc5s', caption: 'Level design walkthrough with commentary (17 min)' },
+        { type: 'image', src: 'assets/media/ue5-1.png', caption: 'Blockout layout view' },
+        { type: 'image', src: 'assets/media/ue5-2.png', caption: 'Encounter area and sightlines' },
+        { type: 'image', src: 'assets/media/ue5-3.png', caption: 'Progression flow and exit area' }
+      ]
+    },
+    {
+      id: 'pico8-level-design',
+      visible: true,
+      featured: false,
+      sides: 6,
+      thumb: 'assets/media/pico8-ld-1.png',
+      categories: ['level-design'],
+      status: 'Coursework',
+      title: 'PICO-8 Platformer Level Design',
+      summary: 'Platformer level blockout built on the Celeste PICO-8 template focusing purely on level design.',
+      role: 'Level Designer',
+      stack: 'PICO-8, Level Design',
+      year: 'Jun 2026',
+      goal: 'Apply platformer level design principles like safe teaching spaces, rhythm, and escalation without changing core mechanics.',
+      built: [
+        'Complete level layout and progression designed around Celeste movement mechanics',
+        '10-minute commentary video breaking down each room and design decision'
+      ],
+      notBuilt: 'Used the Celeste PICO-8 template provided in class; I did not make the movement code or art assets.',
+      link: null,
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/Q2lmfJV_DcA', caption: 'Level design commentary walkthrough (10 min)' },
+        { type: 'image', src: 'assets/media/pico8-ld-1.png', caption: 'Opening platforming room' },
+        { type: 'image', src: 'assets/media/pico8-ld-2.png', caption: 'Mid-level challenge section' },
+        { type: 'image', src: 'assets/media/pico8-ld-3.png', caption: 'Final climb layout' }
+      ]
+    },
+    {
+      id: 'cpp-gameplay-ai',
+      visible: true,
+      featured: false,
+      sides: 7,
+      thumb: 'assets/media/gp-ai-1.png',
+      categories: ['gameplay', 'shaders-cpp'],
+      status: 'Private Repo',
+      title: 'C++ & OpenGL NPC AI Projects',
+      summary: 'Two pure C++ / OpenGL games (2D platformer and top-down) focused on NPC state machines and design.',
+      role: 'Solo Developer',
+      stack: 'C++, OpenGL, State Machines',
+      year: 'May - Jul 2026',
+      goal: 'Implement clean NPC AI state machines and inventory systems purely in C++ and OpenGL without a commercial engine.',
+      built: [
+        '2D platformer in pure C++ with NPC AI state machines and an inventory system',
+        'Top-down OpenGL game focused on making NPCs feel smart through state design',
+        'Two commentary walkthroughs explaining the design and code choices'
+      ],
+      notBuilt: 'Built on the base C++ / OpenGL framework provided in the NYP Gameplay Programming module.',
+      link: null,
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/KPpdk33gRfs', caption: '2D platformer AI and inventory commentary' },
+        { type: 'youtube', src: 'https://www.youtube.com/embed/LqjOKTeKlQs', caption: 'Top-down OpenGL NPC AI commentary' },
+        { type: 'image', src: 'assets/media/gp-ai-1.png', caption: '2D platformer in C++' },
+        { type: 'image', src: 'assets/media/gp-ai-2.png', caption: 'Top-down OpenGL AI scene' }
+      ]
+    },
+    {
+      id: 'boom-carnival',
+      visible: true,
+      featured: false,
+      sides: 7,
+      thumb: 'assets/media/boom-1.png',
+      categories: ['shaders-cpp', 'gameplay'],
+      status: 'Private Repo',
+      title: 'Boom Carnival (OpenGL WIU)',
+      summary: '4-scene minigame built purely in C++ and OpenGL (code only) for NYP first-semester WIU.',
+      role: 'Gameplay & Graphics Programmer',
+      stack: 'C++, OpenGL',
+      year: 'Feb 2026',
+      goal: 'Build a playable 3D carnival hub and minigames from scratch in OpenGL using only code.',
+      built: [
+        'Built the main scene with walking, platforming, speed boosts, jump boosts, crate pickup, and puzzles',
+        'Assisted a teammate on the golf minigame scene'
+      ],
+      notBuilt: 'Team WIU project; teammates built the other three minigame scenes.',
+      link: null,
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/flMXb1i-djc', caption: 'Boom Carnival trailer' },
+        { type: 'image', src: 'assets/media/boom-1.png', caption: 'Main carnival scene' },
+        { type: 'image', src: 'assets/media/boom-2.png', caption: 'Platforming and crate puzzles' },
+        { type: 'image', src: 'assets/media/boom-3.png', caption: 'OpenGL scene view' }
+      ]
+    },
+    {
+      id: 'unity-shaders',
+      visible: true,
+      featured: false,
+      sides: 6,
+      categories: ['shaders-cpp'],
+      status: 'Private Repo',
+      title: 'Unity URP Toon & Rendering Shaders',
+      summary: 'Custom URP shader suite written in HLSL with a custom shadow depth renderer.',
+      role: 'Solo Developer',
+      stack: 'Unity, URP, HLSL, C#',
+      year: 'Nov - Dec 2026',
+      goal: 'Write custom rendering passes and stylised shaders from scratch in Unity URP.',
+      built: [
+        'Custom shaders: ToonShader, ShadowDepth, WaterShader, BackgroundShader, WireframeOverlay, TransparentShader',
+        'ShadowMapRenderer.cs custom shadow depth pipeline'
+      ],
+      notBuilt: '3D showcase meshes used coursework assets; all listed shaders and rendering scripts were written by me.',
+      link: null,
       media: []
     },
     {
       id: 'cpp-tcp-chat',
       visible: true,
       featured: false,
-      sides: 7,
+      sides: 6,
       categories: ['shaders-cpp'],
       status: 'Private Repo',
       title: 'Multiplayer TCP Chat Server & Client',
       summary: 'Multi-threaded C++ Winsock server with persistent rooms and chunked image transfer.',
       role: 'Solo Developer',
       stack: 'C++, Winsock, Win32 Threads',
-      year: '2026',
-      goal: 'Handle multiple concurrent clients, room state, and binary file transfer reliably without race conditions.',
+      year: 'Oct - Nov 2026',
+      goal: 'Handle multiple clients, room state, and binary image transfer reliably without race conditions.',
       built: [
         'CreateThread and select() networking loop with CRITICAL_SECTION locks',
         'Custom CPacket protocol supporting persistent rooms and room master controls',
@@ -201,58 +379,67 @@ window.PORTFOLIO_DATA = {
       media: []
     },
     {
-      id: 'unity-shaders-fps',
+      id: 'gladiator-arena',
       visible: true,
       featured: false,
-      sides: 7,
-      categories: ['shaders-cpp', 'gameplay'],
+      sides: 5,
+      thumb: 'assets/media/gladiator-1.png',
+      categories: ['gameplay', 'shaders-cpp'],
       status: 'Private Repo',
-      title: 'Unity Toon Shaders & 3D FPS Systems',
-      summary: 'Custom URP rendering showcase paired with a 5-weapon 3D FPS gameplay sandbox.',
-      role: 'Solo Developer',
-      stack: 'Unity, URP, HLSL, C#',
-      year: '2026',
-      goal: 'Write custom rendering passes from scratch and pair them with pooled, responsive FPS weapon mechanics.',
+      title: 'Gladiator Arena (C++ Console RPG)',
+      summary: 'Top-down exploration story game with turn-based combat built in C++ inside Command Prompt.',
+      role: 'Dialogue & Systems Programmer',
+      stack: 'C++, OOP, Data Structures',
+      year: 'Aug 2025',
+      goal: 'Apply C++ OOP, data structures, and game design fundamentals to build a playable console RPG.',
       built: [
-        'Custom shaders: ToonShader, ShadowDepth, WaterShader, BackgroundShader, WireframeOverlay, TransparentShader',
-        'ShadowMapRenderer.cs custom shadow depth pipeline',
-        '5 weapons, ObjectPool.cs, weapon wheel, raycast shooting, and bullet holes',
-        'Explosive barrels, destructible crates, and a shooting minigame'
+        'Dialogue system and ASCII/console character sprites',
+        'Linked the exploration and dialogue flow into the turn-based combat system'
       ],
-      notBuilt: '3D environment and weapon meshes used standard coursework assets; all listed shaders and FPS C# scripts were written by me.',
+      notBuilt: 'Team coursework project; teammates built the turn-based combat and inventory systems.',
       link: null,
-      media: []
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/Ykp8eRIBFg0', caption: 'Gladiator Arena trailer' },
+        { type: 'image', src: 'assets/media/gladiator-1.png', caption: 'Console exploration screen' },
+        { type: 'image', src: 'assets/media/gladiator-2.png', caption: 'Dialogue and character sprites' },
+        { type: 'image', src: 'assets/media/gladiator-3.png', caption: 'Turn-based combat link' }
+      ]
     },
     {
-      id: 'ue5-fps-level',
+      id: 'dungeon-game',
       visible: true,
       featured: false,
-      sides: 6,
-      categories: ['level-design'],
-      status: 'Public Repo',
-      title: 'UE5 FPS Level 4 Design',
-      summary: 'First-person level layout focused on pacing, sightlines, and one-way unlockable flow.',
-      role: 'Level Designer',
-      stack: 'Unreal Engine 5',
-      year: 'Aug 2026',
-      goal: 'Guide players through combat and exploration using spatial layout cues instead of text popups.',
+      sides: 5,
+      thumb: 'assets/media/dungeon-1.png',
+      categories: ['gameplay', 'level-design'],
+      status: 'Playable',
+      title: 'Dungeon Game',
+      summary: 'My first top-down Unity 3D game from ITE with an ability system, melee combo, and blockout level design.',
+      role: 'Game Designer & Programmer',
+      stack: 'Unity 3D, C#',
+      year: '2024',
+      goal: 'Build a complete playable top-down action loop from blockout and GDD through combat and enemies.',
       built: [
-        'Full level blockout, encounter pacing, and risk-reward resource rooms',
-        'One-way unlockable door progression loop',
-        'Fence boundaries and clear sightlines leading to the level exit'
+        'Top-down player controller, ability system, and melee combo system',
+        'Level blockout, Game Design Document (GDD), and playable itch.io build'
       ],
-      notBuilt: 'Built on the base Unreal Engine 5 FPS template for NYP Game Level Design coursework.',
+      notBuilt: '3D character models, animations, and environment props came from Mixamo and the Unity Asset Store.',
       link: {
-        label: 'GitHub Repository',
-        url: 'https://github.com/kurocrowe/GLD_ASSIGNMENT_2'
+        label: 'Play on itch.io',
+        url: 'https://happytrickstar.itch.io/top-down'
       },
-      media: []
+      media: [
+        { type: 'youtube', src: 'https://www.youtube.com/embed/AlQyQVL1N9k', caption: 'Game trailer' },
+        { type: 'youtube', src: 'https://www.youtube.com/embed/UzA-3gDJHU0', caption: 'Full gameplay video' },
+        { type: 'image', src: 'assets/media/dungeon-1.png', caption: 'Top-down dungeon gameplay' },
+        { type: 'image', src: 'assets/media/dungeon-2.png', caption: 'Level blockout view' }
+      ]
     },
     {
       id: 'dash-and-dine',
       visible: true,
       featured: false,
-      sides: 5,
+      sides: 4,
       categories: ['gameplay'],
       status: 'App Project',
       title: 'Dash & Dine',
@@ -260,60 +447,15 @@ window.PORTFOLIO_DATA = {
       role: 'Co-Developer (Pair)',
       stack: 'Kotlin, Jetpack Compose, MVVM, MockAPI',
       year: 'Dec 2026',
-      goal: 'Make mobile checkout reliable against live inventory and price changes while keeping the UI clean.',
+      goal: 'Keep mobile checkout accurate when item stock or prices change live while keeping the UI clean.',
       built: [
         'Location handling fix and live sold-out or price-change cart validation',
-        'Coupon application flow and persistent order history screen',
-        'Full dark mode theme support across screens'
+        'Coupon flow and persistent order history screen',
+        'Full dark mode support across screens'
       ],
       notBuilt: 'Login and registration screens were built by my pair-programming teammate.',
       link: null,
-      linkNote: 'Repository link omitted for privacy; details and walkthrough available on request.',
-      media: []
-    },
-    {
-      id: 'dungeon-game',
-      visible: true,
-      featured: false,
-      sides: 5,
-      categories: ['gameplay'],
-      status: 'Playable',
-      title: 'Dungeon Game',
-      summary: 'Top-down Unity dungeon action game with playable itch.io build, GDD, and gameplay footage.',
-      role: 'Game Designer & Programmer',
-      stack: 'Unity, C#',
-      year: '2024',
-      goal: 'Ship a complete playable top-down loop from game design document through combat, enemies, and win state.',
-      built: [
-        'Top-down player controller, combat loop, and enemy encounters',
-        'Game Design Document (GDD), gameplay pacing, and itch.io release build'
-      ],
-      notBuilt: '3D character models, animations, and environment props came from Mixamo and the Unity Asset Store.',
-      link: {
-        label: 'Play on itch.io',
-        url: 'https://happytrickster.itch.io/top-down'
-      },
-      media: []
-    },
-    {
-      id: 'opengl-pico8',
-      visible: true,
-      featured: false,
-      sides: 4,
-      categories: ['shaders-cpp', 'gameplay'],
-      status: 'Private Repo',
-      title: 'BoomTeam_WIU & HawkerHavoc',
-      summary: 'Low-level C++/OpenGL graphics project and Lua PICO-8 retro arcade prototype.',
-      role: 'Game Programmer',
-      stack: 'C++, OpenGL, Lua, PICO-8',
-      year: '2025 - 2026',
-      goal: 'Build games closer to the metal without a full commercial engine, from custom OpenGL loops to tight PICO-8 constraints.',
-      built: [
-        'BoomTeam_WIU: C++ and OpenGL rendering and gameplay systems',
-        'HawkerHavoc: fast-paced Lua gameplay loop inside PICO-8 token and sprite limits'
-      ],
-      notBuilt: 'Team coursework projects; codebases remain private until cleaned for public release.',
-      link: null,
+      linkNote: 'Repository link omitted for privacy.',
       media: []
     }
   ]
