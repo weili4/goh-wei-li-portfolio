@@ -55,7 +55,7 @@ const sfxVolVal = document.getElementById('sfxVolVal');
 const SFX_FILES = {
   hover: { src: 'assets/sfx/hover.mp3?v=2', volume: 0.24 },
   nav: { src: 'assets/sfx/nav.ogg?v=2', volume: 0.34 },
-  click: { src: 'assets/sfx/click.ogg?v=2', volume: 0.32 },
+  click: { src: 'assets/sfx/click.ogg?v=3', volume: 0.34 },
   confirm: { src: 'assets/sfx/confirm.ogg?v=2', volume: 0.38 },
   open: { src: 'assets/sfx/open.ogg?v=2', volume: 0.34 },
   close: { src: 'assets/sfx/close.ogg?v=2', volume: 0.3 },
@@ -211,13 +211,26 @@ function cloverPaths(fill) {
   );
 }
 
-// place six clean overlapping shapes per page with depth values for mouse parallax
+// wrap a shape svg string with subtle chromatic offset edges
+function chromaShape(shapeMarkup) {
+  const cyan = shapeMarkup.replace(/#ffffff/g, 'rgba(25, 230, 107, 0.42)');
+  const pink = shapeMarkup.replace(/#ffffff/g, 'rgba(255, 45, 85, 0.42)');
+  return (
+    '<g transform="translate(-3.5,-2)">' + cyan + '</g>' +
+    '<g transform="translate(3.5,2)">' + pink + '</g>' +
+    shapeMarkup
+  );
+}
+
+// place six clean overlapping shapes per page with subtle chromatic accent on two shapes
 function getShapeMarkup(view) {
   if (view === 'home') {
+    const heroBlob = '<path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>';
+    const leftBlob = '<path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="30" data-depth="20" style="right:2%; top:4%; width:clamp(190px, 22vw, 290px); height:clamp(190px, 22vw, 290px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>
+          ${chromaShape(heroBlob)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="-36" data-depth="-24" style="right:11%; top:18%; width:clamp(135px, 16vw, 200px); height:clamp(135px, 16vw, 200px);" viewBox="-120 -120 240 240">
@@ -237,7 +250,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-28" data-depth="12" style="left:14%; top:6%; width:clamp(105px, 12vw, 155px); height:clamp(105px, 12vw, 155px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>
+          ${chromaShape(leftBlob)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="32" data-depth="-15" style="left:18%; bottom:6%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
@@ -249,10 +262,12 @@ function getShapeMarkup(view) {
   }
 
   if (view === 'work') {
+    const heroStar = '<polygon fill="#ffffff" points="' + starPoints(5, 106, 44) + '"/>';
+    const leftStar = '<polygon fill="#ffffff" points="' + starPoints(5, 96, 40) + '"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="36" data-float="-14" data-spin="34" data-depth="20" style="right:2%; top:5%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="${starPoints(5, 106, 44)}"/>
+          ${chromaShape(heroStar)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-40" data-depth="-24" style="right:10%; top:20%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-120 -120 240 240">
@@ -272,7 +287,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-30" data-depth="12" style="left:14%; top:6%; width:clamp(105px, 12vw, 150px); height:clamp(105px, 12vw, 150px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="${starPoints(5, 96, 40)}"/>
+          ${chromaShape(leftStar)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="28" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 13vw, 170px); height:clamp(120px, 13vw, 170px);" viewBox="-120 -120 240 240">
@@ -284,10 +299,12 @@ function getShapeMarkup(view) {
   }
 
   if (view === 'about') {
+    const heroTrap = '<polygon fill="#ffffff" points="64,18 324,18 362,222 18,222"/>';
+    const leftTrap = '<polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="0" data-depth="20" style="right:2%; top:6%; width:clamp(195px, 23vw, 295px); height:clamp(122px, 14vw, 185px);" viewBox="0 0 380 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="64,18 324,18 362,222 18,222"/>
+          ${chromaShape(heroTrap)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="0" data-depth="-24" style="right:9%; top:20%; width:clamp(155px, 18vw, 230px); height:clamp(98px, 11vw, 145px);" viewBox="0 0 280 180">
@@ -307,7 +324,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="0" data-depth="12" style="left:14%; top:7%; width:clamp(130px, 15vw, 185px); height:clamp(82px, 9vw, 118px);" viewBox="0 0 240 150">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
+          ${chromaShape(leftTrap)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="0" data-depth="-15" style="left:18%; bottom:7%; width:clamp(140px, 16vw, 195px); height:clamp(88px, 10vw, 124px);" viewBox="0 0 240 150">
@@ -321,7 +338,7 @@ function getShapeMarkup(view) {
   return `
     <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="32" data-depth="20" style="right:2%; top:6%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
-        ${cloverPaths('#ffffff')}
+        ${chromaShape(cloverPaths('#ffffff'))}
       </g></g>
     </svg>
     <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-38" data-depth="-24" style="right:10%; top:21%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-130 -130 260 260">
@@ -341,7 +358,7 @@ function getShapeMarkup(view) {
     </svg>
     <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="36" data-depth="12" style="left:14%; top:7%; width:clamp(110px, 12vw, 160px); height:clamp(110px, 12vw, 160px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
-        ${cloverPaths('#ffffff')}
+        ${chromaShape(cloverPaths('#ffffff'))}
       </g></g>
     </svg>
     <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="-42" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-130 -130 260 260">
@@ -444,8 +461,8 @@ function getUltrawideShapeMarkup(view) {
   `;
 }
 
-// animate a layer of background shapes with spam proof curved top to bottom motion
-function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode, onAllSettled) {
+// animate a layer of background shapes in menu sequence direction with spam safe reversal
+function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode, direction, onAllSettled) {
   if (!container) {
     return;
   }
@@ -465,8 +482,9 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
   });
 
   const activeShapes = Array.from(container.querySelectorAll(selector));
+  const dir = direction === -1 ? -1 : 1;
   const exitDur = fastMode ? 0.2 : 0.5;
-  const enterDur = fastMode ? 0.4 : 0.72;
+  const enterDur = fastMode ? 0.38 : 0.72;
   const enterDelayBase = fastMode ? 0.02 : 0.04;
 
   if (!isInitial && activeShapes.length > 0) {
@@ -480,12 +498,15 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
 
       const arc = parseFloat(el.dataset.arc || '28');
       const rect = el.getBoundingClientRect();
-      const exitY = Math.max(240, window.innerHeight - rect.top + 48);
+      const curY = parseFloat(gsap.getProperty(el, 'y')) || 0;
+      const exitDelta = dir === 1
+        ? Math.max(240, window.innerHeight - rect.top + 48)
+        : -Math.max(240, rect.bottom + 48);
       const exitDelay = fastMode ? 0 : (index % 3) * 0.03;
 
       gsap.to(el, {
-        y: exitY,
-        rotation: arc > 0 ? 16 : -16,
+        y: curY + exitDelta,
+        rotation: (arc > 0 ? 16 : -16) * dir,
         autoAlpha: 0,
         duration: exitDur,
         delay: exitDelay,
@@ -497,7 +518,7 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
         }
       });
       gsap.to(el, {
-        x: arc,
+        x: arc * dir,
         duration: exitDur,
         delay: exitDelay,
         ease: 'sine.inOut'
@@ -541,13 +562,15 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
 
     const arc = parseFloat(svg.dataset.arc || '28');
     const rect = svg.getBoundingClientRect();
-    const startY = -(Math.max(180, rect.bottom + 48));
+    const startY = dir === 1
+      ? -(Math.max(180, rect.bottom + 48))
+      : Math.max(180, window.innerHeight - rect.top + 48);
     const enterDelay = enterDelayBase + (index % 3) * (fastMode ? 0.02 : 0.045);
 
     gsap.set(svg, {
-      x: -arc,
+      x: -arc * dir,
       y: startY,
-      rotation: arc > 0 ? -14 : 14,
+      rotation: (arc > 0 ? -14 : 14) * dir,
       scale: 0.94,
       autoAlpha: 0
     });
@@ -579,8 +602,8 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
   });
 }
 
-// spam proof shape transition for both main shapes and ultrawide margin shapes
-function transitionBgShapes(nextView, isInitial, seq, fastMode) {
+// spam proof directional shape transition for main shapes and ultrawide margin shapes
+function transitionBgShapes(nextView, isInitial, seq, fastMode, direction) {
   isTransitioning = true;
 
   animateShapeLayer(
@@ -590,6 +613,7 @@ function transitionBgShapes(nextView, isInitial, seq, fastMode) {
     isInitial,
     seq,
     fastMode,
+    direction,
     null
   );
 
@@ -600,6 +624,7 @@ function transitionBgShapes(nextView, isInitial, seq, fastMode) {
     isInitial,
     seq,
     fastMode,
+    direction,
     function () {
       if (seq === navSeq) {
         isTransitioning = false;
@@ -730,6 +755,9 @@ function switchView(nextView, isInitial, silentSfx) {
   navSeq += 1;
   const seq = navSeq;
   const fastMode = isTransitioning && !isInitial;
+  const prevIdx = currentView ? VALID_VIEWS.indexOf(currentView) : -1;
+  const nextIdx = VALID_VIEWS.indexOf(nextView);
+  const direction = prevIdx >= 0 && nextIdx < prevIdx ? -1 : 1;
 
   currentView = nextView;
   document.body.setAttribute('data-view', nextView);
@@ -757,7 +785,7 @@ function switchView(nextView, isInitial, silentSfx) {
     }
   });
 
-  transitionBgShapes(nextView, isInitial, seq, fastMode);
+  transitionBgShapes(nextView, isInitial, seq, fastMode, direction);
   animateMenuMood(nextView, isInitial);
   hideWorkPreview();
 
@@ -778,7 +806,7 @@ function switchView(nextView, isInitial, silentSfx) {
         {
           autoAlpha: 0,
           x: fastMode ? 22 : 40,
-          y: fastMode ? 10 : 16,
+          y: (fastMode ? 10 : 18) * direction,
           skewX: fastMode ? -3 : -5,
           scale: 0.97
         },
