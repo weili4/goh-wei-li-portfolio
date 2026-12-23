@@ -901,6 +901,33 @@ function renderContact() {
   }
 }
 
+// switch to work tab first then open the chosen project modal
+function openProjectInWork(project) {
+  if (currentFilter !== 'all') {
+    currentFilter = 'all';
+    renderFilters();
+    renderWorkList(false);
+  }
+
+  if (currentView !== 'work') {
+    switchView('work', false);
+    if (window.location.hash !== '#work') {
+      window.location.hash = '#work';
+    }
+  }
+
+  const targetSeq = navSeq;
+  const delay = reducedMotion.matches ? 0 : 260;
+
+  setTimeout(function () {
+    if (navSeq !== targetSeq || currentView !== 'work') {
+      return;
+    }
+    const matchingRow = workList.querySelector('[data-project-id="' + project.id + '"]');
+    openModal(project, matchingRow || null);
+  }, delay);
+}
+
 // render three image only featured project tiles with hover reveal
 function renderFeaturedStrip() {
   if (!featuredStrip) {
@@ -925,7 +952,7 @@ function renderFeaturedStrip() {
       </span>
     `;
     tile.addEventListener('click', function () {
-      openModal(project, tile);
+      openProjectInWork(project);
     });
     attachSubtleTilt(tile, 3.2, 800);
     featuredStrip.appendChild(tile);
@@ -1114,6 +1141,7 @@ function renderWorkList(animateRows) {
     const row = document.createElement('button');
     row.type = 'button';
     row.className = 'work-row';
+    row.dataset.projectId = project.id;
     row.innerHTML = `
       <svg width="40" height="40" viewBox="-24 -24 48 48" aria-hidden="true">
         <polygon class="row-poly-outer" points="${polyPoints(project.sides, 18)}"/>
