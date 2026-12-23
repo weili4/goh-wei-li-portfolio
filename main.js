@@ -1584,12 +1584,25 @@ function openLightbox(mediaList, startIndex, triggerEl) {
   mediaLightbox.hidden = false;
   playSfx('lightboxOpen');
   if (hasGsap && !reducedMotion.matches && lightboxShell) {
-    gsap.killTweensOf(lightboxShell);
+    const lbTop = mediaLightbox.querySelector('.lightbox-top');
+    const lbArrows = [lightboxPrev, lightboxNext].filter(Boolean);
+    gsap.killTweensOf([mediaLightbox, lightboxStage, lbTop].concat(lbArrows));
+
+    gsap.fromTo(mediaLightbox, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: 'power1.out', clearProps: 'opacity,visibility' });
     gsap.fromTo(
-      lightboxShell,
-      { autoAlpha: 0, scale: 0.94, y: 16 },
-      { autoAlpha: 1, scale: 1, y: 0, duration: 0.22, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
+      lightboxStage,
+      { autoAlpha: 0, scale: 0.88 },
+      { autoAlpha: 1, scale: 1, duration: 0.26, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
     );
+    if (lbTop) {
+      gsap.fromTo(lbTop, { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: 0.22, delay: 0.05, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
+    }
+    if (lightboxPrev && !lightboxPrev.hidden) {
+      gsap.fromTo(lightboxPrev, { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, duration: 0.24, delay: 0.06, ease: 'power2.out', clearProps: 'x,opacity,visibility' });
+    }
+    if (lightboxNext && !lightboxNext.hidden) {
+      gsap.fromTo(lightboxNext, { autoAlpha: 0, x: -18 }, { autoAlpha: 1, x: 0, duration: 0.24, delay: 0.06, ease: 'power2.out', clearProps: 'x,opacity,visibility' });
+    }
   }
   if (lightboxClose) {
     lightboxClose.focus();
@@ -1775,12 +1788,28 @@ function openModal(project, triggerEl) {
   document.documentElement.classList.add('modal-open');
 
   if (hasGsap && !reducedMotion.matches) {
-    gsap.killTweensOf(modalCard);
+    const sections = Array.from(modalBody.querySelectorAll('.modal-meta, .modal-section, .modal-foot'));
+    gsap.killTweensOf([modalBg, modalCard, modalPrev, modalNext].concat(sections));
+
+    gsap.fromTo(modalBg, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: 'power1.out', clearProps: 'opacity,visibility' });
     gsap.fromTo(
       modalCard,
-      { autoAlpha: 0, x: 24, y: 14, skewX: -4, scale: 0.96 },
-      { autoAlpha: 1, x: 0, y: 0, skewX: 0, scale: 1, duration: 0.26, ease: 'power3.out', clearProps: 'transform' }
+      { autoAlpha: 0, y: 36, scale: 0.92, rotateX: 8, transformPerspective: 1000 },
+      { autoAlpha: 1, y: 0, scale: 1, rotateX: 0, duration: 0.34, ease: 'back.out(1.25)', clearProps: 'transform,opacity,visibility' }
     );
+    if (modalPrev) {
+      gsap.fromTo(modalPrev, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.28, delay: 0.08, ease: 'power3.out', clearProps: 'x,opacity,visibility' });
+    }
+    if (modalNext) {
+      gsap.fromTo(modalNext, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.28, delay: 0.08, ease: 'power3.out', clearProps: 'x,opacity,visibility' });
+    }
+    if (sections.length > 0) {
+      gsap.fromTo(
+        sections,
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.24, delay: 0.07, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+      );
+    }
   }
 
   modalClose.focus();
