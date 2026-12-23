@@ -2282,7 +2282,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
     gap: 6px;
     transform: none !important;
     background: var(--ink-window);
-    padding: 6px;
+    padding: 8px 8px 10px;
     border: 2px solid #ffffff;
     box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
     overflow: hidden;
@@ -2302,7 +2302,8 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   }
 
   .nav-item::before {
-    inset: 0;
+    inset: 3px 2px;
+    box-shadow: -2px -2px 0 var(--chroma-a), 3px 3px 0 var(--chroma-b);
     transform: skewX(-6deg) scaleX(0);
   }
 
