@@ -2568,6 +2568,7 @@ window.addEventListener('hashchange', function () {
 });
 
 window.addEventListener('resize', function () {
+  reelHalfWidth = 0;
   animateMenuMood(currentView || 'home', true);
 });
 
