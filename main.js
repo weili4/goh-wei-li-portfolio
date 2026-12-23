@@ -13,9 +13,13 @@ const hasGsap = typeof window.gsap !== 'undefined';
 
 let currentView = null;
 let currentFilter = 'all';
+let currentSort = 'relevance';
+let currentDisplayedProjects = [];
+let currentModalIndex = -1;
 let navSeq = 0;
 let isTransitioning = false;
 let lastFocusedElement = null;
+let lastLightboxTrigger = null;
 let toastTimer = null;
 let hasTiltSensor = false;
 
@@ -43,6 +47,7 @@ const brandMark = document.querySelector('.brand-mark');
 const workList = document.getElementById('workList');
 const workEmpty = document.getElementById('workEmpty');
 const filterBar = document.getElementById('filterBar');
+const workSort = document.getElementById('workSort');
 const workPreview = document.getElementById('workPreview');
 const workPreviewImg = document.getElementById('workPreviewImg');
 const workPreviewPlaceholder = document.getElementById('workPreviewPlaceholder');
@@ -51,9 +56,19 @@ const workPreviewTitle = document.getElementById('workPreviewTitle');
 const modalBg = document.getElementById('modalBg');
 const modalCard = document.getElementById('modalCard');
 const modalStatus = document.getElementById('modalStatus');
+const modalCounter = document.getElementById('modalCounter');
 const modalTitle = document.getElementById('modalTitle');
 const modalBody = document.getElementById('modalBody');
 const modalClose = document.getElementById('modalClose');
+const modalPrev = document.getElementById('modalPrev');
+const modalNext = document.getElementById('modalNext');
+const modalPrevMobile = document.getElementById('modalPrevMobile');
+const modalNextMobile = document.getElementById('modalNextMobile');
+const mediaLightbox = document.getElementById('mediaLightbox');
+const lightboxShell = document.getElementById('lightboxShell');
+const lightboxStage = document.getElementById('lightboxStage');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
 const toastEl = document.getElementById('toast');
 
 // build regular polygon coordinates for svg shapes
@@ -959,9 +974,9 @@ function renderFeaturedStrip() {
   });
 }
 
-// show desktop hover preview card for a work project row
-function showWorkPreview(project) {
-  if (!workPreview || !supportsHover.matches || window.innerWidth <= 1080 || !modalBg.hidden) {
+// show desktop hover preview card beside hovered row with bottom right fallback
+function showWorkPreview(project, rowEl) {
+  if (!workPreview || !supportsHover.matches || window.innerWidth <= 800 || !modalBg.hidden) {
     return;
   }
 
@@ -987,12 +1002,46 @@ function showWorkPreview(project) {
   const wasHidden = workPreview.hidden;
   workPreview.hidden = false;
 
+  const panelWork = document.querySelector('.panel-work');
+  const panelRight = panelWork ? panelWork.getBoundingClientRect().right : 0;
+  const sideLeft = panelRight + 14;
+  const availRight = document.documentElement.clientWidth - sideLeft - 14;
+  const fitsBeside = panelWork && availRight >= 196;
+
+  if (fitsBeside && rowEl) {
+    workPreview.classList.remove('dock-corner');
+    const cardW = Math.min(264, Math.floor(availRight));
+    workPreview.style.width = cardW + 'px';
+    workPreview.style.left = Math.round(sideLeft) + 'px';
+
+    const previewH = workPreview.offsetHeight || 200;
+    const rowRect = rowEl.getBoundingClientRect();
+    const rawTop = rowRect.top + (rowRect.height - previewH) / 2;
+    const clampedTop = Math.max(16, Math.min(window.innerHeight - previewH - 16, rawTop));
+
+    if (wasHidden || !hasGsap || reducedMotion.matches) {
+      workPreview.style.top = Math.round(clampedTop) + 'px';
+    } else {
+      gsap.to(workPreview, {
+        top: Math.round(clampedTop),
+        duration: 0.22,
+        ease: 'power2.out',
+        overwrite: 'auto'
+      });
+    }
+  } else {
+    workPreview.classList.add('dock-corner');
+    workPreview.style.width = '';
+    workPreview.style.left = '';
+    workPreview.style.top = '';
+  }
+
   if (wasHidden && hasGsap && !reducedMotion.matches) {
-    gsap.killTweensOf(workPreview);
+    gsap.killTweensOf(workPreview, 'opacity,scale');
     gsap.fromTo(
       workPreview,
-      { autoAlpha: 0, y: 12, scale: 0.96 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.2, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+      { autoAlpha: 0, scale: 0.95 },
+      { autoAlpha: 1, scale: 1, duration: 0.18, ease: 'power2.out', clearProps: 'opacity,visibility,scale' }
     );
   }
 }
@@ -1120,16 +1169,42 @@ function animateWorkRows(rows, fastMode, baseDelay) {
   );
 }
 
-// render filtered project rows smoothly without collapsing window height
-function renderWorkList(animateRows) {
-  workList.innerHTML = '';
-
+// return visible projects filtered by category and sorted by selected option
+function getSortedFilteredProjects() {
   const filtered = getVisibleProjects().filter(function (project) {
     if (currentFilter === 'all') {
       return true;
     }
     return project.categories.includes(currentFilter);
   });
+
+  const sorted = filtered.slice();
+  if (currentSort === 'newest') {
+    sorted.sort(function (a, b) {
+      return (b.sortDate || '0000-00').localeCompare(a.sortDate || '0000-00');
+    });
+  } else if (currentSort === 'oldest') {
+    sorted.sort(function (a, b) {
+      return (a.sortDate || '9999-99').localeCompare(b.sortDate || '9999-99');
+    });
+  } else if (currentSort === 'title') {
+    sorted.sort(function (a, b) {
+      return a.title.localeCompare(b.title);
+    });
+  } else {
+    sorted.sort(function (a, b) {
+      return (b.relevance || 0) - (a.relevance || 0);
+    });
+  }
+  return sorted;
+}
+
+// render filtered and sorted project rows smoothly without collapsing window height
+function renderWorkList(animateRows) {
+  workList.innerHTML = '';
+
+  const filtered = getSortedFilteredProjects();
+  currentDisplayedProjects = filtered;
 
   workEmpty.hidden = filtered.length > 0;
   if (workCount) {
@@ -1142,11 +1217,16 @@ function renderWorkList(animateRows) {
     row.type = 'button';
     row.className = 'work-row';
     row.dataset.projectId = project.id;
+    const mobileThumb = project.thumb
+      ? `<img class="row-thumb-mobile" src="${project.thumb}" alt="" loading="lazy">`
+      : `<span class="row-thumb-mobile is-empty" aria-hidden="true">${project.year}</span>`;
+
     row.innerHTML = `
       <svg width="40" height="40" viewBox="-24 -24 48 48" aria-hidden="true">
         <polygon class="row-poly-outer" points="${polyPoints(project.sides, 18)}"/>
         <polygon class="row-poly-inner" points="${polyPoints(project.sides, 10)}"/>
       </svg>
+      ${mobileThumb}
       <div>
         <div class="row-title">${project.title}</div>
         <div class="row-summary">${project.summary}</div>
@@ -1157,10 +1237,10 @@ function renderWorkList(animateRows) {
       openModal(project, row);
     });
     row.addEventListener('mouseenter', function () {
-      showWorkPreview(project);
+      showWorkPreview(project, row);
     });
     row.addEventListener('focus', function () {
-      showWorkPreview(project);
+      showWorkPreview(project, row);
     });
     workList.appendChild(row);
     createdRows.push(row);
@@ -1171,17 +1251,93 @@ function renderWorkList(animateRows) {
   }
 }
 
-// build swappable media markup inside the case study modal
-function renderMediaSlots(mediaItems) {
-  if (!mediaItems || mediaItems.length === 0) {
-    return '<div class="media-slot-empty">Screenshots, gameplay clips, and GDD files will be added here.</div>';
+// extract youtube video id from embed or watch url
+function getYoutubeId(url) {
+  if (!url) {
+    return '';
+  }
+  const match = url.match(/(?:embed\/|v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return match ? match[1] : '';
+}
+
+// open full size theater lightbox for youtube videos or screenshots
+function openLightbox(item, triggerEl) {
+  if (!mediaLightbox || !lightboxStage) {
+    return;
+  }
+  lastLightboxTrigger = triggerEl || document.activeElement;
+  lightboxStage.innerHTML = '';
+
+  if (item.type === 'youtube') {
+    const iframe = document.createElement('iframe');
+    const sep = item.src.indexOf('?') >= 0 ? '&' : '?';
+    iframe.src = item.src + sep + 'autoplay=1&rel=0';
+    iframe.title = item.caption || 'Gameplay video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    lightboxStage.appendChild(iframe);
+  } else {
+    const img = document.createElement('img');
+    img.src = item.src;
+    img.alt = item.caption || 'Project screenshot';
+    lightboxStage.appendChild(img);
   }
 
-  const cards = mediaItems.map(function (item) {
+  if (lightboxCaption) {
+    lightboxCaption.textContent = item.caption || '';
+  }
+
+  mediaLightbox.hidden = false;
+  if (hasGsap && !reducedMotion.matches && lightboxShell) {
+    gsap.killTweensOf(lightboxShell);
+    gsap.fromTo(
+      lightboxShell,
+      { autoAlpha: 0, scale: 0.94, y: 16 },
+      { autoAlpha: 1, scale: 1, y: 0, duration: 0.22, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
+    );
+  }
+  if (lightboxClose) {
+    lightboxClose.focus();
+  }
+}
+
+// close theater lightbox and stop video playback cleanly
+function closeLightbox() {
+  if (!mediaLightbox || mediaLightbox.hidden) {
+    return;
+  }
+  mediaLightbox.hidden = true;
+  if (lightboxStage) {
+    lightboxStage.innerHTML = '';
+  }
+  if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+    lastLightboxTrigger.focus();
+  }
+}
+
+// build clickable media thumbnails that open the large theater lightbox
+function renderMediaSlots(mediaItems) {
+  if (!mediaItems || mediaItems.length === 0) {
+    return '<div class="media-slot-empty">Screenshots and gameplay clips for this project will be added here.</div>';
+  }
+
+  const cards = mediaItems.map(function (item, idx) {
     if (item.type === 'youtube') {
+      const vid = getYoutubeId(item.src);
+      const thumbUrl = vid ? 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg' : '';
       return `
         <figure class="media-item">
-          <iframe src="${item.src}" title="${item.caption || 'Gameplay video'}" loading="lazy" allowfullscreen></iframe>
+          <button type="button" class="media-trigger" data-media-index="${idx}" aria-label="Play video ${item.caption || ''}">
+            <img src="${thumbUrl}" alt="${item.caption || 'Video thumbnail'}" loading="lazy">
+            <span class="media-play-badge">
+              <span class="media-play-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="7,4 20,12 7,20" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="media-play-text">Watch Video</span>
+            </span>
+          </button>
           ${item.caption ? `<figcaption>${item.caption}</figcaption>` : ''}
         </figure>
       `;
@@ -1195,7 +1351,9 @@ function renderMediaSlots(mediaItems) {
     }
     return `
       <figure class="media-item">
-        <img src="${item.src}" alt="${item.caption || 'Project screenshot'}" loading="lazy">
+        <button type="button" class="media-trigger" data-media-index="${idx}" aria-label="View screenshot ${item.caption || ''}">
+          <img src="${item.src}" alt="${item.caption || 'Project screenshot'}" loading="lazy">
+        </button>
         ${item.caption ? `<figcaption>${item.caption}</figcaption>` : ''}
       </figure>
     `;
@@ -1204,11 +1362,18 @@ function renderMediaSlots(mediaItems) {
   return '<div class="media-grid">' + cards.join('') + '</div>';
 }
 
-// open case study modal and move keyboard focus inside
-function openModal(project, triggerEl) {
-  lastFocusedElement = triggerEl || document.activeElement;
+// fill modal content for the selected project and wire lightbox triggers
+function populateModalContent(project) {
+  const list = currentDisplayedProjects.length > 0 ? currentDisplayedProjects : getVisibleProjects();
+  currentModalIndex = list.findIndex(function (p) {
+    return p.id === project.id;
+  });
+
   modalStatus.textContent = project.status;
   modalTitle.textContent = project.title;
+  if (modalCounter) {
+    modalCounter.textContent = currentModalIndex >= 0 ? (currentModalIndex + 1) + ' / ' + list.length : '';
+  }
 
   const builtItems = project.built.map(function (line) {
     return '<li>' + line + '</li>';
@@ -1237,8 +1402,8 @@ function openModal(project, triggerEl) {
     </div>
 
     <div class="modal-section">
-      <h4>Goal</h4>
-      <p>${project.goal}</p>
+      <h4>Overview</h4>
+      <p>${project.overview || project.goal || ''}</p>
     </div>
 
     <div class="modal-section">
@@ -1258,6 +1423,49 @@ function openModal(project, triggerEl) {
 
     ${footMarkup}
   `;
+
+  const mediaList = project.media || [];
+  modalBody.querySelectorAll('.media-trigger').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const idx = parseInt(btn.dataset.mediaIndex, 10);
+      if (mediaList[idx]) {
+        openLightbox(mediaList[idx], btn);
+      }
+    });
+  });
+
+  modalCard.scrollTop = 0;
+}
+
+// step to previous or next project inside the open modal with smooth slide
+function stepModal(direction) {
+  const list = currentDisplayedProjects.length > 0 ? currentDisplayedProjects : getVisibleProjects();
+  if (list.length <= 1 || modalBg.hidden) {
+    return;
+  }
+  const nextIndex = (currentModalIndex + direction + list.length) % list.length;
+  const nextProject = list[nextIndex];
+  populateModalContent(nextProject);
+
+  const matchingRow = workList.querySelector('[data-project-id="' + nextProject.id + '"]');
+  if (matchingRow) {
+    lastFocusedElement = matchingRow;
+  }
+
+  if (hasGsap && !reducedMotion.matches) {
+    gsap.killTweensOf([modalTitle, modalBody]);
+    gsap.fromTo(
+      [modalTitle, modalBody],
+      { autoAlpha: 0, x: direction > 0 ? 28 : -28 },
+      { autoAlpha: 1, x: 0, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+    );
+  }
+}
+
+// open case study modal and move keyboard focus inside
+function openModal(project, triggerEl) {
+  lastFocusedElement = triggerEl || document.activeElement;
+  populateModalContent(project);
 
   hideWorkPreview();
   modalBg.hidden = false;
@@ -1401,23 +1609,71 @@ workList.addEventListener('focusout', function (event) {
 // subtle mouse parallax on background shapes for hover capable devices
 window.addEventListener('mousemove', handleMouseParallax, { passive: true });
 
+// wire work sort dropdown with smooth row animation
+if (workSort) {
+  workSort.addEventListener('change', function () {
+    currentSort = workSort.value || 'relevance';
+    hideWorkPreview();
+    renderWorkList(true);
+  });
+}
+
+// wire modal prev next and lightbox controls
+if (modalPrev) {
+  modalPrev.addEventListener('click', function () { stepModal(-1); });
+}
+if (modalNext) {
+  modalNext.addEventListener('click', function () { stepModal(1); });
+}
+if (modalPrevMobile) {
+  modalPrevMobile.addEventListener('click', function () { stepModal(-1); });
+}
+if (modalNextMobile) {
+  modalNextMobile.addEventListener('click', function () { stepModal(1); });
+}
+if (lightboxClose) {
+  lightboxClose.addEventListener('click', closeLightbox);
+}
+if (mediaLightbox) {
+  mediaLightbox.addEventListener('click', function (event) {
+    if (event.target === mediaLightbox) {
+      closeLightbox();
+    }
+  });
+}
+
 // wire modal close and keyboard shortcuts
 modalClose.addEventListener('click', closeModal);
 modalBg.addEventListener('click', function (event) {
-  if (event.target === modalBg) {
+  if (event.target === modalBg || event.target.classList.contains('modal-stage')) {
     closeModal();
   }
 });
 
 document.addEventListener('keydown', function (event) {
   if (event.key === 'Escape') {
+    if (mediaLightbox && !mediaLightbox.hidden) {
+      closeLightbox();
+      return;
+    }
     closeModal();
+    return;
+  }
+
+  if (mediaLightbox && !mediaLightbox.hidden) {
     return;
   }
 
   handleModalTab(event);
 
   if (!modalBg.hidden) {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepModal(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepModal(1);
+    }
     return;
   }
 
