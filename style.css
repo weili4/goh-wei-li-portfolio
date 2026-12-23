@@ -831,6 +831,10 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   color: var(--text-light);
 }
 
+.hero-actions .achievements-line {
+  margin-left: 12px;
+}
+
 .achievements-line li {
   position: relative;
   padding-left: 14px;
@@ -1774,6 +1778,40 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   text-align: left;
   background: #14121d;
   overflow: hidden;
+  cursor: pointer;
+}
+
+.media-trigger img {
+  transition: transform 0.24s var(--ease-snap), filter 0.2s ease;
+}
+
+.media-zoom-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  background: var(--ink-solid);
+  color: var(--accent);
+  border: 2px solid #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s var(--ease-snap);
+  pointer-events: none;
+}
+
+.media-trigger:hover img,
+.media-trigger:focus-visible img {
+  transform: scale(1.06);
+}
+
+.media-trigger:hover .media-zoom-pill,
+.media-trigger:focus-visible .media-zoom-pill {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .media-play-badge {
@@ -1843,14 +1881,35 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 
 .lightbox-shell {
   position: relative;
-  width: min(92vw, 1080px);
+  width: min(94vw, 1180px);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 76px;
+}
+
+.lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.lightbox-counter:empty {
+  display: none;
 }
 
 .lightbox-close {
-  align-self: flex-end;
+  margin-left: auto;
   width: 46px;
   height: 46px;
   display: inline-flex;
@@ -1868,8 +1927,44 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   transform: translate(-1px, -1px);
 }
 
+.lightbox-frame-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.lightbox-nav-btn {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--ink-solid);
+  border: 3px solid var(--ink-solid);
+  box-shadow: 4px 4px 0 var(--accent);
+  transform: skewX(-8deg);
+  transition: transform 0.14s var(--ease-snap), background 0.14s ease;
+}
+
+.lightbox-nav-btn svg {
+  transform: skewX(8deg);
+}
+
+.lightbox-nav-btn:hover {
+  background: var(--accent);
+  transform: skewX(-8deg) translate(-2px, -2px);
+}
+
+.lightbox-nav-btn[hidden] {
+  display: none;
+}
+
 .lightbox-stage {
-  width: 100%;
+  flex: 1;
+  max-width: 1020px;
   background: #0d0c14;
   border: 3px solid #ffffff;
   box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.65);
@@ -1886,7 +1981,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 .lightbox-stage img {
   display: block;
   width: 100%;
-  max-height: 78dvh;
+  max-height: 76dvh;
   object-fit: contain;
   background: #0d0c14;
 }
@@ -1894,9 +1989,31 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 .lightbox-caption {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-light);
   text-align: center;
+}
+
+.lightbox-mobile-nav {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lightbox-mobile-nav[hidden] {
+  display: none !important;
+}
+
+.lightbox-mobile-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: var(--ink-solid);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid var(--ink-solid);
 }
 
 .media-item img,
@@ -2208,13 +2325,19 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   }
 }
 
-/* narrow modal uses compact bottom prev and next buttons */
+/* narrow modal and lightbox use compact bottom prev and next buttons */
 @media (max-width: 900px) {
-  .modal-nav-btn {
+  .modal-nav-btn,
+  .lightbox-nav-btn {
     display: none;
   }
 
-  .modal-mobile-nav {
+  .lightbox-top {
+    padding-inline: 0;
+  }
+
+  .modal-mobile-nav,
+  .lightbox-mobile-nav {
     display: grid;
   }
 }
@@ -2328,6 +2451,10 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 
   .view {
     margin-block: 0;
+  }
+
+  .hero-actions .achievements-line {
+    margin-left: 0;
   }
 
   .featured-strip {

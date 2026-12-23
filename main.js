@@ -17,6 +17,8 @@ let currentFilter = 'all';
 let currentSort = 'relevance';
 let currentDisplayedProjects = [];
 let currentModalIndex = -1;
+let currentLightboxList = [];
+let currentLightboxIndex = 0;
 let navSeq = 0;
 let isTransitioning = false;
 let lastFocusedElement = null;
@@ -163,7 +165,13 @@ const mediaLightbox = document.getElementById('mediaLightbox');
 const lightboxShell = document.getElementById('lightboxShell');
 const lightboxStage = document.getElementById('lightboxStage');
 const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxCounter = document.getElementById('lightboxCounter');
 const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+const lightboxMobileNav = document.getElementById('lightboxMobileNav');
+const lightboxPrevMobile = document.getElementById('lightboxPrevMobile');
+const lightboxNextMobile = document.getElementById('lightboxNextMobile');
 const toastEl = document.getElementById('toast');
 
 // build regular polygon coordinates for svg shapes
@@ -1355,12 +1363,12 @@ function getYoutubeId(url) {
   return match ? match[1] : '';
 }
 
-// open full size theater lightbox for youtube videos or screenshots
-function openLightbox(item, triggerEl) {
-  if (!mediaLightbox || !lightboxStage) {
+// render the active media item inside the lightbox
+function renderLightboxItem(direction) {
+  const item = currentLightboxList[currentLightboxIndex];
+  if (!item || !lightboxStage) {
     return;
   }
-  lastLightboxTrigger = triggerEl || document.activeElement;
   lightboxStage.innerHTML = '';
 
   if (item.type === 'youtube') {
@@ -1381,6 +1389,43 @@ function openLightbox(item, triggerEl) {
   if (lightboxCaption) {
     lightboxCaption.textContent = item.caption || '';
   }
+  const hasMultiple = currentLightboxList.length > 1;
+  if (lightboxCounter) {
+    lightboxCounter.textContent = hasMultiple ? (currentLightboxIndex + 1) + ' / ' + currentLightboxList.length : '';
+  }
+  if (lightboxPrev) { lightboxPrev.hidden = !hasMultiple; }
+  if (lightboxNext) { lightboxNext.hidden = !hasMultiple; }
+  if (lightboxMobileNav) { lightboxMobileNav.hidden = !hasMultiple; }
+
+  if (direction && hasGsap && !reducedMotion.matches) {
+    gsap.killTweensOf(lightboxStage);
+    gsap.fromTo(
+      lightboxStage,
+      { autoAlpha: 0, x: direction > 0 ? 28 : -28 },
+      { autoAlpha: 1, x: 0, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+    );
+  }
+}
+
+// step to previous or next image or video inside the current project
+function stepLightbox(direction) {
+  if (currentLightboxList.length <= 1 || !mediaLightbox || mediaLightbox.hidden) {
+    return;
+  }
+  currentLightboxIndex = (currentLightboxIndex + direction + currentLightboxList.length) % currentLightboxList.length;
+  renderLightboxItem(direction);
+  playSfx('flip');
+}
+
+// open full size theater lightbox for youtube videos or screenshots
+function openLightbox(mediaList, startIndex, triggerEl) {
+  if (!mediaLightbox || !lightboxStage || !mediaList || mediaList.length === 0) {
+    return;
+  }
+  lastLightboxTrigger = triggerEl || document.activeElement;
+  currentLightboxList = mediaList;
+  currentLightboxIndex = Math.max(0, Math.min(mediaList.length - 1, startIndex || 0));
+  renderLightboxItem(0);
 
   mediaLightbox.hidden = false;
   playSfx('lightboxOpen');
@@ -1450,6 +1495,7 @@ function renderMediaSlots(mediaItems) {
       <figure class="media-item">
         <button type="button" class="media-trigger" data-media-index="${idx}" aria-label="View screenshot ${item.caption || ''}">
           <img src="${item.src}" alt="${item.caption || 'Project screenshot'}" loading="lazy">
+          <span class="media-zoom-pill" aria-hidden="true">View</span>
         </button>
         ${item.caption ? `<figcaption>${item.caption}</figcaption>` : ''}
       </figure>
@@ -1521,12 +1567,16 @@ function populateModalContent(project) {
     ${footMarkup}
   `;
 
-  const mediaList = project.media || [];
+  const mediaList = (project.media || []).filter(function (m) {
+    return m.type !== 'gdd';
+  });
   modalBody.querySelectorAll('.media-trigger').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      const idx = parseInt(btn.dataset.mediaIndex, 10);
-      if (mediaList[idx]) {
-        openLightbox(mediaList[idx], btn);
+      const origIdx = parseInt(btn.dataset.mediaIndex, 10);
+      const targetItem = (project.media || [])[origIdx];
+      const listIdx = mediaList.indexOf(targetItem);
+      if (listIdx >= 0) {
+        openLightbox(mediaList, listIdx, btn);
       }
     });
   });
@@ -1669,7 +1719,7 @@ document.querySelectorAll('[data-nav]').forEach(function (link) {
 
 // play hover ticks and confirm sounds across all buttons and links
 document.addEventListener('pointerover', function (event) {
-  const target = event.target.closest('.game-btn, .filter-btn, .sort-select, .copy-btn, .modal-nav-btn, .modal-mobile-btn, .modal-close, .modal-cta, .media-trigger, .lightbox-close, .sfx-toggle, .brand-mark');
+  const target = event.target.closest('.game-btn, .filter-btn, .sort-select, .copy-btn, .modal-nav-btn, .modal-mobile-btn, .modal-close, .modal-cta, .media-trigger, .lightbox-close, .lightbox-nav-btn, .lightbox-mobile-btn, .sfx-toggle, .brand-mark');
   if (!target || (event.relatedTarget && target.contains(event.relatedTarget))) {
     return;
   }
@@ -1809,9 +1859,21 @@ if (modalNextMobile) {
 if (lightboxClose) {
   lightboxClose.addEventListener('click', closeLightbox);
 }
+if (lightboxPrev) {
+  lightboxPrev.addEventListener('click', function () { stepLightbox(-1); });
+}
+if (lightboxNext) {
+  lightboxNext.addEventListener('click', function () { stepLightbox(1); });
+}
+if (lightboxPrevMobile) {
+  lightboxPrevMobile.addEventListener('click', function () { stepLightbox(-1); });
+}
+if (lightboxNextMobile) {
+  lightboxNextMobile.addEventListener('click', function () { stepLightbox(1); });
+}
 if (mediaLightbox) {
   mediaLightbox.addEventListener('click', function (event) {
-    if (event.target === mediaLightbox) {
+    if (event.target === mediaLightbox || event.target.classList.contains('lightbox-frame-row')) {
       closeLightbox();
     }
   });
@@ -1836,6 +1898,13 @@ document.addEventListener('keydown', function (event) {
   }
 
   if (mediaLightbox && !mediaLightbox.hidden) {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepLightbox(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepLightbox(1);
+    }
     return;
   }
 
