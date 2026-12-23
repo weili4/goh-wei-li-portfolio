@@ -1354,6 +1354,31 @@ if (hasGsap) {
   gsap.ticker.add(tickWorkReel);
 }
 
+// show subtle loading state on images until they finish loading
+function bindMediaLoading(mediaEl, containerEl) {
+  if (!mediaEl || !containerEl) {
+    return;
+  }
+  if (mediaEl.tagName === 'IMG' && mediaEl.complete && mediaEl.naturalWidth > 0) {
+    containerEl.classList.remove('is-loading');
+    return;
+  }
+  containerEl.classList.add('is-loading');
+  let settled = false;
+  function finishLoad() {
+    if (settled) {
+      return;
+    }
+    settled = true;
+    containerEl.classList.remove('is-loading');
+  }
+  mediaEl.addEventListener('load', finishLoad, { once: true });
+  mediaEl.addEventListener('error', finishLoad, { once: true });
+  if (mediaEl.tagName === 'IFRAME') {
+    setTimeout(finishLoad, 2600);
+  }
+}
+
 // render looping draggable preview reel showing all projects with thumbnails
 function renderWorkReel() {
   if (!workReelTrack) {
@@ -1390,6 +1415,7 @@ function renderWorkReel() {
       const matchingRow = workList.querySelector('[data-project-id="' + project.id + '"]');
       openModal(project, matchingRow || card, allWithThumbs);
     });
+    bindMediaLoading(card.querySelector('.reel-thumb'), card);
     workReelTrack.appendChild(card);
   });
 
@@ -1520,6 +1546,7 @@ function renderFeaturedStrip() {
       openProjectInWork(project);
     });
     attachSubtleTilt(tile, 3.2, 800);
+    bindMediaLoading(tile.querySelector('.featured-thumb'), tile);
     featuredStrip.appendChild(tile);
   });
 }
@@ -1861,6 +1888,10 @@ function renderWorkList(animateRows) {
     row.addEventListener('focus', function () {
       showWorkPreview(project, row);
     });
+    const mobileThumbImg = row.querySelector('img.row-thumb-mobile');
+    if (mobileThumbImg) {
+      bindMediaLoading(mobileThumbImg, mobileThumbImg);
+    }
     workList.appendChild(row);
     createdRows.push(row);
   });
@@ -1886,6 +1917,7 @@ function renderLightboxItem(direction) {
     return;
   }
   lightboxStage.innerHTML = '';
+  lightboxStage.classList.remove('is-loading');
 
   if (item.type === 'youtube') {
     const iframe = document.createElement('iframe');
@@ -1895,11 +1927,13 @@ function renderLightboxItem(direction) {
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
     lightboxStage.appendChild(iframe);
+    bindMediaLoading(iframe, lightboxStage);
   } else {
     const img = document.createElement('img');
     img.src = item.src;
     img.alt = item.caption || 'Project screenshot';
     lightboxStage.appendChild(img);
+    bindMediaLoading(img, lightboxStage);
   }
 
   if (lightboxCaption) {
@@ -2108,6 +2142,7 @@ function populateModalContent(project) {
     return m.type !== 'gdd';
   });
   modalBody.querySelectorAll('.media-trigger').forEach(function (btn) {
+    bindMediaLoading(btn.querySelector('img'), btn);
     btn.addEventListener('click', function () {
       const origIdx = parseInt(btn.dataset.mediaIndex, 10);
       const targetItem = (project.media || [])[origIdx];

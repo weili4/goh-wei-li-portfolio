@@ -2213,7 +2213,9 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 }
 
 .lightbox-stage {
+  position: relative;
   width: 100%;
+  min-height: 220px;
   background: #0d0c14;
   border: 3px solid #ffffff;
   box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.65);
@@ -2908,6 +2910,70 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 .lightbox-nav-btn,
 .media-play-icon {
   background-clip: padding-box;
+}
+
+/* subtle diagonal shimmer while screenshots and videos load */
+@keyframes mediaShimmer {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.featured-tile img,
+.reel-card img,
+.media-trigger img,
+.lightbox-stage img,
+.lightbox-stage iframe {
+  transition: opacity 0.22s ease, transform 0.24s ease;
+}
+
+.featured-tile.is-loading,
+.reel-card.is-loading,
+.media-trigger.is-loading,
+.row-thumb-mobile.is-loading {
+  background: linear-gradient(
+    110deg,
+    #181524 25%,
+    #29243b 45%,
+    #181524 65%
+  );
+  background-size: 200% 100%;
+  animation: mediaShimmer 1.35s linear infinite;
+}
+
+.featured-tile.is-loading > img,
+.reel-card.is-loading > img,
+.media-trigger.is-loading > img,
+.lightbox-stage.is-loading > img,
+.lightbox-stage.is-loading > iframe {
+  opacity: 0;
+}
+
+.lightbox-stage.is-loading::before {
+  content: 'LOADING...';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(244, 241, 234, 0.72);
+  background: linear-gradient(
+    110deg,
+    #0d0c14 25%,
+    #1c182b 45%,
+    #0d0c14 65%
+  );
+  background-size: 200% 100%;
+  animation: mediaShimmer 1.35s linear infinite;
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* reduced motion accessibility */
