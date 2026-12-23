@@ -749,7 +749,7 @@ function openModal(project, triggerEl) {
   closeFootBtn.addEventListener('click', closeModal);
 
   modalBg.hidden = false;
-  document.body.style.overflow = 'hidden';
+  document.documentElement.classList.add('modal-open');
 
   if (hasGsap && !reducedMotion.matches) {
     gsap.killTweensOf(modalCard);
@@ -769,7 +769,7 @@ function closeModal() {
     return;
   }
   modalBg.hidden = true;
-  document.body.style.overflow = '';
+  document.documentElement.classList.remove('modal-open');
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus();
   }

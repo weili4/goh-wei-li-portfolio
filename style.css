@@ -60,6 +60,11 @@ html {
   scrollbar-gutter: stable;
 }
 
+html.modal-open,
+html.modal-open body {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -1029,6 +1034,7 @@ body[data-view="contact"] .bg-plane {
   max-width: 720px;
   max-height: 88dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--paper);
   color: var(--ink-solid);
   border: 4px solid var(--ink-solid);
