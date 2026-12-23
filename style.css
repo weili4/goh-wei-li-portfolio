@@ -58,6 +58,28 @@ html {
   min-height: 100%;
   overflow-y: scroll;
   scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) #110e17;
+}
+
+/* custom sharp game ui scrollbar for main page */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #110e17;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(248, 246, 238, 0.42);
+  border: 2px solid #110e17;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 
 html.modal-open {
@@ -1616,6 +1638,27 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   border: 4px solid var(--ink-solid);
   box-shadow: 12px 12px 0 var(--bg-b);
   padding: 28px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-solid) #e8e2d2;
+}
+
+/* custom sharp ink scrollbar inside warm paper modal */
+.modal-card::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modal-card::-webkit-scrollbar-track {
+  background: #e8e2d2;
+  border-left: 2px solid var(--ink-solid);
+}
+
+.modal-card::-webkit-scrollbar-thumb {
+  background: var(--ink-solid);
+  border: 1px solid var(--ink-solid);
+}
+
+.modal-card::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 
 .modal-status-row {
