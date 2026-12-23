@@ -638,6 +638,9 @@ function switchView(nextView, isInitial) {
 
   if (isInitial) {
     runOpeningEntrance(activeSection);
+    if (nextView === 'work') {
+      animateWorkRows(Array.from(workList.querySelectorAll('.work-row')), false, 0.14);
+    }
     return;
   }
 
@@ -665,6 +668,10 @@ function switchView(nextView, isInitial) {
           clearProps: 'transform,opacity,visibility'
         }
       );
+    }
+
+    if (nextView === 'work') {
+      animateWorkRows(Array.from(workList.querySelectorAll('.work-row')), fastMode, fastMode ? 0.04 : 0.09);
     }
   }
 
@@ -1061,6 +1068,27 @@ function attachSubtleTilt(el, maxDeg, perspective) {
   });
 }
 
+// stagger project rows in smoothly when opening work or switching filters
+function animateWorkRows(rows, fastMode, baseDelay) {
+  if (!rows || rows.length === 0 || !hasGsap || reducedMotion.matches) {
+    return;
+  }
+  gsap.killTweensOf(rows);
+  gsap.fromTo(
+    rows,
+    { autoAlpha: 0, x: fastMode ? 12 : 20 },
+    {
+      autoAlpha: 1,
+      x: 0,
+      duration: fastMode ? 0.18 : 0.26,
+      delay: baseDelay || 0,
+      stagger: fastMode ? 0.018 : 0.032,
+      ease: 'power2.out',
+      clearProps: 'x,opacity,visibility'
+    }
+  );
+}
+
 // render filtered project rows smoothly without collapsing window height
 function renderWorkList(animateRows) {
   workList.innerHTML = '';
@@ -1106,19 +1134,8 @@ function renderWorkList(animateRows) {
     createdRows.push(row);
   });
 
-  if (animateRows && createdRows.length > 0 && hasGsap && !reducedMotion.matches) {
-    gsap.fromTo(
-      createdRows,
-      { autoAlpha: 0, x: 16 },
-      {
-        autoAlpha: 1,
-        x: 0,
-        duration: 0.26,
-        stagger: 0.03,
-        ease: 'power2.out',
-        clearProps: 'x,opacity'
-      }
-    );
+  if (animateRows) {
+    animateWorkRows(createdRows, false, 0);
   }
 }
 
