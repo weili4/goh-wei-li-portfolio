@@ -1,1 +1,3 @@
-UI Sound Effects from Kenney Interface Sounds (CC0 1.0 Public Domain) - https://kenney.nl/assets/interface-sounds
+UI Sound Effects:
+- Hover sound from Universal UI Soundpack by Nathan Gibson (CC BY 4.0) - https://nathangibson.myportfolio.com
+- Interface sounds from Kenney Interface Sounds (CC0 1.0 Public Domain) - https://kenney.nl/assets/interface-sounds

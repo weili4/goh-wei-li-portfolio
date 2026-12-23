@@ -46,18 +46,18 @@ const sideNav = document.querySelector('.side-nav');
 const brandMark = document.querySelector('.brand-mark');
 const sfxToggle = document.getElementById('sfxToggle');
 
-// ui sound effects manager using kenney interface sounds in assets sfx
+// ui sound effects manager with balanced audio mix
 const SFX_FILES = {
-  hover: { src: 'assets/sfx/hover.ogg', volume: 0.48, pitchJitter: true },
-  nav: { src: 'assets/sfx/nav.ogg', volume: 0.72 },
-  click: { src: 'assets/sfx/click.ogg', volume: 0.65 },
-  confirm: { src: 'assets/sfx/confirm.ogg', volume: 0.68 },
-  open: { src: 'assets/sfx/open.ogg', volume: 0.72 },
-  close: { src: 'assets/sfx/close.ogg', volume: 0.68 },
-  lightboxOpen: { src: 'assets/sfx/lightbox-open.ogg', volume: 0.72 },
-  lightboxClose: { src: 'assets/sfx/lightbox-close.ogg', volume: 0.66 },
-  flip: { src: 'assets/sfx/flip.ogg', volume: 0.65 },
-  copy: { src: 'assets/sfx/copy.ogg', volume: 0.72 }
+  hover: { src: 'assets/sfx/hover.mp3', volume: 0.32, pitchJitter: true },
+  nav: { src: 'assets/sfx/nav.ogg', volume: 0.26 },
+  click: { src: 'assets/sfx/click.ogg', volume: 0.34 },
+  confirm: { src: 'assets/sfx/confirm.ogg', volume: 0.42 },
+  open: { src: 'assets/sfx/open.ogg', volume: 0.36 },
+  close: { src: 'assets/sfx/close.ogg', volume: 0.32 },
+  lightboxOpen: { src: 'assets/sfx/lightbox-open.ogg', volume: 0.3 },
+  lightboxClose: { src: 'assets/sfx/lightbox-close.ogg', volume: 0.28 },
+  flip: { src: 'assets/sfx/flip.ogg', volume: 0.34 },
+  copy: { src: 'assets/sfx/copy.ogg', volume: 0.42 }
 };
 const sfxCache = {};
 let sfxEnabled = true;
