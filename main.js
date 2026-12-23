@@ -362,6 +362,56 @@ function getViewFromHash() {
   return VALID_VIEWS.includes(clean) ? clean : 'home';
 }
 
+// blur active nav button when switching views so no stray focus box lingers
+function clearNavFocus() {
+  const active = document.activeElement;
+  if (active && (active.classList.contains('nav-item') || active.classList.contains('brand-mark'))) {
+    active.blur();
+  }
+}
+
+// run a fast one time opening entrance animation on initial page load
+function runOpeningEntrance(activeSection) {
+  if (!hasGsap || reducedMotion.matches) {
+    return;
+  }
+
+  const brand = document.querySelector('.brand-mark');
+  const navItems = Array.from(document.querySelectorAll('.nav-item'));
+  const leftGroup = brand ? [brand].concat(navItems) : navItems;
+
+  gsap.fromTo(
+    leftGroup,
+    { x: -40, autoAlpha: 0 },
+    {
+      x: 0,
+      autoAlpha: 1,
+      duration: 0.56,
+      stagger: 0.05,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity,visibility'
+    }
+  );
+
+  if (activeSection) {
+    const panel = activeSection.querySelector('.panel-sharp, .home-stack');
+    if (panel) {
+      gsap.fromTo(
+        panel,
+        { x: 40, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.62,
+          delay: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility'
+        }
+      );
+    }
+  }
+}
+
 // switch view with cel shaded stack snap and spam safe acceleration
 function switchView(nextView, isInitial) {
   if (!VALID_VIEWS.includes(nextView)) {
@@ -403,6 +453,11 @@ function switchView(nextView, isInitial) {
 
   transitionBgShapes(nextView, isInitial, seq, fastMode);
 
+  if (isInitial) {
+    runOpeningEntrance(activeSection);
+    return;
+  }
+
   if (activeSection && hasGsap && !reducedMotion.matches) {
     const panel = activeSection.querySelector('.panel-sharp, .home-stack');
     if (panel) {
@@ -424,15 +479,13 @@ function switchView(nextView, isInitial) {
           scale: 1,
           duration: fastMode ? 0.24 : 0.36,
           ease: 'power3.out',
-          clearProps: 'transform,opacity'
+          clearProps: 'transform,opacity,visibility'
         }
       );
     }
   }
 
-  if (!isInitial) {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 // render three image only featured project tiles with hover reveal
@@ -688,6 +741,7 @@ function copyText(value, label) {
 // wire navigation links and subtle background hover nudge
 document.querySelectorAll('[data-nav]').forEach(function (link) {
   link.addEventListener('click', function () {
+    clearNavFocus();
     const target = link.dataset.nav;
     if (window.location.hash !== '#' + target) {
       window.location.hash = '#' + target;
@@ -761,10 +815,10 @@ document.addEventListener('keydown', function (event) {
     return;
   }
 
-  if (event.key === '1') { window.location.hash = '#home'; }
-  if (event.key === '2') { window.location.hash = '#work'; }
-  if (event.key === '3') { window.location.hash = '#about'; }
-  if (event.key === '4') { window.location.hash = '#contact'; }
+  if (event.key === '1') { clearNavFocus(); window.location.hash = '#home'; }
+  if (event.key === '2') { clearNavFocus(); window.location.hash = '#work'; }
+  if (event.key === '3') { clearNavFocus(); window.location.hash = '#about'; }
+  if (event.key === '4') { clearNavFocus(); window.location.hash = '#contact'; }
 });
 
 window.addEventListener('hashchange', function () {

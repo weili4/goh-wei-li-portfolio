@@ -103,6 +103,21 @@ a:focus-visible,
   outline-offset: 3px;
 }
 
+.nav-item:focus-visible {
+  outline: none;
+  color: var(--ink-solid);
+  text-shadow: none;
+}
+
+.nav-item:focus-visible::before {
+  transform: skewX(-10deg) scaleX(1);
+  box-shadow: -3px -2px 0 var(--accent), 5px 5px 0 var(--ink-solid);
+}
+
+.nav-item:focus-visible::after {
+  transform: skewX(-10deg) scaleX(1);
+}
+
 .modal-card button:focus-visible,
 .modal-card a:focus-visible {
   outline: 3px solid var(--ink-solid);
@@ -204,10 +219,13 @@ body[data-view="contact"] .bg-plane {
   }
 }
 
-/* no transform or opacity on bg shapes so difference blend stays active */
+/* centered content sized anchor keeps shapes clustered and overlapping at any zoom without blocking difference blend */
 .bg-shapes {
   position: absolute;
   inset: 0;
+  margin: auto;
+  width: min(100%, 1440px);
+  height: min(100%, 920px);
   pointer-events: none;
 }
 
@@ -222,11 +240,11 @@ body[data-view="contact"] .bg-plane {
   mix-blend-mode: difference;
 }
 
-/* asymmetrical desktop shell with locked left sidebar column */
+/* asymmetrical desktop shell centered as one tight unit at all screen widths */
 .shell {
   position: relative;
   z-index: 10;
-  max-width: 1380px;
+  max-width: 1280px;
   margin: 0 auto;
   min-height: 100vh;
   padding: 0 36px;
@@ -236,21 +254,22 @@ body[data-view="contact"] .bg-plane {
   align-items: start;
 }
 
-/* sticky full height left sidebar kept calm with active tab chromatic pop */
+/* sticky left sidebar keeps badge and nav grouped closely together */
 .menu-col {
   position: sticky;
   top: 0;
   height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-start;
+  gap: 36px;
   padding: 32px 0;
   z-index: 20;
 }
 
 .menu-spacer {
-  height: 54px;
+  display: none;
 }
 
 .brand-mark {
@@ -329,6 +348,19 @@ body[data-view="contact"] .bg-plane {
   transition: transform 0.16s var(--ease-snap);
 }
 
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: -4px;
+  height: 5px;
+  background: var(--accent);
+  transform: skewX(-10deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.16s var(--ease-snap);
+}
+
 .nav-key {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -352,28 +384,24 @@ body[data-view="contact"] .bg-plane {
   transform: translateX(8px) scale(0.97);
 }
 
-/* right side content column leaving open right breathing room for background shapes */
+/* right side flex column centers short views vertically while letting tall views scroll cleanly */
 .content-col {
   position: relative;
   z-index: 15;
   width: 100%;
-  padding: 26px 0 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-block: 36px;
 }
 
 .view {
   width: 100%;
+  margin-block: auto;
 }
 
 .view[hidden] {
   display: none;
-}
-
-/* contact view centered both horizontally and vertically on desktop */
-.view-contact.active {
-  min-height: calc(100vh - 96px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /* clean aligned home stack centered in right column */
@@ -381,10 +409,8 @@ body[data-view="contact"] .bg-plane {
   width: 100%;
   max-width: 740px;
   margin-inline: auto;
-  min-height: calc(100vh - 96px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 28px;
 }
 
@@ -1373,14 +1399,12 @@ body[data-view="contact"] .bg-plane {
   }
 
   .content-col {
-    padding: 4px 0 0;
+    min-height: auto;
+    padding-block: 4px 0;
   }
 
-  .home-stack,
-  .view-contact.active {
-    min-height: auto;
-    display: flex;
-    align-items: stretch;
+  .view {
+    margin-block: 0;
   }
 
   .featured-strip {
