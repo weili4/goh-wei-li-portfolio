@@ -60,8 +60,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-html.modal-open,
-html.modal-open body {
+html.modal-open {
   overflow: hidden;
 }
 
