@@ -1,4 +1,4 @@
-// portfolio navigation bespoke chromatic svgs smooth gsap motion filters and modal
+// portfolio navigation spam proof gsap motion chromatic svgs featured strip and modal
 
 const VALID_VIEWS = ['home', 'work', 'about', 'contact'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -6,11 +6,13 @@ const hasGsap = typeof window.gsap !== 'undefined';
 
 let currentView = null;
 let currentFilter = 'all';
-let shapeBatchId = 0;
+let navSeq = 0;
+let isTransitioning = false;
 let lastFocusedElement = null;
 let toastTimer = null;
 
 const bgShapes = document.getElementById('bgShapes');
+const featuredStrip = document.getElementById('featuredStrip');
 const workList = document.getElementById('workList');
 const workEmpty = document.getElementById('workEmpty');
 const filterBar = document.getElementById('filterBar');
@@ -34,7 +36,7 @@ function polyPoints(sides, radius) {
   return pts.join(' ');
 }
 
-// build crisp star coordinates for svg shapes
+// build sharp star coordinates for svg shapes
 function starPoints(points, outerRadius, innerRadius) {
   const pts = [];
   for (let i = 0; i < points * 2; i++) {
@@ -47,37 +49,37 @@ function starPoints(points, outerRadius, innerRadius) {
   return pts.join(' ');
 }
 
-// build smooth teardrop flower petals rotated around center
-function petalCluster(count, outerLen, width, fill) {
-  let out = '';
-  const step = 360 / count;
-  const d = 'M 0,-10 C ' + width + ',-' + (outerLen * 0.45) + ' ' + (width * 1.15) + ',-' + outerLen + ' 0,-' + outerLen + ' C -' + (width * 1.15) + ',-' + outerLen + ' -' + width + ',-' + (outerLen * 0.45) + ' 0,-10 Z';
-  for (let i = 0; i < count; i++) {
-    out += '<path d="' + d + '" fill="' + fill + '" transform="rotate(' + (i * step) + ')"/>';
-  }
-  out += '<circle cx="0" cy="0" r="18" fill="' + fill + '"/>';
-  return out;
+// build four petal clover paths for contact view
+function cloverPaths(fill) {
+  const d = 'M 0,-8 C 46,-46 56,-102 0,-102 C -56,-102 -46,-46 0,-8 Z';
+  return (
+    '<path d="' + d + '" fill="' + fill + '"/>' +
+    '<path d="' + d + '" fill="' + fill + '" transform="rotate(90)"/>' +
+    '<path d="' + d + '" fill="' + fill + '" transform="rotate(180)"/>' +
+    '<path d="' + d + '" fill="' + fill + '" transform="rotate(270)"/>' +
+    '<circle cx="0" cy="0" r="18" fill="' + fill + '"/>'
+  );
 }
 
-// return bespoke svg shapes positioned to cross the diagonal seam and overlap cleanly
+// return sharp overlapping chromatic and difference blend shapes for each view
 function getShapeMarkup(view) {
   if (view === 'home') {
     return `
-      <svg class="float-shape blend-diff" data-arc="42" data-float="-14" data-spin="30" style="left:36%; top:6%; width:clamp(220px, 28vw, 350px); height:clamp(220px, 28vw, 350px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="38" data-float="-14" data-spin="30" style="left:36%; top:5%; width:clamp(220px, 28vw, 350px); height:clamp(220px, 28vw, 350px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>
         </g>
       </svg>
-      <svg class="float-shape" data-arc="-36" data-float="14" data-spin="-38" style="left:16%; bottom:5%; width:clamp(190px, 22vw, 270px); height:clamp(190px, 22vw, 270px);" viewBox="-130 -130 260 260">
+      <svg class="float-shape blend-diff" data-arc="-34" data-float="14" data-spin="-36" style="left:48%; top:34%; width:clamp(160px, 19vw, 230px); height:clamp(160px, 19vw, 230px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
-          <g transform="translate(-5,-3)">${petalCluster(6, 102, 34, '#e11d48')}</g>
-          <g transform="translate(5,3)">${petalCluster(6, 102, 34, '#22c55e')}</g>
-          <g>${petalCluster(6, 102, 34, '#ffffff')}</g>
+          <circle cx="0" cy="0" r="88" fill="#ffffff"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff" data-arc="28" data-float="-10" data-spin="24" style="left:28%; bottom:10%; width:clamp(90px, 10vw, 130px); height:clamp(90px, 10vw, 130px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape" data-arc="26" data-float="-12" data-spin="26" style="left:16%; bottom:7%; width:clamp(130px, 15vw, 185px); height:clamp(130px, 15vw, 185px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
-          ${petalCluster(6, 96, 32, '#ffffff')}
+          <circle cx="-5" cy="-3" r="80" fill="none" stroke="#ff2d55" stroke-width="14"/>
+          <circle cx="5" cy="3" r="80" fill="none" stroke="#19e66b" stroke-width="14"/>
+          <circle cx="0" cy="0" r="80" fill="none" stroke="#ffffff" stroke-width="14"/>
         </g>
       </svg>
     `;
@@ -95,7 +97,7 @@ function getShapeMarkup(view) {
           <polygon fill="#ffffff" points="${polyPoints(8, 92)}"/>
         </g>
       </svg>
-      <svg class="float-shape" data-arc="26" data-float="-12" data-spin="28" style="left:14%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape" data-arc="26" data-float="-12" data-spin="28" style="left:15%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
         <g class="shape-inner">
           <polygon fill="#ff2d55" transform="translate(-5,-3)" points="${starPoints(5, 92, 38)}"/>
           <polygon fill="#19e66b" transform="translate(5,3)" points="${starPoints(5, 92, 38)}"/>
@@ -117,7 +119,7 @@ function getShapeMarkup(view) {
           <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
         </g>
       </svg>
-      <svg class="float-shape" data-arc="24" data-float="-10" data-spin="0" style="left:12%; bottom:8%; width:clamp(160px, 18vw, 220px); height:clamp(100px, 12vw, 140px);" viewBox="0 0 240 150">
+      <svg class="float-shape" data-arc="24" data-float="-10" data-spin="0" style="left:13%; bottom:8%; width:clamp(160px, 18vw, 220px); height:clamp(100px, 12vw, 140px);" viewBox="0 0 240 150">
         <g class="shape-inner">
           <polygon fill="#ff2d55" transform="translate(-5,-3)" points="34,16 206,16 226,134 14,134"/>
           <polygon fill="#19e66b" transform="translate(5,3)" points="34,16 206,16 226,134 14,134"/>
@@ -128,29 +130,29 @@ function getShapeMarkup(view) {
   }
 
   return `
-    <svg class="float-shape" data-arc="38" data-float="-14" data-spin="32" style="left:38%; top:8%; width:clamp(220px, 27vw, 330px); height:clamp(220px, 27vw, 330px);" viewBox="-130 -130 260 260">
+    <svg class="float-shape" data-arc="38" data-float="-14" data-spin="32" style="left:38%; top:8%; width:clamp(210px, 26vw, 320px); height:clamp(210px, 26vw, 320px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
-        <g transform="translate(-5,-3)">${petalCluster(4, 104, 48, '#e11d48')}</g>
-        <g transform="translate(5,3)">${petalCluster(4, 104, 48, '#22c55e')}</g>
-        <g>${petalCluster(4, 104, 48, '#ffffff')}</g>
+        <g transform="translate(-5,-3)">${cloverPaths('#ff2d55')}</g>
+        <g transform="translate(5,3)">${cloverPaths('#19e66b')}</g>
+        <g>${cloverPaths('#ffffff')}</g>
       </g>
     </svg>
     <svg class="float-shape blend-diff" data-arc="-34" data-float="14" data-spin="-38" style="left:50%; top:34%; width:clamp(165px, 20vw, 240px); height:clamp(165px, 20vw, 240px);" viewBox="-130 -130 260 260">
       <g class="shape-inner">
-        <g transform="rotate(45)">${petalCluster(4, 98, 44, '#ffffff')}</g>
+        <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
       </g>
     </svg>
-    <svg class="float-shape blend-diff" data-arc="24" data-float="-10" data-spin="42" style="left:18%; bottom:8%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
+    <svg class="float-shape blend-diff" data-arc="24" data-float="-10" data-spin="42" style="left:16%; bottom:8%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
       <g class="shape-inner">
-        ${petalCluster(4, 94, 42, '#ffffff')}
+        ${cloverPaths('#ffffff')}
       </g>
     </svg>
   `;
 }
 
-// start gentle idle float and spin only after a shape settles into place
-function startSingleIdle(svg, index) {
-  if (!hasGsap || reducedMotion.matches) {
+// start gentle idle motion only after shape lands in place
+function startSingleIdle(svg, index, seq) {
+  if (!hasGsap || reducedMotion.matches || seq !== navSeq) {
     return;
   }
   const inner = svg.querySelector('.shape-inner');
@@ -179,18 +181,28 @@ function startSingleIdle(svg, index) {
   }
 }
 
-// animate shapes along one smooth continuous curve with zero sudden jumps
-function transitionBgShapes(nextView, isInitial) {
-  shapeBatchId += 1;
-
+// spam proof shape transition speeds up stale exits and redirects cleanly to latest view
+function transitionBgShapes(nextView, isInitial, seq, fastMode) {
   if (!hasGsap || reducedMotion.matches) {
     bgShapes.innerHTML = getShapeMarkup(nextView);
+    isTransitioning = false;
     return;
   }
 
-  const oldShapes = Array.from(bgShapes.querySelectorAll('.float-shape'));
-  if (!isInitial && oldShapes.length > 0) {
-    oldShapes.forEach(function (el, index) {
+  const staleExiting = Array.from(bgShapes.querySelectorAll('.float-shape.is-exiting'));
+  staleExiting.forEach(function (el) {
+    gsap.killTweensOf(el);
+    el.remove();
+  });
+
+  const activeShapes = Array.from(bgShapes.querySelectorAll('.float-shape'));
+  const exitDur = fastMode ? 0.22 : 0.56;
+  const enterDur = fastMode ? 0.44 : 0.78;
+  const enterDelayBase = fastMode ? 0.02 : 0.05;
+
+  if (!isInitial && activeShapes.length > 0) {
+    activeShapes.forEach(function (el, index) {
+      el.classList.add('is-exiting');
       const inner = el.querySelector('.shape-inner');
       if (inner) {
         gsap.killTweensOf(inner);
@@ -199,11 +211,11 @@ function transitionBgShapes(nextView, isInitial) {
 
       const arc = parseFloat(el.dataset.arc || '30');
       gsap.to(el, {
-        y: '110vh',
-        rotation: arc > 0 ? 18 : -18,
+        y: '108vh',
+        rotation: arc > 0 ? 16 : -16,
         autoAlpha: 0,
-        duration: 0.65,
-        delay: index * 0.05,
+        duration: exitDur,
+        delay: fastMode ? 0 : index * 0.04,
         ease: 'power3.inOut',
         onComplete: function () {
           if (el.parentNode) {
@@ -213,8 +225,8 @@ function transitionBgShapes(nextView, isInitial) {
       });
       gsap.to(el, {
         x: arc,
-        duration: 0.65,
-        delay: index * 0.05,
+        duration: exitDur,
+        delay: fastMode ? 0 : index * 0.04,
         ease: 'sine.inOut'
       });
     });
@@ -226,22 +238,29 @@ function transitionBgShapes(nextView, isInitial) {
   temp.innerHTML = getShapeMarkup(nextView);
   const newShapes = Array.from(temp.children);
 
+  isTransitioning = true;
+  let settledCount = 0;
+
   newShapes.forEach(function (svg, index) {
     bgShapes.appendChild(svg);
 
     if (isInitial) {
       gsap.fromTo(
         svg,
-        { y: -42, autoAlpha: 0, scale: 0.94 },
+        { y: -36, autoAlpha: 0, scale: 0.94 },
         {
           y: 0,
           autoAlpha: 1,
           scale: 1,
-          duration: 0.78,
-          delay: index * 0.09,
+          duration: 0.7,
+          delay: index * 0.08,
           ease: 'power3.out',
           onComplete: function () {
-            startSingleIdle(svg, index);
+            settledCount += 1;
+            if (settledCount === newShapes.length && seq === navSeq) {
+              isTransitioning = false;
+            }
+            startSingleIdle(svg, index, seq);
           }
         }
       );
@@ -251,8 +270,8 @@ function transitionBgShapes(nextView, isInitial) {
     const arc = parseFloat(svg.dataset.arc || '30');
     gsap.set(svg, {
       x: -arc,
-      y: '-95vh',
-      rotation: arc > 0 ? -16 : 16,
+      y: '-92vh',
+      rotation: arc > 0 ? -14 : 14,
       scale: 0.94,
       autoAlpha: 0
     });
@@ -262,18 +281,22 @@ function transitionBgShapes(nextView, isInitial) {
       rotation: 0,
       scale: 1,
       autoAlpha: 1,
-      duration: 0.86,
-      delay: 0.06 + index * 0.08,
+      duration: enterDur,
+      delay: enterDelayBase + index * (fastMode ? 0.03 : 0.07),
       ease: 'power3.inOut',
       onComplete: function () {
-        startSingleIdle(svg, index);
+        settledCount += 1;
+        if (settledCount === newShapes.length && seq === navSeq) {
+          isTransitioning = false;
+        }
+        startSingleIdle(svg, index, seq);
       }
     });
 
     gsap.to(svg, {
       x: 0,
-      duration: 0.86,
-      delay: 0.06 + index * 0.08,
+      duration: enterDur,
+      delay: enterDelayBase + index * (fastMode ? 0.03 : 0.07),
       ease: 'sine.inOut'
     });
   });
@@ -285,7 +308,7 @@ function getViewFromHash() {
   return VALID_VIEWS.includes(clean) ? clean : 'home';
 }
 
-// switch active page view smoothly and update nav state
+// switch view with cel shaded skew stack transition and spam safe acceleration
 function switchView(nextView, isInitial) {
   if (!VALID_VIEWS.includes(nextView)) {
     nextView = 'home';
@@ -294,11 +317,18 @@ function switchView(nextView, isInitial) {
     return;
   }
 
+  navSeq += 1;
+  const seq = navSeq;
+  const fastMode = isTransitioning && !isInitial;
+
   currentView = nextView;
   document.body.setAttribute('data-view', nextView);
 
   let activeSection = null;
   document.querySelectorAll('.view').forEach(function (section) {
+    if (hasGsap) {
+      gsap.killTweensOf(section);
+    }
     const isTarget = section.id === 'view-' + nextView;
     section.hidden = !isTarget;
     section.classList.toggle('active', isTarget);
@@ -317,20 +347,67 @@ function switchView(nextView, isInitial) {
     }
   });
 
-  transitionBgShapes(nextView, isInitial);
+  transitionBgShapes(nextView, isInitial, seq, fastMode);
 
   if (activeSection && hasGsap && !reducedMotion.matches) {
-    gsap.killTweensOf(activeSection);
-    gsap.fromTo(
-      activeSection,
-      { autoAlpha: 0, y: isInitial ? 12 : 18 },
-      { autoAlpha: 1, y: 0, duration: 0.44, ease: 'power3.out', clearProps: 'transform' }
-    );
+    const panel = activeSection.querySelector('.panel-sharp, .home-grid');
+    if (panel) {
+      gsap.killTweensOf(panel);
+      gsap.fromTo(
+        panel,
+        {
+          autoAlpha: 0,
+          x: fastMode ? 24 : 44,
+          y: fastMode ? 10 : 18,
+          skewX: fastMode ? -3 : -5,
+          scale: 0.97
+        },
+        {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+          skewX: 0,
+          scale: 1,
+          duration: fastMode ? 0.24 : 0.38,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        }
+      );
+    }
   }
 
   if (!isInitial) {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
+}
+
+// render three featured project preview cards on home
+function renderFeaturedStrip() {
+  if (!featuredStrip) {
+    return;
+  }
+  featuredStrip.innerHTML = '';
+
+  const featured = PROJECTS.filter(function (project) {
+    return project.featured === true;
+  }).slice(0, 3);
+
+  featured.forEach(function (project) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'featured-card';
+    card.innerHTML = `
+      <img class="featured-thumb" src="${project.thumb || ''}" alt="${project.title} preview" width="112" height="63">
+      <div class="featured-meta">
+        <span class="featured-tag">${project.featuredTag || project.status}</span>
+        <div class="featured-title">${project.title}</div>
+      </div>
+    `;
+    card.addEventListener('click', function () {
+      openModal(project, card);
+    });
+    featuredStrip.appendChild(card);
+  });
 }
 
 // render filtered project rows smoothly without collapsing window height
@@ -372,12 +449,12 @@ function renderWorkList(animateRows) {
   if (animateRows && createdRows.length > 0 && hasGsap && !reducedMotion.matches) {
     gsap.fromTo(
       createdRows,
-      { autoAlpha: 0, x: 14 },
+      { autoAlpha: 0, x: 16 },
       {
         autoAlpha: 1,
         x: 0,
-        duration: 0.28,
-        stagger: 0.035,
+        duration: 0.26,
+        stagger: 0.03,
         ease: 'power2.out',
         clearProps: 'x,opacity'
       }
@@ -472,17 +549,18 @@ function openModal(project, triggerEl) {
   document.body.style.overflow = 'hidden';
 
   if (hasGsap && !reducedMotion.matches) {
+    gsap.killTweensOf(modalCard);
     gsap.fromTo(
       modalCard,
-      { autoAlpha: 0, y: 18, scale: 0.96 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'power3.out', clearProps: 'transform' }
+      { autoAlpha: 0, x: 24, y: 14, skewX: -4, scale: 0.96 },
+      { autoAlpha: 1, x: 0, y: 0, skewX: 0, scale: 1, duration: 0.26, ease: 'power3.out', clearProps: 'transform' }
     );
   }
 
   modalClose.focus();
 }
 
-// close modal and return focus to the row that opened it
+// close modal and return focus to the trigger element
 function closeModal() {
   if (modalBg.hidden) {
     return;
@@ -550,20 +628,6 @@ function copyText(value, label) {
     showToast(value);
   }
   document.body.removeChild(area);
-}
-
-// animate home corner emblem slowly with gsap
-function initCornerEmblem() {
-  const emblem = document.querySelector('.corner-emblem');
-  if (emblem && hasGsap && !reducedMotion.matches) {
-    gsap.to(emblem, {
-      rotation: 360,
-      duration: 20,
-      repeat: -1,
-      ease: 'none',
-      transformOrigin: '50% 50%'
-    });
-  }
 }
 
 // wire navigation links and subtle background hover nudge
@@ -653,6 +717,6 @@ window.addEventListener('hashchange', function () {
 });
 
 // initial page render
-initCornerEmblem();
+renderFeaturedStrip();
 renderWorkList(false);
 switchView(getViewFromHash(), true);

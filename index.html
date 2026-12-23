@@ -31,15 +31,17 @@
 <body data-view="home">
   <a class="skip-link" href="#mainContent">Skip to content</a>
 
-  <!-- background stage keeps diagonal bands and shapes in the same stacking context -->
+  <!-- background stage keeps diagonal bands animated textures and shapes in one stacking context -->
   <div class="bg-stage" aria-hidden="true">
     <div class="bg-plane" id="bgPlane"></div>
     <div class="bg-band" id="bgBand"></div>
     <div class="bg-slash"></div>
+    <div class="bg-halftone"></div>
+    <div class="bg-hatch"></div>
     <div class="bg-shapes" id="bgShapes"></div>
   </div>
 
-  <!-- asymmetrical shell with left game menu on desktop and top bar on mobile -->
+  <!-- asymmetrical shell with sticky centered desktop sidebar and mobile top bar -->
   <div class="shell">
     <header class="menu-col">
       <a class="brand-mark" href="#home" data-nav="home">
@@ -67,40 +69,49 @@
           <span class="nav-key" aria-hidden="true">4</span>
         </a>
       </nav>
+
+      <div class="menu-spacer" aria-hidden="true"></div>
     </header>
 
-    <!-- right side content intersecting the diagonal background bands -->
+    <!-- right side content intersecting the diagonal seam -->
     <main class="content-col" id="mainContent" tabindex="-1">
-      <!-- home view -->
+      <!-- home view with hero bio achievements and three featured projects -->
       <section class="view active" id="view-home" aria-labelledby="homeHeading">
-        <div class="hero-block">
-          <h1 class="hero-statement" id="homeHeading">Design.<br>Code.<br>Play.</h1>
+        <div class="home-grid">
+          <div class="hero-block">
+            <h1 class="hero-name" id="homeHeading">Goh Wei Li</h1>
+            <p class="hero-role">Game Development &amp; Technology Student</p>
 
-          <div class="dialogue-box">
-            <span class="dialogue-tab">Goh Wei Li</span>
-            <p class="dialogue-copy">
-              Year 2 Game Development and Technology student at Nanyang Polytechnic. I build gameplay systems, levels, and shaders, and worked on a Meta Quest VR title released on the Meta Store.
-            </p>
-            <svg class="corner-emblem" viewBox="-40 -40 80 80" aria-hidden="true">
-              <circle cx="0" cy="0" r="34" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="36 14"/>
-              <circle cx="0" cy="0" r="22" fill="var(--accent)"/>
-              <path d="M 0,-22 A 22,22 0 0,1 0,22 Z" fill="#ffffff" opacity="0.45"/>
-              <circle cx="0" cy="0" r="10" fill="var(--ink-solid)"/>
-            </svg>
+            <div class="hero-bio">
+              <p>
+                Year 2 student at Nanyang Polytechnic focused on game design and gameplay programming. I build gameplay systems, levels, and shaders, and worked on a Meta Quest VR title released on the Meta Store.
+              </p>
+            </div>
+
+            <div class="action-row">
+              <a class="game-btn primary" href="#work" data-nav="work"><span class="btn-label">View Work</span></a>
+              <a class="game-btn secondary" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer"><span class="btn-label">GitHub</span></a>
+            </div>
+
+            <ul class="achievements-line" aria-label="Highlights">
+              <li>Meta Quest Store Release</li>
+              <li>NYP Director's List (x2)</li>
+              <li>ITE Top Student</li>
+            </ul>
           </div>
 
-          <div class="action-row">
-            <a class="game-btn primary" href="#work" data-nav="work"><span class="btn-label">View Work</span></a>
-            <a class="game-btn secondary" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer"><span class="btn-label">GitHub</span></a>
+          <div class="featured-col" aria-label="Featured projects">
+            <div class="featured-head">Featured Projects</div>
+            <div class="featured-strip" id="featuredStrip"></div>
           </div>
         </div>
       </section>
 
-      <!-- work view with sculpted window filters and stable height project list -->
+      <!-- work view with sharp cel shaded window filters and stable height project list -->
       <section class="view" id="view-work" aria-labelledby="workHeading" hidden>
-        <div class="panel-sculpt panel-work">
+        <div class="panel-sharp panel-work">
           <div class="panel-tab-row">
-            <h2 class="panel-tab" id="workHeading">Work</h2>
+            <h2 class="panel-tab" id="workHeading"><span class="tab-label">Work</span></h2>
             <p class="panel-note">Select a project for full breakdown</p>
           </div>
 
@@ -117,11 +128,11 @@
         </div>
       </section>
 
-      <!-- about view with sculpted window timeline distinctions skills and resume link -->
+      <!-- about view with sharp cel shaded window timeline distinctions skills and resume link -->
       <section class="view" id="view-about" aria-labelledby="aboutHeading" hidden>
-        <div class="panel-sculpt">
+        <div class="panel-sharp">
           <div class="panel-tab-row">
-            <h2 class="panel-tab" id="aboutHeading">About</h2>
+            <h2 class="panel-tab" id="aboutHeading"><span class="tab-label">About</span></h2>
             <a class="game-btn small primary" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer"><span class="btn-label">Resume PDF</span></a>
           </div>
 
@@ -177,11 +188,11 @@
         </div>
       </section>
 
-      <!-- contact view with sculpted window email phone and links -->
+      <!-- contact view with sharp cel shaded window email phone and social links -->
       <section class="view" id="view-contact" aria-labelledby="contactHeading" hidden>
-        <div class="panel-sculpt">
+        <div class="panel-sharp">
           <div class="panel-tab-row">
-            <h2 class="panel-tab" id="contactHeading">Contact</h2>
+            <h2 class="panel-tab" id="contactHeading"><span class="tab-label">Contact</span></h2>
             <p class="panel-note">Yishun, Singapore (UTC+8)</p>
           </div>
 
@@ -213,7 +224,7 @@
     </main>
   </div>
 
-  <!-- sculpted case study modal dialog -->
+  <!-- sharp cel shaded case study modal dialog -->
   <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card" id="modalCard">
       <div class="modal-head">

@@ -77,11 +77,13 @@ Every foreground/background pair is checked against WCAG 2.x AA (4.5:1 normal te
 
 ## 5. Layout, Navigation & Routing
 
-### Sculpted Asymmetric UI Windows & Unclipped Buttons
-- **No generic flat rectangular cards** and **no `clip-path` slicing borders off buttons**.
-- **Sculpted windows:** Content panels and case-study modals use sweeping asymmetric curved bottom corners, a thick curved colored under-rim peeking along the bottom and right edges, a curved header tab hugging the top-left corner, and a crisp geometric emblem breaking out of the corner boundary.
-- **Unclipped buttons:** Action buttons use clean `skewX(-10deg)` with intact borders, solid offset drop shadows, and counter-skewed upright labels so borders are never cut off.
-- **Slanted project ribbons:** Work rows use clean slanted game-menu ribbons that snap to high-contrast inverted ink with a crisp chromatic edge rim on hover/focus, while `.work-list` holds a stable desktop `min-height: 784px` so category filters never collapse or jump.
+### Sharp Cel-Shaded Windows, Sticky Centered Sidebar & Unclipped Buttons
+- **Zero round corners on windows and buttons:** All panels, tabs, modals, filters, and action buttons use sharp 90-degree or skewed geometry (`border-radius: 0`), hard cel-shaded offset shadows, and subtle chromatic RGB edge accents (`#ff2d55` + `#19e66b`).
+- **Desktop sticky left sidebar (`> 800px`):** `position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between;` keeps the `GOH WEI LI` badge near the top-left and vertically centers `HOME`, `WORK`, `ABOUT`, `CONTACT` in the middle-left with no awkward empty gap below `CONTACT` when scrolling.
+- **Mobile (`<= 800px`):** Clean sharp horizontal 4-column top nav bar (`>= 44x44px` tap targets, zero horizontal overflow).
+- **Home layout:** Left side shows `GOH WEI LI`, `Game Development & Technology Student`, brief plain-English bio, action buttons, and a compact horizontal achievements line (`Meta Quest Store Release`, `NYP Director's List (x2)`, `ITE Top Student`). Right side shows a lightweight 3-item featured projects strip pulling from `projects.js` with swappable `assets/media/` placeholder thumbnails that open the case-study modal directly.
+- **Unclipped buttons:** Action and filter buttons use `skewX(-10deg)` with all 4 solid borders intact and upright counter-skewed labels.
+- **Slanted project ribbons:** Work rows use sharp slanted ribbons with chromatic hover rims and a stable desktop `min-height: 952px` on `.work-list` so filtering never collapses or snaps the window.
 
 ### Hash Routing
 - Views map to `#home`, `#work`, `#about`, and `#contact` (defaulting to `#home` when empty or unrecognized).
@@ -122,21 +124,23 @@ Every foreground/background pair is checked against WCAG 2.x AA (4.5:1 normal te
 - Never apply `isolation: isolate`, `filter`, `backdrop-filter`, or `opacity < 1` on `.bg-shapes` or any wrapper between `.bg-plane` and the `.blend-diff` SVG shapes, so `mix-blend-mode: difference` always inverts cleanly across the diagonal split and overlapping shapes.
 - Foreground `.shell` (`position: relative; z-index: 10;`) and `.modal-bg` (`z-index: 700;`) sit cleanly above `.bg-stage` on solid/high-opacity surfaces so text remains legible even while shapes glide behind them.
 
-### Bespoke Vector Silhouettes & Chromatic Edge Overlaps
-Each view uses crafted smooth cubic-Bezier inline SVGs with subtle chromatic RGB edge offsets and deliberate `mix-blend-mode: difference` crossings over multi-band diagonal background planes:
-- **Home:** Sculpted 6-petal teardrop flower with chromatic RGB edge + overlapping mini-flower + bold organic wobbly circle crossing the diagonal seam.
-- **Work:** Crisp 5-point star + overlapping clean octagon crossing the diagonal seam.
-- **About:** Bold angled trapezium + overlapping secondary trapezium crossing the diagonal seam.
-- **Contact:** Sculpted 4-petal botanical clover with chromatic RGB edge + overlapping mini-clover crossing the diagonal seam.
+### SVGO-Optimized Silhouettes, Animated Halftones & Chromatic Overlaps
+- All standalone SVG assets in `assets/` are optimized with `svgo` (4.x).
+- Background stage pairs a **triadic color scheme per view** with subtly animated halftone dots and diagonal hatching (slow GPU `transform` drift, disabled under `prefers-reduced-motion`).
+- Per-page shapes combine **chromatic RGB edge offsets** with **`mix-blend-mode: difference`** overlaps across the diagonal seam and each other:
+  - **Home:** Bold organic wobbly circle + overlapping chromatic circle accents crossing the seam.
+  - **Work:** Crisp 5-point star + overlapping bold octagon crossing the seam.
+  - **About:** Bold angled trapezium + overlapping secondary trapezium crossing the seam.
+  - **Contact:** Bold 4-petal clover + overlapping chromatic mini-clover crossing the seam.
 
 ---
 
-## 7. GSAP Smooth Single-Tween Motion & Micro-Interactions
+## 7. Spam-Proof GSAP Motion & Cel-Shaded Window Stacking
 
 ### GSAP Motion Engine (`assets/vendor/gsap.min.js`)
-- **Zero choppy multi-keyframe jerks:** Each shape enters along one continuous mathematical arc (parallel `y` with `power3.inOut` and `x` with `sine.inOut`) directly to its resting coordinate `(0, 0)`. Idle floating and slow rotation begin only in `onComplete` after the shape settles, eliminating mid-flight wobble or sudden jumps.
-- **Background-driven plane morph:** Layered diagonal background bands glide smoothly (`0.7s cubic-bezier(0.45, 0, 0.55, 1)`) in sync with the GSAP shape transition.
-- **Smooth Work filter transitions:** `.work-list` holds a stable desktop `min-height: 784px` while GSAP smoothly reveals filtered rows.
+- **Spam-proof rapid navigation:** Rapidly clicking `Home`, `Work`, `About`, `Contact` accelerates and flushes any in-flight shape/window tweens immediately and redirects straight to the latest target view without broken states or ghost shapes.
+- **Cel-shaded stacked window transitions (no generic fade):** Outgoing panels snap out briskly while incoming panels slam in diagonally with skew + cel-shaded offset shadow punch (`x`, `y`, `skewX`, `scale` via GSAP `power3.out`).
+- **Single-tween curved shape travel:** Each shape glides smoothly along one continuous arc (`power3.inOut` on `y`, `sine.inOut` on `x`) into its resting spot before starting subtle 60fps idle drift in `onComplete`.
 
 ### Game-Feel Micro-Interactions
 - **Interactive affordances:** Every button, nav item, filter chip, project row, and link has `cursor: pointer`, a snappy hover response wrapped in `@media (hover: hover)`, a clear `:focus-visible` outline, and an immediate `:active` press snap (`transform: translateY(1px) scale(0.98)` — tactile on both mouse click and mobile tap).

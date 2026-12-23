@@ -5,6 +5,9 @@ const PROJECTS = [
   {
     id: 'vthere-vr',
     sides: 12,
+    featured: true,
+    featuredTag: 'Shipped VR',
+    thumb: 'assets/media/thumb-vthere.svg',
     categories: ['vr', 'gameplay'],
     status: 'Shipped',
     title: 'The Mysterious Case of the Stolen Artefact',
@@ -30,6 +33,9 @@ const PROJECTS = [
   {
     id: 'nyp-cloud-game',
     sides: 9,
+    featured: true,
+    featuredTag: 'Unity 6',
+    thumb: 'assets/media/thumb-cloud.svg',
     categories: ['gameplay'],
     status: 'Public Repo',
     title: 'NYP Cloud Computing Game',
@@ -54,6 +60,9 @@ const PROJECTS = [
   {
     id: '2d-game-dx1231',
     sides: 8,
+    featured: true,
+    featuredTag: 'Unity / ShaderLab',
+    thumb: 'assets/media/thumb-2d.svg',
     categories: ['gameplay', 'shaders-cpp'],
     status: 'Public Repo',
     title: '2D Game Project (DX1231)',
