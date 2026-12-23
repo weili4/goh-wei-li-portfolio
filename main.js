@@ -222,11 +222,13 @@ function chromaShape(shapeMarkup) {
   );
 }
 
-// place six clean overlapping shapes per page with subtle chromatic accent on two shapes
+// place six clean overlapping shapes per page with crisp chromatic accent on four shapes
 function getShapeMarkup(view) {
   if (view === 'home') {
     const heroBlob = '<path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>';
+    const smallBlob = '<path fill="#ffffff" d="M 0,-92 C 48,-96 92,-46 88,6 C 94,54 42,96 -6,92 C -58,96 -96,44 -88,-8 C -92,-58 -46,-86 0,-92 Z"/>';
     const leftBlob = '<path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>';
+    const bottomCircle = '<circle cx="0" cy="0" r="84" fill="#ffffff"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="30" data-depth="20" style="right:2%; top:4%; width:clamp(190px, 22vw, 290px); height:clamp(190px, 22vw, 290px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
@@ -240,12 +242,12 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="24" data-depth="14" style="right:1%; top:34%; width:clamp(95px, 11vw, 140px); height:clamp(95px, 11vw, 140px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <path fill="#ffffff" d="M 0,-92 C 48,-96 92,-46 88,6 C 94,54 42,96 -6,92 C -58,96 -96,44 -88,-8 C -92,-58 -46,-86 0,-92 Z"/>
+          ${chromaShape(smallBlob)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-24" data-float="14" data-spin="40" data-depth="-18" style="right:4%; bottom:5%; width:clamp(145px, 17vw, 210px); height:clamp(145px, 17vw, 210px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <circle cx="0" cy="0" r="84" fill="#ffffff"/>
+          ${chromaShape(bottomCircle)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-28" data-depth="12" style="left:14%; top:6%; width:clamp(105px, 12vw, 155px); height:clamp(105px, 12vw, 155px);" viewBox="-120 -120 240 240">
@@ -263,6 +265,8 @@ function getShapeMarkup(view) {
 
   if (view === 'work') {
     const heroStar = '<polygon fill="#ffffff" points="' + starPoints(5, 106, 44) + '"/>';
+    const fourStar = '<polygon fill="#ffffff" points="' + starPoints(4, 96, 30) + '"/>';
+    const bottomHex = '<polygon fill="#ffffff" points="' + polyPoints(6, 92) + '"/>';
     const leftStar = '<polygon fill="#ffffff" points="' + starPoints(5, 96, 40) + '"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="36" data-float="-14" data-spin="34" data-depth="20" style="right:2%; top:5%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-120 -120 240 240">
@@ -277,12 +281,12 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="24" data-float="-12" data-spin="26" data-depth="14" style="right:1%; top:38%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="${starPoints(4, 96, 30)}"/>
+          ${chromaShape(fourStar)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-24" data-float="14" data-spin="36" data-depth="-18" style="right:4%; bottom:6%; width:clamp(145px, 17vw, 210px); height:clamp(145px, 17vw, 210px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="${polyPoints(6, 92)}"/>
+          ${chromaShape(bottomHex)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="-30" data-depth="12" style="left:14%; top:6%; width:clamp(105px, 12vw, 150px); height:clamp(105px, 12vw, 150px);" viewBox="-120 -120 240 240">
@@ -300,7 +304,8 @@ function getShapeMarkup(view) {
 
   if (view === 'about') {
     const heroTrap = '<polygon fill="#ffffff" points="64,18 324,18 362,222 18,222"/>';
-    const leftTrap = '<polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>';
+    const bottomTrap = '<polygon fill="#ffffff" points="18,16 262,16 232,164 48,164"/>';
+    const smallTrap = '<polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="0" data-depth="20" style="right:2%; top:6%; width:clamp(195px, 23vw, 295px); height:clamp(122px, 14vw, 185px);" viewBox="0 0 380 240">
         <g class="shape-parallax"><g class="shape-inner">
@@ -314,17 +319,17 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="0" data-depth="14" style="right:2%; bottom:8%; width:clamp(170px, 20vw, 250px); height:clamp(108px, 13vw, 160px);" viewBox="0 0 280 180">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="18,16 262,16 232,164 48,164"/>
+          ${chromaShape(bottomTrap)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-22" data-float="12" data-spin="0" data-depth="-18" style="right:11%; bottom:18%; width:clamp(120px, 14vw, 175px); height:clamp(76px, 9vw, 112px);" viewBox="0 0 240 150">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
+          ${chromaShape(smallTrap)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="0" data-depth="12" style="left:14%; top:7%; width:clamp(130px, 15vw, 185px); height:clamp(82px, 9vw, 118px);" viewBox="0 0 240 150">
         <g class="shape-parallax"><g class="shape-inner">
-          ${chromaShape(leftTrap)}
+          ${chromaShape(smallTrap)}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="0" data-depth="-15" style="left:18%; bottom:7%; width:clamp(140px, 16vw, 195px); height:clamp(88px, 10vw, 124px);" viewBox="0 0 240 150">
@@ -348,12 +353,12 @@ function getShapeMarkup(view) {
     </svg>
     <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="28" data-depth="14" style="right:3%; bottom:6%; width:clamp(150px, 17vw, 220px); height:clamp(150px, 17vw, 220px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
-        ${cloverPaths('#ffffff')}
+        ${chromaShape(cloverPaths('#ffffff'))}
       </g></g>
     </svg>
     <svg class="float-shape blend-diff" data-arc="-22" data-float="12" data-spin="-30" data-depth="-18" style="right:12%; bottom:18%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
-        <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
+        <g transform="rotate(45)">${chromaShape(cloverPaths('#ffffff'))}</g>
       </g></g>
     </svg>
     <svg class="float-shape blend-diff" data-arc="20" data-float="-10" data-spin="36" data-depth="12" style="left:14%; top:7%; width:clamp(110px, 12vw, 160px); height:clamp(110px, 12vw, 160px);" viewBox="-130 -130 260 260">
