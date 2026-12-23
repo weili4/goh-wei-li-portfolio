@@ -44,6 +44,71 @@ const contactActions = document.getElementById('contactActions');
 const sgtClock = document.getElementById('sgtClock');
 const sideNav = document.querySelector('.side-nav');
 const brandMark = document.querySelector('.brand-mark');
+const sfxToggle = document.getElementById('sfxToggle');
+
+// ui sound effects manager using files in assets sfx
+const SFX_FILES = {
+  hover: { src: 'assets/sfx/hover.mp3', volume: 0.16 },
+  nav: { src: 'assets/sfx/nav.mp3', volume: 0.34 },
+  click: { src: 'assets/sfx/click.mp3', volume: 0.28 },
+  open: { src: 'assets/sfx/open.mp3', volume: 0.34 },
+  close: { src: 'assets/sfx/close.mp3', volume: 0.3 },
+  flip: { src: 'assets/sfx/flip.mp3', volume: 0.28 },
+  copy: { src: 'assets/sfx/copy.mp3', volume: 0.34 }
+};
+const sfxCache = {};
+let sfxEnabled = true;
+let lastHoverSfxAt = 0;
+
+try {
+  if (window.localStorage && localStorage.getItem('portfolio_sfx') === 'off') {
+    sfxEnabled = false;
+  }
+} catch (err) {
+  sfxEnabled = true;
+}
+
+// sync sound toggle button state
+function syncSfxToggleUi() {
+  if (!sfxToggle) {
+    return;
+  }
+  sfxToggle.classList.toggle('is-muted', !sfxEnabled);
+  sfxToggle.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
+  sfxToggle.setAttribute('aria-label', sfxEnabled ? 'Sound effects on' : 'Sound effects off');
+}
+
+// play a named ui sound effect safely
+function playSfx(name) {
+  if (!sfxEnabled || !SFX_FILES[name]) {
+    return;
+  }
+  if (name === 'hover') {
+    const now = Date.now();
+    if (now - lastHoverSfxAt < 70) {
+      return;
+    }
+    lastHoverSfxAt = now;
+  }
+  const spec = SFX_FILES[name];
+  if (!sfxCache[name]) {
+    const audio = new Audio(spec.src);
+    audio.preload = 'auto';
+    audio.volume = spec.volume;
+    sfxCache[name] = audio;
+  }
+  const base = sfxCache[name];
+  try {
+    const clip = base.cloneNode();
+    clip.volume = spec.volume;
+    const p = clip.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {});
+    }
+  } catch (err) {
+    // ignore autoplay blocks before first user click
+  }
+}
 const workList = document.getElementById('workList');
 const workEmpty = document.getElementById('workEmpty');
 const filterBar = document.getElementById('filterBar');
@@ -697,6 +762,10 @@ function switchView(nextView, isInitial) {
     }
   }
 
+  if (!isInitial) {
+    playSfx('nav');
+  }
+
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
@@ -966,6 +1035,9 @@ function renderFeaturedStrip() {
         <span class="featured-title">${project.title}</span>
       </span>
     `;
+    tile.addEventListener('mouseenter', function () {
+      playSfx('hover');
+    });
     tile.addEventListener('click', function () {
       openProjectInWork(project);
     });
@@ -1237,6 +1309,7 @@ function renderWorkList(animateRows) {
       openModal(project, row);
     });
     row.addEventListener('mouseenter', function () {
+      playSfx('hover');
       showWorkPreview(project, row);
     });
     row.addEventListener('focus', function () {
@@ -1288,6 +1361,7 @@ function openLightbox(item, triggerEl) {
   }
 
   mediaLightbox.hidden = false;
+  playSfx('open');
   if (hasGsap && !reducedMotion.matches && lightboxShell) {
     gsap.killTweensOf(lightboxShell);
     gsap.fromTo(
@@ -1307,6 +1381,7 @@ function closeLightbox() {
     return;
   }
   mediaLightbox.hidden = true;
+  playSfx('close');
   if (lightboxStage) {
     lightboxStage.innerHTML = '';
   }
@@ -1446,6 +1521,7 @@ function stepModal(direction) {
   const nextIndex = (currentModalIndex + direction + list.length) % list.length;
   const nextProject = list[nextIndex];
   populateModalContent(nextProject);
+  playSfx('flip');
 
   const matchingRow = workList.querySelector('[data-project-id="' + nextProject.id + '"]');
   if (matchingRow) {
@@ -1469,6 +1545,7 @@ function openModal(project, triggerEl) {
 
   hideWorkPreview();
   modalBg.hidden = false;
+  playSfx('open');
   document.documentElement.classList.add('modal-open');
 
   if (hasGsap && !reducedMotion.matches) {
@@ -1489,6 +1566,7 @@ function closeModal() {
     return;
   }
   modalBg.hidden = true;
+  playSfx('close');
   document.documentElement.classList.remove('modal-open');
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus();
@@ -1518,6 +1596,7 @@ function handleModalTab(event) {
 
 // show brief status message for copy actions
 function showToast(message) {
+  playSfx('copy');
   toastEl.textContent = message;
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
@@ -1566,8 +1645,28 @@ document.querySelectorAll('[data-nav]').forEach(function (link) {
   });
 });
 
+// wire sound effects toggle button beside the brand mark
+if (sfxToggle) {
+  syncSfxToggleUi();
+  sfxToggle.addEventListener('click', function () {
+    sfxEnabled = !sfxEnabled;
+    try {
+      if (window.localStorage) {
+        localStorage.setItem('portfolio_sfx', sfxEnabled ? 'on' : 'off');
+      }
+    } catch (err) {
+      // ignore storage blocks
+    }
+    syncSfxToggleUi();
+    if (sfxEnabled) {
+      playSfx('click');
+    }
+  });
+}
+
 document.querySelectorAll('.nav-item').forEach(function (link, index) {
   link.addEventListener('mouseenter', function () {
+    playSfx('hover');
     if (reducedMotion.matches) {
       return;
     }
@@ -1590,6 +1689,7 @@ filterBar.addEventListener('click', function (event) {
     return;
   }
   currentFilter = nextFilter;
+  playSfx('click');
   filterBar.querySelectorAll('.filter-btn').forEach(function (item) {
     const active = item === btn;
     item.classList.toggle('active', active);
@@ -1613,6 +1713,7 @@ window.addEventListener('mousemove', handleMouseParallax, { passive: true });
 if (workSort) {
   workSort.addEventListener('change', function () {
     currentSort = workSort.value || 'relevance';
+    playSfx('click');
     hideWorkPreview();
     renderWorkList(true);
   });
