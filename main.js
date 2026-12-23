@@ -425,45 +425,51 @@ function startSingleIdle(svg, index, seq) {
 // return far left and far right margin shapes shown only on ultrawide and 4k screens
 function getUltrawideShapeMarkup(view) {
   if (view === 'home') {
+    const leftBlob = '<path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>';
+    const rightRing = '<circle cx="0" cy="0" r="84" fill="none" stroke="#ffffff" stroke-width="16"/>';
     return `
       <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="44" data-depth="16" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>
+          ${shadowShape(leftBlob, '#f4c418')}
         </g></g>
       </svg>
       <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-48" data-depth="-16" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 300px); height:clamp(190px, 12vw, 300px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <circle cx="0" cy="0" r="84" fill="none" stroke="#ffffff" stroke-width="16"/>
+          ${shadowShape(rightRing, '#f4c418')}
         </g></g>
       </svg>
     `;
   }
 
   if (view === 'work') {
+    const leftStar = '<polygon fill="#ffffff" points="' + starPoints(5, 100, 42) + '"/>';
+    const rightOct = '<polygon fill="none" stroke="#ffffff" stroke-width="16" points="' + polyPoints(8, 86) + '"/>';
     return `
       <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="46" data-depth="16" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="${starPoints(5, 100, 42)}"/>
+          ${shadowShape(leftStar, '#e63946')}
         </g></g>
       </svg>
       <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-50" data-depth="-16" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 290px); height:clamp(190px, 12vw, 290px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="none" stroke="#ffffff" stroke-width="16" points="${polyPoints(8, 86)}"/>
+          ${shadowShape(rightOct, '#e63946')}
         </g></g>
       </svg>
     `;
   }
 
   if (view === 'about') {
+    const leftTrap = '<polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>';
+    const rightTrap = '<polygon fill="none" stroke="#ffffff" stroke-width="16" points="18,16 262,16 232,164 48,164"/>';
     return `
       <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="0" data-depth="16" style="left:2.5%; top:28%; width:clamp(190px, 12vw, 290px); height:clamp(120px, 8vw, 185px);" viewBox="0 0 280 180">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
+          ${shadowShape(leftTrap, '#08b2ff')}
         </g></g>
       </svg>
       <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="0" data-depth="-16" style="right:2.5%; bottom:24%; width:clamp(200px, 12vw, 300px); height:clamp(126px, 8vw, 190px);" viewBox="0 0 280 180">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="none" stroke="#ffffff" stroke-width="16" points="18,16 262,16 232,164 48,164"/>
+          ${shadowShape(rightTrap, '#08b2ff')}
         </g></g>
       </svg>
     `;
@@ -472,12 +478,12 @@ function getUltrawideShapeMarkup(view) {
   return `
     <svg class="uw-shape blend-diff" data-arc="28" data-float="-12" data-spin="46" data-depth="16" style="left:2.5%; top:24%; width:clamp(180px, 11vw, 280px); height:clamp(180px, 11vw, 280px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
-        ${cloverPaths('#ffffff')}
+        ${shadowShape(cloverPaths('#ffffff'), '#10b981')}
       </g></g>
     </svg>
     <svg class="uw-shape blend-diff" data-arc="-28" data-float="12" data-spin="-50" data-depth="-16" style="right:2.5%; bottom:22%; width:clamp(190px, 12vw, 290px); height:clamp(190px, 12vw, 290px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
-        <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
+        <g transform="rotate(45)">${shadowShape(cloverPaths('#ffffff'), '#10b981')}</g>
       </g></g>
     </svg>
   `;
