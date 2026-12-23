@@ -709,158 +709,123 @@ function updateSgtClock() {
   }
 }
 
-// run a dramatic opening sequence on first visit and a fast intro on repeat refreshes
+// run the dramatic one second opening sequence on page load
 function runOpeningEntrance(activeSection, view) {
   if (!hasGsap || reducedMotion.matches) {
     return;
-  }
-
-  let isFirstVisit = true;
-  try {
-    if (window.sessionStorage) {
-      if (sessionStorage.getItem('portfolio_intro_seen') === '1') {
-        isFirstVisit = false;
-      } else {
-        sessionStorage.setItem('portfolio_intro_seen', '1');
-      }
-    }
-  } catch (err) {
-    isFirstVisit = true;
   }
 
   const bgPlane = document.getElementById('bgPlane');
   const brandRow = document.querySelector('.brand-row');
   const navItems = Array.from(document.querySelectorAll('.nav-item'));
 
-  if (isFirstVisit) {
-    // slice the diagonal background plane open across the screen
-    if (bgPlane) {
-      const targetClip = getComputedStyle(bgPlane).clipPath;
-      gsap.fromTo(
-        bgPlane,
-        { clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)' },
-        {
-          clipPath: targetClip && targetClip !== 'none' ? targetClip : 'polygon(56% 0%, 100% 0%, 100% 100%, 30% 100%)',
-          duration: 0.56,
-          ease: 'power4.out',
-          clearProps: 'clipPath'
-        }
-      );
-    }
-
-    // snap brand badge and nav menu in from the left with sharp game menu energy
-    if (brandRow) {
-      gsap.fromTo(
-        brandRow,
-        { x: -56, autoAlpha: 0, scale: 0.92 },
-        {
-          x: 0,
-          autoAlpha: 1,
-          scale: 1,
-          duration: 0.46,
-          delay: 0.16,
-          ease: 'back.out(1.3)',
-          clearProps: 'transform,opacity,visibility'
-        }
-      );
-    }
-
+  // slice the diagonal background plane open across the screen
+  if (bgPlane) {
+    const targetClip = getComputedStyle(bgPlane).clipPath;
     gsap.fromTo(
-      navItems,
-      { x: -64, autoAlpha: 0, skewX: -12 },
+      bgPlane,
+      { clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)' },
+      {
+        clipPath: targetClip && targetClip !== 'none' ? targetClip : 'polygon(56% 0%, 100% 0%, 100% 100%, 30% 100%)',
+        duration: 0.56,
+        ease: 'power4.out',
+        clearProps: 'clipPath'
+      }
+    );
+  }
+
+  // snap brand badge and nav menu in from the left with sharp game menu energy
+  if (brandRow) {
+    gsap.fromTo(
+      brandRow,
+      { x: -56, autoAlpha: 0, scale: 0.92 },
       {
         x: 0,
         autoAlpha: 1,
-        skewX: 0,
-        duration: 0.44,
-        delay: 0.22,
-        stagger: 0.055,
-        ease: 'power4.out',
+        scale: 1,
+        duration: 0.46,
+        delay: 0.16,
+        ease: 'back.out(1.3)',
         clearProps: 'transform,opacity,visibility'
       }
     );
-
-    if (activeSection) {
-      if (view === 'home') {
-        const heroName = activeSection.querySelector('.hero-name');
-        const heroRest = Array.from(activeSection.querySelectorAll('.hero-role, .hero-bio, .hero-actions, .featured-head'));
-        const tiles = Array.from(activeSection.querySelectorAll('.featured-tile'));
-
-        if (heroName) {
-          gsap.fromTo(
-            heroName,
-            { x: 48, autoAlpha: 0, skewX: -10, scale: 0.94 },
-            {
-              x: 0,
-              autoAlpha: 1,
-              skewX: 0,
-              scale: 1,
-              duration: 0.46,
-              delay: 0.28,
-              ease: 'power4.out',
-              clearProps: 'transform,opacity,visibility'
-            }
-          );
-        }
-
-        if (heroRest.length > 0) {
-          gsap.fromTo(
-            heroRest,
-            { x: 32, autoAlpha: 0 },
-            {
-              x: 0,
-              autoAlpha: 1,
-              duration: 0.38,
-              delay: 0.38,
-              stagger: 0.055,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity,visibility'
-            }
-          );
-        }
-
-        if (tiles.length > 0) {
-          gsap.fromTo(
-            tiles,
-            { y: 32, autoAlpha: 0, scale: 0.9 },
-            {
-              y: 0,
-              autoAlpha: 1,
-              scale: 1,
-              duration: 0.42,
-              delay: 0.56,
-              stagger: 0.075,
-              ease: 'back.out(1.35)',
-              clearProps: 'transform,opacity,visibility'
-            }
-          );
-        }
-      } else {
-        gsap.delayedCall(0.24, function () {
-          animateViewEntrance(view, activeSection, false, 1);
-        });
-      }
-    }
-    return;
   }
 
-  // fast crisp intro on repeat refreshes in the same tab
-  const leftGroup = brandRow ? [brandRow].concat(navItems) : navItems;
   gsap.fromTo(
-    leftGroup,
-    { x: -32, autoAlpha: 0 },
+    navItems,
+    { x: -64, autoAlpha: 0, skewX: -12 },
     {
       x: 0,
       autoAlpha: 1,
-      duration: 0.38,
-      stagger: 0.035,
-      ease: 'power3.out',
+      skewX: 0,
+      duration: 0.44,
+      delay: 0.22,
+      stagger: 0.055,
+      ease: 'power4.out',
       clearProps: 'transform,opacity,visibility'
     }
   );
 
   if (activeSection) {
-    animateViewEntrance(view, activeSection, true, 1);
+    if (view === 'home') {
+      const heroName = activeSection.querySelector('.hero-name');
+      const heroRest = Array.from(activeSection.querySelectorAll('.hero-role, .hero-bio, .hero-actions, .featured-head'));
+      const tiles = Array.from(activeSection.querySelectorAll('.featured-tile'));
+
+      if (heroName) {
+        gsap.fromTo(
+          heroName,
+          { x: 48, autoAlpha: 0, skewX: -10, scale: 0.94 },
+          {
+            x: 0,
+            autoAlpha: 1,
+            skewX: 0,
+            scale: 1,
+            duration: 0.46,
+            delay: 0.28,
+            ease: 'power4.out',
+            clearProps: 'transform,opacity,visibility'
+          }
+        );
+      }
+
+      if (heroRest.length > 0) {
+        gsap.fromTo(
+          heroRest,
+          { x: 32, autoAlpha: 0 },
+          {
+            x: 0,
+            autoAlpha: 1,
+            duration: 0.38,
+            delay: 0.38,
+            stagger: 0.055,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility'
+          }
+        );
+      }
+
+      if (tiles.length > 0) {
+        gsap.fromTo(
+          tiles,
+          { y: 32, autoAlpha: 0, scale: 0.9 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            scale: 1,
+            duration: 0.42,
+            delay: 0.56,
+            stagger: 0.075,
+            ease: 'back.out(1.35)',
+            clearProps: 'transform,opacity,visibility'
+          }
+        );
+      }
+    } else {
+      gsap.delayedCall(0.24, function () {
+        animateViewEntrance(view, activeSection, false, 1);
+      });
+    }
   }
 }
 
