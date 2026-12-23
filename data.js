@@ -58,7 +58,7 @@ window.PORTFOLIO_DATA = {
       {
         visible: true,
         current: false,
-        year: '2022 - 2025',
+        year: '2023 - 2025',
         title: 'ITE College Central, Higher Nitec in Immersive Applications & Game',
         description: 'GPA 3.9. Fast-tracked in 2.5 years and graduated as Top Student of the Course.'
       }
