@@ -516,8 +516,8 @@ function animateMenuMood(view, isInitial) {
     return;
   }
 
-  const navAngles = { home: -3, work: -5.5, about: 0, contact: -1.5 };
-  const brandAngles = { home: -2, work: -3, about: 0, contact: 0 };
+  const navAngles = { home: -2.2, work: -3.2, about: -0.8, contact: -1.4 };
+  const brandAngles = { home: -1.5, work: -2.2, about: -0.6, contact: -0.8 };
   const dur = isInitial ? 0 : 0.36;
 
   if (sideNav) {
