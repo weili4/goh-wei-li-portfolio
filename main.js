@@ -227,13 +227,21 @@ function chromaShape(shapeMarkup) {
   );
 }
 
-// place six clean overlapping shapes per page with crisp chromatic accent on four shapes
+// wrap a non chroma shape with an offset shadow in the page accent so difference blend makes it look opposite
+function shadowShape(shapeMarkup, color) {
+  const shadow = shapeMarkup.replace(/#ffffff/g, color);
+  return '<g transform="translate(11,11)" opacity="0.82">' + shadow + '</g>' + shapeMarkup;
+}
+
+// place six clean overlapping shapes per page with chroma on four and contrasting shadow on two
 function getShapeMarkup(view) {
   if (view === 'home') {
     const heroBlob = '<path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>';
     const smallBlob = '<path fill="#ffffff" d="M 0,-92 C 48,-96 92,-46 88,6 C 94,54 42,96 -6,92 C -58,96 -96,44 -88,-8 C -92,-58 -46,-86 0,-92 Z"/>';
     const leftBlob = '<path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>';
     const bottomCircle = '<circle cx="0" cy="0" r="84" fill="#ffffff"/>';
+    const midCircle = '<circle cx="0" cy="0" r="88" fill="#ffffff"/>';
+    const leftRing = '<circle cx="0" cy="0" r="82" fill="none" stroke="#ffffff" stroke-width="18"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="30" data-depth="20" style="right:2%; top:4%; width:clamp(190px, 22vw, 290px); height:clamp(190px, 22vw, 290px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
@@ -242,7 +250,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="-36" data-depth="-24" style="right:11%; top:18%; width:clamp(135px, 16vw, 200px); height:clamp(135px, 16vw, 200px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <circle cx="0" cy="0" r="88" fill="#ffffff"/>
+          ${shadowShape(midCircle, '#f4c418')}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="24" data-depth="14" style="right:1%; top:34%; width:clamp(95px, 11vw, 140px); height:clamp(95px, 11vw, 140px);" viewBox="-120 -120 240 240">
@@ -262,7 +270,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="32" data-depth="-15" style="left:18%; bottom:6%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <circle cx="0" cy="0" r="82" fill="none" stroke="#ffffff" stroke-width="18"/>
+          ${shadowShape(leftRing, '#f4c418')}
         </g></g>
       </svg>
     `;
@@ -270,9 +278,11 @@ function getShapeMarkup(view) {
 
   if (view === 'work') {
     const heroStar = '<polygon fill="#ffffff" points="' + starPoints(5, 106, 44) + '"/>';
+    const midOct = '<polygon fill="#ffffff" points="' + polyPoints(8, 92) + '"/>';
     const fourStar = '<polygon fill="#ffffff" points="' + starPoints(4, 96, 30) + '"/>';
     const bottomHex = '<polygon fill="#ffffff" points="' + polyPoints(6, 92) + '"/>';
     const leftStar = '<polygon fill="#ffffff" points="' + starPoints(5, 96, 40) + '"/>';
+    const leftOct = '<polygon fill="#ffffff" points="' + polyPoints(8, 88) + '"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="36" data-float="-14" data-spin="34" data-depth="20" style="right:2%; top:5%; width:clamp(185px, 21vw, 275px); height:clamp(185px, 21vw, 275px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
@@ -281,7 +291,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-40" data-depth="-24" style="right:10%; top:20%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="${polyPoints(8, 92)}"/>
+          ${shadowShape(midOct, '#e63946')}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="24" data-float="-12" data-spin="26" data-depth="14" style="right:1%; top:38%; width:clamp(100px, 11vw, 145px); height:clamp(100px, 11vw, 145px);" viewBox="-120 -120 240 240">
@@ -301,7 +311,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="28" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 13vw, 170px); height:clamp(120px, 13vw, 170px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="${polyPoints(8, 88)}"/>
+          ${shadowShape(leftOct, '#e63946')}
         </g></g>
       </svg>
     `;
@@ -309,8 +319,10 @@ function getShapeMarkup(view) {
 
   if (view === 'about') {
     const heroTrap = '<polygon fill="#ffffff" points="64,18 324,18 362,222 18,222"/>';
+    const midTrap = '<polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>';
     const bottomTrap = '<polygon fill="#ffffff" points="18,16 262,16 232,164 48,164"/>';
     const smallTrap = '<polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>';
+    const ringTrap = '<polygon fill="none" stroke="#ffffff" stroke-width="14" points="34,16 206,16 226,134 14,134"/>';
     return `
       <svg class="float-shape blend-diff" data-arc="34" data-float="-14" data-spin="0" data-depth="20" style="right:2%; top:6%; width:clamp(195px, 23vw, 295px); height:clamp(122px, 14vw, 185px);" viewBox="0 0 380 240">
         <g class="shape-parallax"><g class="shape-inner">
@@ -319,7 +331,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="-28" data-float="16" data-spin="0" data-depth="-24" style="right:9%; top:20%; width:clamp(155px, 18vw, 230px); height:clamp(98px, 11vw, 145px);" viewBox="0 0 280 180">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
+          ${shadowShape(midTrap, '#08b2ff')}
         </g></g>
       </svg>
       <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="0" data-depth="14" style="right:2%; bottom:8%; width:clamp(170px, 20vw, 250px); height:clamp(108px, 13vw, 160px);" viewBox="0 0 280 180">
@@ -339,7 +351,7 @@ function getShapeMarkup(view) {
       </svg>
       <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="0" data-depth="-15" style="left:18%; bottom:7%; width:clamp(140px, 16vw, 195px); height:clamp(88px, 10vw, 124px);" viewBox="0 0 240 150">
         <g class="shape-parallax"><g class="shape-inner">
-          <polygon fill="none" stroke="#ffffff" stroke-width="14" points="34,16 206,16 226,134 14,134"/>
+          ${shadowShape(ringTrap, '#08b2ff')}
         </g></g>
       </svg>
     `;
@@ -353,7 +365,7 @@ function getShapeMarkup(view) {
     </svg>
     <svg class="float-shape blend-diff" data-arc="-30" data-float="16" data-spin="-38" data-depth="-24" style="right:10%; top:21%; width:clamp(140px, 16vw, 205px); height:clamp(140px, 16vw, 205px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
-        <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
+        <g transform="rotate(45)">${shadowShape(cloverPaths('#ffffff'), '#10b981')}</g>
       </g></g>
     </svg>
     <svg class="float-shape blend-diff" data-arc="22" data-float="-12" data-spin="28" data-depth="14" style="right:3%; bottom:6%; width:clamp(150px, 17vw, 220px); height:clamp(150px, 17vw, 220px);" viewBox="-130 -130 260 260">
@@ -373,7 +385,7 @@ function getShapeMarkup(view) {
     </svg>
     <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="-42" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
-        <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
+        <g transform="rotate(45)">${shadowShape(cloverPaths('#ffffff'), '#10b981')}</g>
       </g></g>
     </svg>
   `;
