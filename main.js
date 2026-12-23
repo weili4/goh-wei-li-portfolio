@@ -348,9 +348,9 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
   });
 
   const activeShapes = Array.from(container.querySelectorAll(selector));
-  const exitDur = fastMode ? 0.2 : 0.54;
-  const enterDur = fastMode ? 0.42 : 0.76;
-  const enterDelayBase = fastMode ? 0.02 : 0.05;
+  const exitDur = fastMode ? 0.2 : 0.5;
+  const enterDur = fastMode ? 0.4 : 0.72;
+  const enterDelayBase = fastMode ? 0.02 : 0.04;
 
   if (!isInitial && activeShapes.length > 0) {
     activeShapes.forEach(function (el, index) {
@@ -362,12 +362,16 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
       gsap.killTweensOf(el);
 
       const arc = parseFloat(el.dataset.arc || '28');
+      const rect = el.getBoundingClientRect();
+      const exitY = Math.max(240, window.innerHeight - rect.top + 48);
+      const exitDelay = fastMode ? 0 : (index % 3) * 0.03;
+
       gsap.to(el, {
-        y: '108vh',
+        y: exitY,
         rotation: arc > 0 ? 16 : -16,
         autoAlpha: 0,
         duration: exitDur,
-        delay: fastMode ? 0 : index * 0.04,
+        delay: exitDelay,
         ease: 'power3.inOut',
         onComplete: function () {
           if (el.parentNode) {
@@ -378,7 +382,7 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
       gsap.to(el, {
         x: arc,
         duration: exitDur,
-        delay: fastMode ? 0 : index * 0.04,
+        delay: exitDelay,
         ease: 'sine.inOut'
       });
     });
@@ -402,8 +406,8 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
           y: 0,
           autoAlpha: 1,
           scale: 1,
-          duration: 0.7,
-          delay: index * 0.08,
+          duration: 0.65,
+          delay: (index % 3) * 0.06,
           ease: 'power3.out',
           onComplete: function () {
             gsap.set(svg, { clearProps: 'opacity,visibility' });
@@ -419,9 +423,13 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
     }
 
     const arc = parseFloat(svg.dataset.arc || '28');
+    const rect = svg.getBoundingClientRect();
+    const startY = -(Math.max(180, rect.bottom + 48));
+    const enterDelay = enterDelayBase + (index % 3) * (fastMode ? 0.02 : 0.045);
+
     gsap.set(svg, {
       x: -arc,
-      y: '-92vh',
+      y: startY,
       rotation: arc > 0 ? -14 : 14,
       scale: 0.94,
       autoAlpha: 0
@@ -433,7 +441,7 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
       scale: 1,
       autoAlpha: 1,
       duration: enterDur,
-      delay: enterDelayBase + index * (fastMode ? 0.03 : 0.07),
+      delay: enterDelay,
       ease: 'power3.inOut',
       onComplete: function () {
         gsap.set(svg, { clearProps: 'opacity,visibility' });
@@ -448,7 +456,7 @@ function animateShapeLayer(container, selector, markup, isInitial, seq, fastMode
     gsap.to(svg, {
       x: 0,
       duration: enterDur,
-      delay: enterDelayBase + index * (fastMode ? 0.03 : 0.07),
+      delay: enterDelay,
       ease: 'sine.inOut'
     });
   });
