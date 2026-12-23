@@ -1277,15 +1277,18 @@ function openProjectInWork(project) {
   openModal(project, matchingRow || null);
 }
 
-// damped marquee physics and click drag scrolling for the work preview reel
+// damped marquee physics with flick momentum and wheel scrolling for the work reel
 let reelOffset = 0;
 let reelHalfWidth = 0;
 let reelSpeed = 48;
+let reelFling = 0;
 let reelHovered = false;
 let reelDragging = false;
 let reelDragMoved = false;
 let reelDragStartX = 0;
 let reelDragStartOffset = 0;
+let reelLastX = 0;
+let reelLastTime = 0;
 
 function wrapReelOffset() {
   if (reelHalfWidth <= 0) {
@@ -1310,12 +1313,19 @@ function tickWorkReel(time, deltaTime) {
     return;
   }
   if (!reelDragging) {
-    const targetSpeed = reelHovered ? 0 : 48;
-    reelSpeed += (targetSpeed - reelSpeed) * 0.2;
-    if (Math.abs(reelSpeed) > 0.1) {
-      const dt = Math.min(50, deltaTime || 16.6) / 1000;
-      reelOffset -= reelSpeed * dt;
+    const dt = Math.min(50, deltaTime || 16.6) / 1000;
+    if (Math.abs(reelFling) > 4) {
+      reelOffset += reelFling * dt;
+      reelFling *= Math.pow(0.91, dt * 60);
       wrapReelOffset();
+    } else {
+      reelFling = 0;
+      const targetSpeed = reelHovered ? 0 : 48;
+      reelSpeed += (targetSpeed - reelSpeed) * 0.2;
+      if (Math.abs(reelSpeed) > 0.1) {
+        reelOffset -= reelSpeed * dt;
+        wrapReelOffset();
+      }
     }
   }
   workReelTrack.style.transform = 'translate3d(' + reelOffset.toFixed(2) + 'px, 0, 0)';
@@ -1368,7 +1378,7 @@ function renderWorkReel() {
   reelHalfWidth = 0;
 }
 
-// wire hover braking and left click horizontal drag on the work reel
+// wire hover braking wheel scrolling and flick momentum drag on the work reel
 if (workReel) {
   workReel.addEventListener('mouseenter', function () {
     reelHovered = true;
@@ -1385,6 +1395,21 @@ if (workReel) {
     }
   });
 
+  workReel.addEventListener('wheel', function (event) {
+    if (reducedMotion.matches) {
+      return;
+    }
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (Math.abs(delta) < 1) {
+      return;
+    }
+    event.preventDefault();
+    if (reelHalfWidth <= 0 && workReelTrack) {
+      reelHalfWidth = workReelTrack.scrollWidth / 2;
+    }
+    reelFling = Math.max(-1800, Math.min(1800, reelFling - delta * 6.5));
+  }, { passive: false });
+
   workReel.addEventListener('pointerdown', function (event) {
     if (event.button !== 0 || reducedMotion.matches) {
       return;
@@ -1395,8 +1420,11 @@ if (workReel) {
     reelDragging = true;
     reelDragMoved = false;
     reelSpeed = 0;
+    reelFling = 0;
     reelDragStartX = event.clientX;
     reelDragStartOffset = reelOffset;
+    reelLastX = event.clientX;
+    reelLastTime = performance.now();
     workReel.classList.add('is-dragging');
   });
 
@@ -1404,6 +1432,14 @@ if (workReel) {
     if (!reelDragging) {
       return;
     }
+    const now = performance.now();
+    const dt = Math.max(8, now - reelLastTime) / 1000;
+    const stepX = event.clientX - reelLastX;
+    const instVel = stepX / dt;
+    reelFling = reelFling * 0.45 + instVel * 0.55;
+    reelLastX = event.clientX;
+    reelLastTime = now;
+
     const dx = event.clientX - reelDragStartX;
     if (Math.abs(dx) > 6) {
       reelDragMoved = true;
@@ -1421,6 +1457,11 @@ if (workReel) {
     }
     reelDragging = false;
     workReel.classList.remove('is-dragging');
+    if (performance.now() - reelLastTime > 80) {
+      reelFling = 0;
+    } else {
+      reelFling = Math.max(-2200, Math.min(2200, reelFling));
+    }
     setTimeout(function () {
       reelDragMoved = false;
     }, 30);
