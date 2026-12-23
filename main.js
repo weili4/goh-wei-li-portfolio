@@ -144,7 +144,10 @@ function playSfx(name) {
 const workList = document.getElementById('workList');
 const workEmpty = document.getElementById('workEmpty');
 const filterBar = document.getElementById('filterBar');
-const workSort = document.getElementById('workSort');
+const sortDropdown = document.getElementById('sortDropdown');
+const sortTrigger = document.getElementById('sortTrigger');
+const sortCurrent = document.getElementById('sortCurrent');
+const sortMenu = document.getElementById('sortMenu');
 const workPreview = document.getElementById('workPreview');
 const workPreviewImg = document.getElementById('workPreviewImg');
 const workPreviewPlaceholder = document.getElementById('workPreviewPlaceholder');
@@ -943,6 +946,7 @@ function switchView(nextView, isInitial, silentSfx) {
   transitionBgShapes(nextView, isInitial, seq, fastMode, direction);
   animateMenuMood(nextView, isInitial);
   hideWorkPreview();
+  closeSortMenu(false);
 
   if (isInitial) {
     runOpeningEntrance(activeSection);
@@ -1973,7 +1977,7 @@ document.querySelectorAll('[data-nav]').forEach(function (link) {
 
 // play hover ticks and confirm sounds across all buttons and links
 document.addEventListener('pointerover', function (event) {
-  const target = event.target.closest('.game-btn, .filter-btn, .sort-select, .copy-btn, .modal-nav-btn, .modal-mobile-btn, .modal-close, .modal-cta, .media-trigger, .lightbox-close, .lightbox-nav-btn, .lightbox-mobile-btn, .sfx-toggle, .brand-mark');
+  const target = event.target.closest('.game-btn, .filter-btn, .sort-trigger, .sort-option, .copy-btn, .modal-nav-btn, .modal-mobile-btn, .modal-close, .modal-cta, .media-trigger, .lightbox-close, .lightbox-nav-btn, .lightbox-mobile-btn, .sfx-toggle, .brand-mark');
   if (!target || (event.relatedTarget && target.contains(event.relatedTarget))) {
     return;
   }
@@ -2087,13 +2091,97 @@ workList.addEventListener('focusout', function (event) {
 // subtle mouse parallax on background shapes for hover capable devices
 window.addEventListener('mousemove', handleMouseParallax, { passive: true });
 
-// wire work sort dropdown with smooth row animation
-if (workSort) {
-  workSort.addEventListener('change', function () {
-    currentSort = workSort.value || 'relevance';
-    playSfx('click');
-    hideWorkPreview();
-    renderWorkList(true);
+// open and close custom animated sort dropdown
+function openSortMenu() {
+  if (!sortDropdown || !sortMenu || !sortMenu.hidden) {
+    return;
+  }
+  sortDropdown.classList.add('is-open');
+  sortTrigger.setAttribute('aria-expanded', 'true');
+  sortMenu.hidden = false;
+  playSfx('click');
+
+  if (hasGsap && !reducedMotion.matches) {
+    const opts = Array.from(sortMenu.querySelectorAll('.sort-option'));
+    gsap.killTweensOf([sortMenu].concat(opts));
+    gsap.fromTo(
+      sortMenu,
+      { autoAlpha: 0, y: -8, scaleY: 0.86 },
+      { autoAlpha: 1, y: 0, scaleY: 1, duration: 0.22, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
+    );
+    gsap.fromTo(
+      opts,
+      { autoAlpha: 0, x: -10 },
+      { autoAlpha: 1, x: 0, duration: 0.18, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+    );
+  }
+}
+
+function closeSortMenu(restoreFocus) {
+  if (!sortDropdown || !sortMenu || sortMenu.hidden) {
+    return;
+  }
+  sortDropdown.classList.remove('is-open');
+  sortTrigger.setAttribute('aria-expanded', 'false');
+
+  if (hasGsap && !reducedMotion.matches) {
+    gsap.killTweensOf(sortMenu);
+    gsap.to(sortMenu, {
+      autoAlpha: 0,
+      y: -6,
+      scaleY: 0.9,
+      duration: 0.14,
+      ease: 'power2.in',
+      onComplete: function () {
+        sortMenu.hidden = true;
+        gsap.set(sortMenu, { clearProps: 'transform,opacity,visibility' });
+      }
+    });
+  } else {
+    sortMenu.hidden = true;
+  }
+
+  if (restoreFocus && sortTrigger) {
+    sortTrigger.focus();
+  }
+}
+
+if (sortTrigger && sortMenu) {
+  sortTrigger.addEventListener('click', function () {
+    if (sortMenu.hidden) {
+      openSortMenu();
+    } else {
+      closeSortMenu(false);
+    }
+  });
+
+  sortMenu.addEventListener('click', function (event) {
+    const opt = event.target.closest('.sort-option');
+    if (!opt) {
+      return;
+    }
+    const nextSort = opt.dataset.sort || 'relevance';
+    if (nextSort !== currentSort) {
+      currentSort = nextSort;
+      if (sortCurrent) {
+        sortCurrent.textContent = opt.textContent;
+      }
+      sortMenu.querySelectorAll('.sort-option').forEach(function (item) {
+        const active = item === opt;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      playSfx('click');
+      hideWorkPreview();
+      renderWorkList(true);
+    }
+    closeSortMenu(true);
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!sortMenu.hidden && sortDropdown && !sortDropdown.contains(event.target)) {
+      closeSortMenu(false);
+    }
   });
 }
 
@@ -2145,6 +2233,10 @@ document.addEventListener('keydown', function (event) {
   if (event.key === 'Escape') {
     if (mediaLightbox && !mediaLightbox.hidden) {
       closeLightbox();
+      return;
+    }
+    if (sortMenu && !sortMenu.hidden) {
+      closeSortMenu(true);
       return;
     }
     closeModal();

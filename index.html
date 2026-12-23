@@ -131,15 +131,25 @@
 
           <div class="work-controls">
             <div class="filter-bar" role="group" aria-label="Filter projects by category" id="filterBar"></div>
-            <label class="sort-wrap">
-              <span class="sort-label">Sort</span>
-              <select class="sort-select" id="workSort" aria-label="Sort projects">
-                <option value="relevance">Most Relevant</option>
-                <option value="newest">Latest First</option>
-                <option value="oldest">Oldest First</option>
-                <option value="title">Title A to Z</option>
-              </select>
-            </label>
+            <div class="sort-wrap" id="sortWrap">
+              <span class="sort-label" id="sortLabel">Sort</span>
+              <div class="sort-dropdown" id="sortDropdown">
+                <button type="button" class="sort-trigger" id="sortTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sortLabel sortCurrent">
+                  <span class="sort-trigger-inner">
+                    <span id="sortCurrent">Most Relevant</span>
+                    <svg class="sort-chevron" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+                      <path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                    </svg>
+                  </span>
+                </button>
+                <ul class="sort-menu" id="sortMenu" role="listbox" aria-labelledby="sortLabel" hidden>
+                  <li><button type="button" class="sort-option active" role="option" aria-selected="true" data-sort="relevance">Most Relevant</button></li>
+                  <li><button type="button" class="sort-option" role="option" aria-selected="false" data-sort="newest">Latest First</button></li>
+                  <li><button type="button" class="sort-option" role="option" aria-selected="false" data-sort="oldest">Oldest First</button></li>
+                  <li><button type="button" class="sort-option" role="option" aria-selected="false" data-sort="title">Title A to Z</button></li>
+                </ul>
+              </div>
+            </div>
           </div>
 
           <div class="work-list" id="workList"></div>
