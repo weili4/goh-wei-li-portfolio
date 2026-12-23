@@ -913,6 +913,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  padding-inline: 6px;
   min-height: 952px;
 }
 
@@ -1334,13 +1335,13 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   transform: skewX(-10deg) translateY(1px) scale(0.97);
 }
 
-/* desktop hover preview card placed in open bottom left below sidebar so it never covers row text */
+/* desktop hover preview card placed at bottom right */
 .work-preview {
   position: fixed;
-  left: 36px;
+  right: 24px;
   bottom: 24px;
   z-index: 500;
-  width: 248px;
+  width: 264px;
   background: var(--ink-solid);
   border: 3px solid #ffffff;
   box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
@@ -1497,7 +1498,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
     color: var(--ink-solid);
     border-color: var(--ink-solid);
     box-shadow: 5px 5px 0 var(--ink-solid);
-    transform: skewX(-6deg) translateX(8px);
+    transform: skewX(-6deg) translateX(4px);
   }
 
   .work-row:hover .row-summary {
@@ -1591,14 +1592,16 @@ body[data-view="contact"] .nav-item:focus-visible::before {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
-    transform: none;
+    transform: none !important;
     background: var(--ink-window);
     padding: 6px;
     border: 2px solid #ffffff;
     box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+    overflow: hidden;
   }
 
-  .nav-item {
+  .nav-item,
+  .nav-item:hover {
     justify-content: center;
     align-items: center;
     min-height: 44px;
@@ -1607,6 +1610,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
     font-size: 1.12rem;
     text-shadow: none;
     margin-left: 0 !important;
+    transform: none;
   }
 
   .nav-item::before {
@@ -1660,9 +1664,11 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 
   .work-list {
     min-height: 300px;
+    padding-inline: 0;
   }
 
-  .work-row {
+  .work-row,
+  .work-row:hover {
     grid-template-columns: 40px 1fr;
     gap: 12px;
     padding: 13px 12px;

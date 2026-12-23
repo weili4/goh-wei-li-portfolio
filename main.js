@@ -478,7 +478,13 @@ function clearNavFocus() {
 
 // animate subtle per page left menu mood without moving the sidebar anchor
 function animateMenuMood(view, isInitial) {
-  if (!hasGsap || reducedMotion.matches || window.innerWidth <= 800) {
+  if (!hasGsap || reducedMotion.matches) {
+    return;
+  }
+
+  if (window.innerWidth <= 800) {
+    if (sideNav) { gsap.set(sideNav, { clearProps: 'transform' }); }
+    if (brandMark) { gsap.set(brandMark, { clearProps: 'transform' }); }
     return;
   }
 
@@ -1152,6 +1158,10 @@ document.addEventListener('keydown', function (event) {
 
 window.addEventListener('hashchange', function () {
   switchView(getViewFromHash(), false);
+});
+
+window.addEventListener('resize', function () {
+  animateMenuMood(currentView || 'home', true);
 });
 
 // initial page render
