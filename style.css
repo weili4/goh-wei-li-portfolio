@@ -1887,11 +1887,20 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   gap: 16px;
 }
 
+.lightbox-center {
+  flex: 1;
+  max-width: 1020px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .lightbox-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 76px;
+  width: 100%;
 }
 
 .lightbox-counter {
@@ -1963,8 +1972,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 }
 
 .lightbox-stage {
-  flex: 1;
-  max-width: 1020px;
+  width: 100%;
   background: #0d0c14;
   border: 3px solid #ffffff;
   box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.65);
