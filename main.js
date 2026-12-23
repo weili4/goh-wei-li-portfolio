@@ -211,13 +211,13 @@ function cloverPaths(fill) {
   );
 }
 
-// wrap a shape svg string with subtle chromatic offset edges
+// wrap a shape svg string with crisp visible chromatic offset edges
 function chromaShape(shapeMarkup) {
-  const cyan = shapeMarkup.replace(/#ffffff/g, 'rgba(25, 230, 107, 0.42)');
-  const pink = shapeMarkup.replace(/#ffffff/g, 'rgba(255, 45, 85, 0.42)');
+  const cyan = shapeMarkup.replace(/#ffffff/g, 'rgba(25, 230, 107, 0.72)');
+  const pink = shapeMarkup.replace(/#ffffff/g, 'rgba(255, 45, 85, 0.72)');
   return (
-    '<g transform="translate(-3.5,-2)">' + cyan + '</g>' +
-    '<g transform="translate(3.5,2)">' + pink + '</g>' +
+    '<g transform="translate(-9,-4.5)">' + cyan + '</g>' +
+    '<g transform="translate(9,4.5)">' + pink + '</g>' +
     shapeMarkup
   );
 }
