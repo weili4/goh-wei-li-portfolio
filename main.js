@@ -1,7 +1,8 @@
-// portfolio navigation svg background shapes work filters and modal logic
+// portfolio navigation clean svg shapes gsap animations work filters and modal
 
 const VALID_VIEWS = ['home', 'work', 'about', 'contact'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const hasGsap = typeof window.gsap !== 'undefined';
 
 let currentView = null;
 let currentFilter = 'all';
@@ -46,36 +47,32 @@ function starPoints(points, outerRadius, innerRadius) {
   return pts.join(' ');
 }
 
-// return layered inline svg markup for each view
+// build clean bold svg silhouettes positioned to cross the diagonal seam and overlap each other
 function getShapeMarkup(view, uid) {
   const dotsId = 'dots' + uid;
   const hatchId = 'hatch' + uid;
 
   if (view === 'home') {
     return `
-      <svg class="float-shape blend-diff shape-enter" style="right:4%; top:10%; width:clamp(220px, 30vw, 360px); height:clamp(220px, 30vw, 360px);" viewBox="-130 -130 260 260">
+      <svg class="float-shape blend-diff" data-curve="34" data-float-y="-16" data-spin="28" style="left:38%; top:8%; width:clamp(240px, 30vw, 370px); height:clamp(240px, 30vw, 370px);" viewBox="-120 -120 240 240">
         <defs>
-          <pattern id="${dotsId}" width="10" height="10" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="2" fill="#110e17"/>
+          <pattern id="${dotsId}" width="11" height="11" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.9" fill="#110e17"/>
           </pattern>
         </defs>
-        <g class="idle-bob-a">
-          <path class="idle-spin-slow" fill="#ffffff" d="M 0,-98 C 52,-104 102,-50 96,6 C 104,58 46,104 -8,98 C -64,104 -106,46 -96,-10 C -102,-64 -50,-92 0,-98 Z"/>
-          <path fill="url(#${dotsId})" d="M 10,-72 C 48,-76 76,-38 72,4 C 76,42 36,74 -6,70 C -38,66 -54,32 -44,-6 C -38,-48 -18,-68 10,-72 Z" opacity="0.55"/>
-          <path fill="none" stroke="#ffffff" stroke-width="4" d="M 0,-112 C 60,-118 118,-56 110,8 C 118,68 54,118 -10,112 C -74,118 -120,52 -110,-12 C -116,-74 -58,-106 0,-112 Z"/>
-          <circle cx="0" cy="0" r="64" fill="none" stroke="#110e17" stroke-width="3" stroke-dasharray="14 10"/>
+        <g class="shape-inner">
+          <path fill="#ffffff" d="M 0,-96 C 50,-102 98,-48 94,6 C 100,56 44,102 -8,96 C -60,102 -102,46 -94,-8 C -98,-60 -48,-90 0,-96 Z"/>
+          <path fill="url(#${dotsId})" d="M 14,-74 C 50,-78 76,-36 70,6 C 72,42 36,72 -4,68 C -24,64 -34,34 -26,-4 C -20,-44 -6,-70 14,-74 Z" opacity="0.45"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff shape-enter-delayed" style="left:4%; bottom:6%; width:clamp(160px, 22vw, 250px); height:clamp(160px, 22vw, 250px);" viewBox="-120 -120 240 240">
-        <defs>
-          <pattern id="${hatchId}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-            <line x1="0" y1="0" x2="0" y2="10" stroke="#ffffff" stroke-width="3"/>
-          </pattern>
-        </defs>
-        <g class="idle-bob-b">
-          <circle cx="0" cy="0" r="88" fill="none" stroke="#ffffff" stroke-width="14" stroke-dasharray="32 14" class="idle-spin-rev"/>
-          <circle cx="0" cy="0" r="62" fill="url(#${hatchId})" stroke="#ffffff" stroke-width="3"/>
-          <circle cx="0" cy="0" r="26" fill="#ffffff"/>
+      <svg class="float-shape blend-diff" data-curve="-32" data-float-y="18" data-spin="-36" style="left:50%; top:34%; width:clamp(170px, 21vw, 250px); height:clamp(170px, 21vw, 250px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <circle cx="0" cy="0" r="88" fill="#ffffff"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-curve="24" data-float-y="-12" data-spin="42" style="left:22%; bottom:6%; width:clamp(130px, 16vw, 190px); height:clamp(130px, 16vw, 190px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <circle cx="0" cy="0" r="82" fill="none" stroke="#ffffff" stroke-width="18"/>
         </g>
       </svg>
     `;
@@ -83,29 +80,25 @@ function getShapeMarkup(view, uid) {
 
   if (view === 'work') {
     return `
-      <svg class="float-shape blend-diff shape-enter" style="right:3%; top:12%; width:clamp(210px, 28vw, 340px); height:clamp(210px, 28vw, 340px);" viewBox="-120 -120 240 240">
-        <defs>
-          <pattern id="${dotsId}" width="9" height="9" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="1.8" fill="#110e17"/>
-          </pattern>
-        </defs>
-        <g class="idle-spin-slow">
-          <polygon fill="#ffffff" points="${starPoints(5, 104, 42)}"/>
-          <polygon fill="url(#${dotsId})" points="${starPoints(5, 76, 30)}"/>
-          <polygon fill="none" stroke="#ffffff" stroke-width="3.5" points="${starPoints(5, 114, 50)}"/>
-          <polygon fill="none" stroke="#110e17" stroke-width="3" points="${polyPoints(5, 30)}"/>
+      <svg class="float-shape blend-diff" data-curve="36" data-float-y="-16" data-spin="32" style="left:44%; top:6%; width:clamp(240px, 29vw, 350px); height:clamp(240px, 29vw, 350px);" viewBox="-120 -120 240 240">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="${starPoints(5, 106, 44)}"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff shape-enter-delayed" style="left:4%; bottom:4%; width:clamp(170px, 23vw, 260px); height:clamp(170px, 23vw, 260px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-curve="-30" data-float-y="16" data-spin="-38" style="left:35%; top:34%; width:clamp(180px, 22vw, 260px); height:clamp(180px, 22vw, 260px);" viewBox="-120 -120 240 240">
         <defs>
-          <pattern id="${hatchId}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-            <line x1="0" y1="0" x2="0" y2="10" stroke="#ffffff" stroke-width="3"/>
+          <pattern id="${hatchId}" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <line x1="0" y1="0" x2="0" y2="11" stroke="#110e17" stroke-width="2.5"/>
           </pattern>
         </defs>
-        <g class="idle-bob-b">
-          <polygon fill="none" stroke="#ffffff" stroke-width="11" points="${polyPoints(8, 94)}"/>
-          <polygon fill="url(#${hatchId})" stroke="#ffffff" stroke-width="2.5" points="${polyPoints(8, 70)}"/>
-          <polygon fill="#ffffff" points="${starPoints(4, 38, 12)}"/>
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="${polyPoints(8, 92)}"/>
+          <polygon fill="url(#${hatchId})" points="${polyPoints(8, 72)}" opacity="0.4"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-curve="22" data-float-y="-14" data-spin="44" style="right:6%; bottom:8%; width:clamp(130px, 15vw, 185px); height:clamp(130px, 15vw, 185px);" viewBox="-110 -110 220 220">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="${starPoints(4, 92, 30)}"/>
         </g>
       </svg>
     `;
@@ -113,97 +106,176 @@ function getShapeMarkup(view, uid) {
 
   if (view === 'about') {
     return `
-      <svg class="float-shape blend-diff shape-enter" style="right:3%; top:14%; width:clamp(220px, 32vw, 380px); height:clamp(140px, 20vw, 240px);" viewBox="0 0 380 240">
+      <svg class="float-shape blend-diff" data-curve="32" data-float-y="-15" data-spin="0" style="left:32%; top:10%; width:clamp(240px, 32vw, 390px); height:clamp(150px, 20vw, 240px);" viewBox="0 0 380 240">
         <defs>
-          <pattern id="${hatchId}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-48)">
-            <line x1="0" y1="0" x2="0" y2="12" stroke="#110e17" stroke-width="3.5"/>
+          <pattern id="${dotsId}" width="11" height="11" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.8" fill="#110e17"/>
           </pattern>
         </defs>
-        <g class="idle-bob-a">
-          <polygon fill="#ffffff" points="68,18 326,18 362,220 18,220"/>
-          <polygon fill="url(#${hatchId})" points="88,42 308,42 332,196 46,196" opacity="0.5"/>
-          <polygon fill="none" stroke="#110e17" stroke-width="4" points="82,34 314,34 342,204 38,204"/>
-          <line x1="68" y1="6" x2="326" y2="6" stroke="#ffffff" stroke-width="4"/>
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="64,18 326,18 362,222 18,222"/>
+          <polygon fill="url(#${dotsId})" points="88,48 302,48 324,192 52,192" opacity="0.38"/>
         </g>
       </svg>
-      <svg class="float-shape blend-diff shape-enter-delayed" style="left:5%; bottom:6%; width:clamp(180px, 24vw, 270px); height:clamp(120px, 16vw, 180px);" viewBox="0 0 280 180">
-        <defs>
-          <pattern id="${dotsId}" width="10" height="10" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="2" fill="#ffffff"/>
-          </pattern>
-        </defs>
-        <g class="idle-bob-b">
-          <polygon fill="none" stroke="#ffffff" stroke-width="12" points="36,18 244,18 264,162 16,162"/>
-          <polygon fill="url(#${dotsId})" points="56,42 224,42 238,138 42,138"/>
-          <polygon fill="none" stroke="#ffffff" stroke-width="3" points="56,42 224,42 238,138 42,138"/>
+      <svg class="float-shape blend-diff" data-curve="-30" data-float-y="16" data-spin="0" style="left:46%; top:34%; width:clamp(190px, 24vw, 290px); height:clamp(120px, 15vw, 180px);" viewBox="0 0 280 180">
+        <g class="shape-inner">
+          <polygon fill="#ffffff" points="38,16 242,16 266,164 14,164"/>
+        </g>
+      </svg>
+      <svg class="float-shape blend-diff" data-curve="20" data-float-y="-12" data-spin="0" style="left:18%; bottom:8%; width:clamp(150px, 18vw, 220px); height:clamp(95px, 12vw, 140px);" viewBox="0 0 240 150">
+        <g class="shape-inner">
+          <polygon fill="none" stroke="#ffffff" stroke-width="14" points="34,16 206,16 226,134 14,134"/>
         </g>
       </svg>
     `;
   }
 
   return `
-    <svg class="float-shape blend-diff shape-enter" style="right:4%; top:12%; width:clamp(210px, 28vw, 340px); height:clamp(210px, 28vw, 340px);" viewBox="-145 -145 290 290">
+    <svg class="float-shape blend-diff" data-curve="34" data-float-y="-16" data-spin="34" style="left:40%; top:10%; width:clamp(220px, 28vw, 340px); height:clamp(220px, 28vw, 340px);" viewBox="-140 -140 280 280">
       <defs>
-        <pattern id="${dotsId}" width="10" height="10" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="2" fill="#110e17"/>
+        <pattern id="${hatchId}" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="11" stroke="#110e17" stroke-width="2.5"/>
         </pattern>
       </defs>
-      <g class="idle-spin-slow">
+      <g class="shape-inner">
         <circle cx="-44" cy="-44" r="58" fill="#ffffff"/>
         <circle cx="44" cy="-44" r="58" fill="#ffffff"/>
         <circle cx="-44" cy="44" r="58" fill="#ffffff"/>
         <circle cx="44" cy="44" r="58" fill="#ffffff"/>
-        <circle cx="44" cy="-44" r="42" fill="url(#${dotsId})" opacity="0.6"/>
-        <circle cx="-44" cy="44" r="42" fill="url(#${dotsId})" opacity="0.6"/>
-        <circle cx="0" cy="0" r="118" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="20 12"/>
-        <circle cx="0" cy="0" r="24" fill="#110e17" stroke="#ffffff" stroke-width="5"/>
+        <circle cx="44" cy="-44" r="40" fill="url(#${hatchId})" opacity="0.4"/>
+        <circle cx="-44" cy="44" r="40" fill="url(#${hatchId})" opacity="0.4"/>
       </g>
     </svg>
-    <svg class="float-shape blend-diff shape-enter-delayed" style="left:5%; bottom:6%; width:clamp(160px, 21vw, 230px); height:clamp(160px, 21vw, 230px);" viewBox="-140 -140 280 280">
-      <defs>
-        <pattern id="${hatchId}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="10" stroke="#ffffff" stroke-width="3"/>
-        </pattern>
-      </defs>
-      <g class="idle-bob-b">
-        <g class="idle-spin-rev">
-          <circle cx="0" cy="-54" r="44" fill="none" stroke="#ffffff" stroke-width="10"/>
-          <circle cx="54" cy="0" r="44" fill="none" stroke="#ffffff" stroke-width="10"/>
-          <circle cx="0" cy="54" r="44" fill="none" stroke="#ffffff" stroke-width="10"/>
-          <circle cx="-54" cy="0" r="44" fill="none" stroke="#ffffff" stroke-width="10"/>
-          <circle cx="0" cy="0" r="34" fill="url(#${hatchId})" stroke="#ffffff" stroke-width="3"/>
-        </g>
+    <svg class="float-shape blend-diff" data-curve="-32" data-float-y="16" data-spin="-40" style="left:52%; top:36%; width:clamp(165px, 21vw, 240px); height:clamp(165px, 21vw, 240px);" viewBox="-140 -140 280 280">
+      <g class="shape-inner">
+        <circle cx="0" cy="-52" r="48" fill="#ffffff"/>
+        <circle cx="52" cy="0" r="48" fill="#ffffff"/>
+        <circle cx="0" cy="52" r="48" fill="#ffffff"/>
+        <circle cx="-52" cy="0" r="48" fill="#ffffff"/>
+      </g>
+    </svg>
+    <svg class="float-shape blend-diff" data-curve="22" data-float-y="-12" data-spin="46" style="left:24%; bottom:8%; width:clamp(130px, 16vw, 185px); height:clamp(130px, 16vw, 185px);" viewBox="-120 -120 240 240">
+      <g class="shape-inner">
+        <circle cx="0" cy="0" r="80" fill="none" stroke="#ffffff" stroke-width="16"/>
       </g>
     </svg>
   `;
 }
 
-// swap background shapes with smooth top to bottom curved motion
+// start smooth idle float and rotation on settled svg inner groups
+function startIdleMotion(svgNodes) {
+  if (!hasGsap || reducedMotion.matches) {
+    return;
+  }
+
+  svgNodes.forEach(function (svg, index) {
+    const inner = svg.querySelector('.shape-inner');
+    if (!inner) {
+      return;
+    }
+
+    const floatY = parseFloat(svg.dataset.floatY || '-14');
+    const spinDuration = parseFloat(svg.dataset.spin || '0');
+
+    gsap.to(inner, {
+      y: floatY,
+      duration: 3.6 + index * 0.7,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    if (spinDuration !== 0) {
+      gsap.to(inner, {
+        rotation: spinDuration > 0 ? 360 : -360,
+        duration: Math.abs(spinDuration),
+        repeat: -1,
+        ease: 'none',
+        transformOrigin: '50% 50%'
+      });
+    }
+  });
+}
+
+// animate background shapes smoothly from top to bottom along curved arcs with gsap
 function transitionBgShapes(nextView, isInitial) {
   shapeBatchId += 1;
   const uid = shapeBatchId;
 
-  if (isInitial || reducedMotion.matches) {
+  if (!hasGsap || reducedMotion.matches) {
     bgShapes.innerHTML = getShapeMarkup(nextView, uid);
     return;
   }
 
   const oldShapes = Array.from(bgShapes.querySelectorAll('.float-shape'));
-  oldShapes.forEach(function (el, index) {
-    el.classList.remove('shape-enter', 'shape-enter-delayed');
-    el.classList.add(index % 2 === 0 ? 'shape-exit' : 'shape-exit-alt');
-    setTimeout(function () {
-      if (el.parentNode) {
-        el.remove();
+  if (!isInitial && oldShapes.length > 0) {
+    oldShapes.forEach(function (el, index) {
+      const inner = el.querySelector('.shape-inner');
+      if (inner) {
+        gsap.killTweensOf(inner);
       }
-    }, 580);
-  });
+      gsap.killTweensOf(el);
+
+      const curve = parseFloat(el.dataset.curve || '28');
+      gsap.to(el, {
+        keyframes: [
+          { x: curve, y: '44vh', rotation: curve > 0 ? 10 : -10, autoAlpha: 0.92, duration: 0.3, ease: 'power2.in' },
+          { x: -curve * 0.6, y: '112vh', rotation: curve > 0 ? 22 : -22, autoAlpha: 0, duration: 0.34, ease: 'power2.out' }
+        ],
+        delay: index * 0.04,
+        onComplete: function () {
+          if (el.parentNode) {
+            el.remove();
+          }
+        }
+      });
+    });
+  } else {
+    bgShapes.innerHTML = '';
+  }
 
   const temp = document.createElement('div');
   temp.innerHTML = getShapeMarkup(nextView, uid);
-  Array.from(temp.children).forEach(function (svgNode) {
-    bgShapes.appendChild(svgNode);
+  const newShapes = Array.from(temp.children);
+
+  newShapes.forEach(function (svg, index) {
+    bgShapes.appendChild(svg);
+
+    if (isInitial) {
+      gsap.fromTo(
+        svg,
+        { y: -36, autoAlpha: 0, scale: 0.94 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.72,
+          delay: index * 0.08,
+          ease: 'power3.out'
+        }
+      );
+      return;
+    }
+
+    const curve = parseFloat(svg.dataset.curve || '28');
+    gsap.set(svg, {
+      x: -curve,
+      y: '-105vh',
+      rotation: curve > 0 ? -18 : 18,
+      scale: 0.92,
+      autoAlpha: 0
+    });
+
+    gsap.to(svg, {
+      keyframes: [
+        { x: curve * 0.7, y: '-14vh', rotation: curve > 0 ? -4 : 4, scale: 1.01, autoAlpha: 1, duration: 0.44, ease: 'power2.out' },
+        { x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 0.38, ease: 'sine.inOut' }
+      ],
+      delay: 0.06 + index * 0.07
+    });
   });
+
+  startIdleMotion(newShapes);
 }
 
 // read hash route and fall back to home
@@ -212,7 +284,7 @@ function getViewFromHash() {
   return VALID_VIEWS.includes(clean) ? clean : 'home';
 }
 
-// switch active page view and update nav state
+// switch active page view smoothly and update nav state
 function switchView(nextView, isInitial) {
   if (!VALID_VIEWS.includes(nextView)) {
     nextView = 'home';
@@ -224,10 +296,14 @@ function switchView(nextView, isInitial) {
   currentView = nextView;
   document.body.setAttribute('data-view', nextView);
 
+  let activeSection = null;
   document.querySelectorAll('.view').forEach(function (section) {
     const isTarget = section.id === 'view-' + nextView;
     section.hidden = !isTarget;
     section.classList.toggle('active', isTarget);
+    if (isTarget) {
+      activeSection = section;
+    }
   });
 
   document.querySelectorAll('.nav-item').forEach(function (link) {
@@ -242,13 +318,22 @@ function switchView(nextView, isInitial) {
 
   transitionBgShapes(nextView, isInitial);
 
+  if (activeSection && hasGsap && !reducedMotion.matches) {
+    gsap.killTweensOf(activeSection);
+    gsap.fromTo(
+      activeSection,
+      { autoAlpha: 0, y: isInitial ? 12 : 18 },
+      { autoAlpha: 1, y: 0, duration: 0.42, ease: 'power3.out', clearProps: 'transform' }
+    );
+  }
+
   if (!isInitial) {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 }
 
-// render filtered project rows on the work view
-function renderWorkList() {
+// render filtered project rows smoothly without collapsing panel height
+function renderWorkList(animateRows) {
   workList.innerHTML = '';
 
   const filtered = PROJECTS.filter(function (project) {
@@ -260,6 +345,7 @@ function renderWorkList() {
 
   workEmpty.hidden = filtered.length > 0;
 
+  const createdRows = [];
   filtered.forEach(function (project) {
     const row = document.createElement('button');
     row.type = 'button';
@@ -279,7 +365,23 @@ function renderWorkList() {
       openModal(project, row);
     });
     workList.appendChild(row);
+    createdRows.push(row);
   });
+
+  if (animateRows && createdRows.length > 0 && hasGsap && !reducedMotion.matches) {
+    gsap.fromTo(
+      createdRows,
+      { autoAlpha: 0, y: 10 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.28,
+        stagger: 0.035,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
+      }
+    );
+  }
 }
 
 // build swappable media markup inside the case study modal
@@ -367,6 +469,15 @@ function openModal(project, triggerEl) {
 
   modalBg.hidden = false;
   document.body.style.overflow = 'hidden';
+
+  if (hasGsap && !reducedMotion.matches) {
+    gsap.fromTo(
+      modalCard,
+      { autoAlpha: 0, y: 16, scale: 0.97 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out', clearProps: 'transform' }
+    );
+  }
+
   modalClose.focus();
 }
 
@@ -465,19 +576,23 @@ document.querySelectorAll('.nav-item').forEach(function (link, index) {
   });
 });
 
-// wire category filters
+// wire category filters with smooth row animation
 filterBar.addEventListener('click', function (event) {
   const btn = event.target.closest('.filter-btn');
   if (!btn) {
     return;
   }
-  currentFilter = btn.dataset.filter;
+  const nextFilter = btn.dataset.filter;
+  if (nextFilter === currentFilter) {
+    return;
+  }
+  currentFilter = nextFilter;
   filterBar.querySelectorAll('.filter-btn').forEach(function (item) {
     const active = item === btn;
     item.classList.toggle('active', active);
     item.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
-  renderWorkList();
+  renderWorkList(true);
 });
 
 // wire contact copy buttons
@@ -523,5 +638,5 @@ window.addEventListener('hashchange', function () {
 });
 
 // initial page render
-renderWorkList();
+renderWorkList(false);
 switchView(getViewFromHash(), true);

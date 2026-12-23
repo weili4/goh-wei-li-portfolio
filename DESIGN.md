@@ -18,6 +18,7 @@
   │   ├── favicon.svg
   │   ├── og-card.png (or placeholder slot until ready)
   │   ├── GohWeiLi_Resume.pdf (local link/download target)
+  │   ├── vendor/gsap.min.js (local GSAP library for 60fps offline-safe motion)
   │   └── media/ (drop-in folder for project screenshots, GIFs, GDDs)
   └── webdevA2/ (untouched archive if present in repo)
   ```
@@ -76,14 +77,13 @@ Every foreground/background pair is checked against WCAG 2.x AA (4.5:1 normal te
 
 ## 5. Layout, Navigation & Routing
 
-### Top-Center Navigation Bar
-- Placed at the **top center** of the viewport (`<header>` + `<nav aria-label="Primary">`).
-- Compact brand mark on the left (or stacked cleanly above on small phones) with centered navigation items: **Home**, **Work**, **About**, **Contact**.
-- Active state uses a crisp slanted white highlight block (`clip-path`) + accent underline + `aria-current="page"`.
-- **Responsive states (3 deliberate ranges, zero horizontal overflow):**
-  - **Desktop (`> 900px`):** Single centered horizontal bar with generous spacing, slanted active highlight, and crisp hover/press motion.
-  - **Tablet (`601px–900px`):** Tighter padding, fluid content container, two-column metadata collapsing cleanly where needed.
-  - **Mobile (`<= 600px`):** Compact 4-item wrapped/grid top bar with `min-height: 44px` and `min-width: 44px` touch targets and clear gaps (no cramped desktop row, no hidden bare hamburger burying 4 primary destinations).
+### Asymmetrical Desktop Layout & Mobile Top Nav
+- **Desktop (`> 800px`):**
+  - Two-column asymmetrical grid: left column holds the `GOH WEI LI / GAME DESIGN & CODE` badge above a stacked, slightly tilted, borderless vertical game menu (`Home`, `Work`, `About`, `Contact`).
+  - Right column holds the active page content occupying the middle-to-right area so it intersects the diagonal background seam directly, using a clean matte ink surface integrated with the background instead of a rigid white-bordered card box.
+  - The Work project list maintains a stable desktop `min-height` so switching category filters never shrinks or snaps the window height.
+- **Mobile (`<= 800px`):**
+  - Collapses cleanly to a single column with a compact horizontal top navigation bar (4 equal targets, `>= 44x44px` touch areas, zero horizontal overflow).
 
 ### Hash Routing
 - Views map to `#home`, `#work`, `#about`, and `#contact` (defaulting to `#home` when empty or unrecognized).
@@ -124,38 +124,24 @@ Every foreground/background pair is checked against WCAG 2.x AA (4.5:1 normal te
 - Never apply `isolation: isolate`, `filter`, `backdrop-filter`, or `opacity < 1` on `.bg-shapes` or any wrapper between `.bg-plane` and the `.blend-diff` SVG shapes, so `mix-blend-mode: difference` always inverts cleanly across the diagonal split and overlapping shapes.
 - Foreground `.shell` (`position: relative; z-index: 10;`) and `.modal-bg` (`z-index: 700;`) sit cleanly above `.bg-stage` on solid/high-opacity surfaces so text remains legible even while shapes glide behind them.
 
-### Layered Per-Page SVG Motifs (Pure Inline `<svg>` + `<defs>` Patterns)
-Each page renders 2–3 rich, multi-layered inline SVGs (not flat single-path polygons) using shared `<pattern>` defs for crisp halftone dots and diagonal hatching:
-- **Home (Wobbly Circle family):**
-  - Primary organic wobbly circle filled in `#fff` (`mix-blend-mode: difference`) paired with an offset outer contour stroke, an inner dashed orbital ring, and a halftone crescent patch.
-  - Secondary concentric segmented ring with notched ticks.
-  - Accent solid circle with diagonal hatch overlay.
-- **Work (Sharp Stars & Polygons family):**
-  - Primary 5-point sharp star with double-layered inner star outline and halftone core.
-  - Secondary 8-sided octagon frame with crisp corner ticks and diagonal hatch fill band.
-  - Tertiary 4-point accent star with inner diamond cutout.
-  - Project list rows also use custom inline SVG polygons (`3` to `12` sides) with inner accent vertices so scope reads visually without side-count labels.
-- **About (Trapezium family):**
-  - Primary bold angled trapezium with inset architectural hairline border and diagonal hatch strip.
-  - Secondary hollow double-stroke trapezium with corner registration marks and halftone block.
-- **Contact (Clover family):**
-  - Primary 4-petal geometric clover with crisp outer ring, concentric center ring, and halftone petal accent.
-  - Secondary outlined 4-petal clover rotated at 45 degrees with diagonal hatch core.
+### Bold, Clean Per-Page SVG Silhouettes & Intentional Overlaps
+Each page renders 2–3 bold, instantly recognizable silhouettes in pure `#ffffff` (`mix-blend-mode: difference`) with subtle, crisp halftone or diagonal-hatch accents — no cluttered double-stacked outlines. Shapes are placed so they intentionally cross the diagonal `.bg-plane` seam and overlap each other, creating crisp geometric color inversions:
+- **Home:** Bold organic wobbly circle crossing the diagonal seam + overlapping secondary circle with subtle halftone crescent + lower seam accent circle.
+- **Work:** Classic crisp 5-point star crossing the diagonal seam + overlapping clean 8-sided octagon with subtle diagonal hatch + small 4-point accent star (plus clean polygon emblems on each project row).
+- **About:** Clean bold trapezium crossing the diagonal seam + overlapping secondary trapezium with subtle halftone accent + lower accent trapezium.
+- **Contact:** Clean bold 4-petal clover crossing the diagonal seam + overlapping rotated 4-petal clover with subtle diagonal hatch + crisp accent ring.
 
 ---
 
-## 7. Background-Driven Transitions & Game-Feel Micro-Interactions
+## 7. GSAP Background-Driven Transitions & Game-Feel Micro-Interactions
 
-### Background-Driven Page Transitions (No Screen Wipe)
-- **Diagonal plane morph:** Switching views updates `body[data-view]` so `.bg-plane` smoothly morphs its `clip-path: polygon(...)` angle and `--bg-a` / `--bg-b` colors over `0.55s cubic-bezier(0.45, 0, 0.55, 1)`.
-  - `home`: `polygon(56% 0%, 100% 0%, 100% 100%, 30% 100%)`
-  - `work`: `polygon(68% 0%, 100% 0%, 100% 100%, 44% 100%)`
-  - `about`: `polygon(46% 0%, 100% 0%, 100% 100%, 20% 100%)`
-  - `contact`: `polygon(60% 0%, 100% 0%, 100% 100%, 34% 100%)`
-- **Curved top-to-bottom shape travel (ease-in-out):**
-  - On view switch, outgoing shapes exit downward along a gentle curved arc (`translate3d(dx, 115vh, 0) rotate(...)`) and incoming shapes enter from above (`translate3d(-dx, -115vh, 0)` → mid-arc curve `translate3d(curveX, 0, 0)` → resting `translate3d(0, 0, 0)`) using `cubic-bezier(0.45, 0, 0.55, 1)` (gradual acceleration, smooth deceleration).
-  - Once settled, shapes run subtle, slow GPU-only idle motion (`transform: translate3d(...) rotate(...)`).
-  - Strictly GPU-composited properties only (`transform`, `opacity`, `clip-path`). No `top`/`left` frame loops and no heavy SVG blur filters.
+### GSAP Motion Engine (`assets/vendor/gsap.min.js`)
+- **Diagonal plane morph:** Switching views smoothly morphs `.bg-plane` `clip-path` and `--bg-a` / `--bg-b` colors (`0.65s cubic-bezier(0.45, 0, 0.55, 1)`) in sync with the GSAP shape timeline.
+- **Curved top-to-bottom shape travel (`power3.inOut`):**
+  - Outgoing shapes glide downward along a gentle curved arc (`y`, subtle `x`, `rotation`, `autoAlpha: 0`) with light stagger before cleanup.
+  - Incoming shapes glide smoothly from above along a curved arc into their resting positions, then hand off seamlessly to 60fps `sine.inOut` yoyo floating and slow linear rotation on inner `<g>` groups.
+  - Strictly GPU-composited transforms only (`x`, `y`, `rotation`, `scale`, `autoAlpha`, `clip-path`).
+- **Smooth Work filter transitions:** Clicking category filters keeps the Work list height stable (`min-height` on desktop) while GSAP fades and slides the filtered rows cleanly into place.
 
 ### Game-Feel Micro-Interactions
 - **Interactive affordances:** Every button, nav item, filter chip, project row, and link has `cursor: pointer`, a snappy hover response wrapped in `@media (hover: hover)`, a clear `:focus-visible` outline, and an immediate `:active` press snap (`transform: translateY(1px) scale(0.98)` — tactile on both mouse click and mobile tap).

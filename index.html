@@ -24,6 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="projects.js" defer></script>
   <script src="main.js" defer></script>
 </head>
@@ -38,15 +39,15 @@
     <div class="bg-shapes" id="bgShapes"></div>
   </div>
 
-  <!-- top center navigation bar -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
+  <!-- asymmetrical shell with left game menu on desktop and top bar on mobile -->
+  <div class="shell">
+    <header class="menu-col">
       <a class="brand-mark" href="#home" data-nav="home">
         <span class="brand-name">Goh Wei Li</span>
         <span class="brand-role">Game Design &amp; Code</span>
       </a>
 
-      <nav class="top-nav" aria-label="Primary">
+      <nav class="side-nav" aria-label="Primary">
         <a class="nav-item active" href="#home" data-nav="home" aria-current="page">
           <span class="nav-text">Home</span>
           <span class="nav-key" aria-hidden="true">1</span>
@@ -64,140 +65,140 @@
           <span class="nav-key" aria-hidden="true">4</span>
         </a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <!-- main page views switched by hash route -->
-  <main class="shell" id="mainContent" tabindex="-1">
-    <!-- home view -->
-    <section class="view active" id="view-home" aria-labelledby="homeHeading">
-      <div class="hero-block">
-        <h1 class="hero-statement" id="homeHeading">Design.<br>Code.<br>Play.</h1>
-        <p class="hero-sub">
-          Year 2 Game Development and Technology student at Nanyang Polytechnic. I build gameplay systems, levels, and shaders, and worked on a Meta Quest VR title released on the Meta Store.
-        </p>
-        <div class="action-row">
-          <a class="slash-btn primary" href="#work" data-nav="work">View Work</a>
-          <a class="slash-btn secondary" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- work view with filters and project list -->
-    <section class="view" id="view-work" aria-labelledby="workHeading" hidden>
-      <div class="panel-ink">
-        <div class="panel-head">
-          <h2 id="workHeading">Work</h2>
-          <p class="panel-note">Select a project for full breakdown</p>
-        </div>
-
-        <div class="filter-bar" role="group" aria-label="Filter projects by category" id="filterBar">
-          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="gameplay" aria-pressed="false">Gameplay</button>
-          <button type="button" class="filter-btn" data-filter="vr" aria-pressed="false">VR</button>
-          <button type="button" class="filter-btn" data-filter="shaders-cpp" aria-pressed="false">Shaders &amp; C++</button>
-          <button type="button" class="filter-btn" data-filter="level-design" aria-pressed="false">Level Design</button>
-        </div>
-
-        <div class="work-list" id="workList"></div>
-        <p class="empty-state" id="workEmpty" hidden>No projects match this filter right now. Select All to view the full list.</p>
-      </div>
-    </section>
-
-    <!-- about view with timeline distinctions skills and resume link -->
-    <section class="view" id="view-about" aria-labelledby="aboutHeading" hidden>
-      <div class="panel-ink">
-        <div class="panel-head">
-          <h2 id="aboutHeading">About</h2>
-          <a class="slash-btn small primary" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
-        </div>
-
-        <p class="about-lead">
-          I focus on game design and gameplay programming, with attention to game feel and how players read and interact with systems. Former ITE Top Student, now studying at Nanyang Polytechnic.
-        </p>
-
-        <div class="timeline">
-          <article class="tl-item">
-            <div class="tl-year">2025 - 2028</div>
-            <h3 class="tl-title">Nanyang Polytechnic, Diploma in Game Development &amp; Technology</h3>
-            <p class="tl-desc">Cumulative GPA 3.88. Director's List for Sem 2 2025/26 and Sem 1 2026/27.</p>
-            <p class="tl-distinctions">
-              6 Distinctions: DX1135 Game Project Management, DX1137 CG Simulation Project, DX1226 2D Game Engine Application, DX1227 Gameplay Programming, DX1228 Game Physics Programming, DX1231 2D Game Project.
-            </p>
-          </article>
-
-          <article class="tl-item">
-            <div class="tl-year">2023 - 2024</div>
-            <h3 class="tl-title">Vthere Studios, Game Developer Intern</h3>
-            <p class="tl-desc">
-              Worked on <em>The Mysterious Case of the Stolen Artefact</em> (Meta Quest). Coded core VR interactions and NPC systems in Unity using Agile and Plastic SCM, integrated rigged 3D characters and baked lighting with artists, and optimised scenes for Meta Quest 3.
-            </p>
-          </article>
-
-          <article class="tl-item">
-            <div class="tl-year">2022 - 2025</div>
-            <h3 class="tl-title">ITE College Central, Higher Nitec in Immersive Applications &amp; Game</h3>
-            <p class="tl-desc">GPA 3.9. Fast-tracked in 2.5 years and graduated as Top Student of the Course.</p>
-          </article>
-
-          <article class="tl-item">
-            <div class="tl-year">2023</div>
-            <h3 class="tl-title">Google IT Support Certificate</h3>
-            <p class="tl-desc">Coursera certification covering networking, systems administration, and troubleshooting.</p>
-          </article>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3>Engines &amp; Graphics</h3>
-            <p>Unity 6, URP, Unreal Engine 5, OpenGL, HLSL / ShaderLab, Blender (basic)</p>
-          </div>
-          <div class="skill-group">
-            <h3>Programming</h3>
-            <p>C#, C++, Kotlin, Jetpack Compose, Python, Lua, HTML, CSS, JavaScript, SQL, Winsock / TCP</p>
-          </div>
-          <div class="skill-group">
-            <h3>Design &amp; Workflow</h3>
-            <p>Game &amp; Level Design, Blockout, GDD, Gamification, Git, Plastic SCM, Agile, Trello, Audacity</p>
+    <!-- right side content intersecting the diagonal seam -->
+    <main class="content-col" id="mainContent" tabindex="-1">
+      <!-- home view -->
+      <section class="view active" id="view-home" aria-labelledby="homeHeading">
+        <div class="hero-block">
+          <h1 class="hero-statement" id="homeHeading">Design.<br>Code.<br>Play.</h1>
+          <p class="hero-sub">
+            Year 2 Game Development and Technology student at Nanyang Polytechnic. I build gameplay systems, levels, and shaders, and worked on a Meta Quest VR title released on the Meta Store.
+          </p>
+          <div class="action-row">
+            <a class="slash-btn primary" href="#work" data-nav="work">View Work</a>
+            <a class="slash-btn secondary" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- contact view with email phone and social links -->
-    <section class="view" id="view-contact" aria-labelledby="contactHeading" hidden>
-      <div class="panel-ink">
-        <div class="panel-head">
-          <h2 id="contactHeading">Contact</h2>
-          <p class="panel-note">Yishun, Singapore (UTC+8)</p>
-        </div>
-
-        <p class="contact-lead">
-          Open to game design and programming internships, team collaborations, and game jams.
-        </p>
-
-        <div class="contact-rows">
-          <div class="contact-row">
-            <span class="contact-label">Email</span>
-            <a class="contact-value" href="mailto:gohweili280@gmail.com">gohweili280@gmail.com</a>
-            <button type="button" class="copy-btn" data-copy="gohweili280@gmail.com" data-label="Email">Copy</button>
+      <!-- work view with filters and stable height project list -->
+      <section class="view" id="view-work" aria-labelledby="workHeading" hidden>
+        <div class="panel-ink panel-work">
+          <div class="panel-head">
+            <h2 id="workHeading">Work</h2>
+            <p class="panel-note">Select a project for full breakdown</p>
           </div>
 
-          <div class="contact-row">
-            <span class="contact-label">Phone</span>
-            <a class="contact-value" href="tel:+6588895562">+65 8889 5562</a>
-            <button type="button" class="copy-btn" data-copy="+65 8889 5562" data-label="Phone">Copy</button>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category" id="filterBar">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="gameplay" aria-pressed="false">Gameplay</button>
+            <button type="button" class="filter-btn" data-filter="vr" aria-pressed="false">VR</button>
+            <button type="button" class="filter-btn" data-filter="shaders-cpp" aria-pressed="false">Shaders &amp; C++</button>
+            <button type="button" class="filter-btn" data-filter="level-design" aria-pressed="false">Level Design</button>
+          </div>
+
+          <div class="work-list" id="workList"></div>
+          <p class="empty-state" id="workEmpty" hidden>No projects match this filter right now. Select All to view the full list.</p>
+        </div>
+      </section>
+
+      <!-- about view with timeline distinctions skills and resume link -->
+      <section class="view" id="view-about" aria-labelledby="aboutHeading" hidden>
+        <div class="panel-ink">
+          <div class="panel-head">
+            <h2 id="aboutHeading">About</h2>
+            <a class="slash-btn small primary" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+          </div>
+
+          <p class="about-lead">
+            I focus on game design and gameplay programming, with attention to game feel and how players read and interact with systems. Former ITE Top Student, now studying at Nanyang Polytechnic.
+          </p>
+
+          <div class="timeline">
+            <article class="tl-item">
+              <div class="tl-year">2025 - 2028</div>
+              <h3 class="tl-title">Nanyang Polytechnic, Diploma in Game Development &amp; Technology</h3>
+              <p class="tl-desc">Cumulative GPA 3.88. Director's List for Sem 2 2025/26 and Sem 1 2026/27.</p>
+              <p class="tl-distinctions">
+                6 Distinctions: DX1135 Game Project Management, DX1137 CG Simulation Project, DX1226 2D Game Engine Application, DX1227 Gameplay Programming, DX1228 Game Physics Programming, DX1231 2D Game Project.
+              </p>
+            </article>
+
+            <article class="tl-item">
+              <div class="tl-year">2023 - 2024</div>
+              <h3 class="tl-title">Vthere Studios, Game Developer Intern</h3>
+              <p class="tl-desc">
+                Worked on <em>The Mysterious Case of the Stolen Artefact</em> (Meta Quest). Coded core VR interactions and NPC systems in Unity using Agile and Plastic SCM, integrated rigged 3D characters and baked lighting with artists, and optimised scenes for Meta Quest 3.
+              </p>
+            </article>
+
+            <article class="tl-item">
+              <div class="tl-year">2022 - 2025</div>
+              <h3 class="tl-title">ITE College Central, Higher Nitec in Immersive Applications &amp; Game</h3>
+              <p class="tl-desc">GPA 3.9. Fast-tracked in 2.5 years and graduated as Top Student of the Course.</p>
+            </article>
+
+            <article class="tl-item">
+              <div class="tl-year">2023</div>
+              <h3 class="tl-title">Google IT Support Certificate</h3>
+              <p class="tl-desc">Coursera certification covering networking, systems administration, and troubleshooting.</p>
+            </article>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-group">
+              <h3>Engines &amp; Graphics</h3>
+              <p>Unity 6, URP, Unreal Engine 5, OpenGL, HLSL / ShaderLab, Blender (basic)</p>
+            </div>
+            <div class="skill-group">
+              <h3>Programming</h3>
+              <p>C#, C++, Kotlin, Jetpack Compose, Python, Lua, HTML, CSS, JavaScript, SQL, Winsock / TCP</p>
+            </div>
+            <div class="skill-group">
+              <h3>Design &amp; Workflow</h3>
+              <p>Game &amp; Level Design, Blockout, GDD, Gamification, Git, Plastic SCM, Agile, Trello, Audacity</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="action-row">
-          <a class="slash-btn primary" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="slash-btn secondary" href="https://www.linkedin.com/in/wei-li-goh-598117271/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="slash-btn secondary" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      <!-- contact view with email phone and social links -->
+      <section class="view" id="view-contact" aria-labelledby="contactHeading" hidden>
+        <div class="panel-ink">
+          <div class="panel-head">
+            <h2 id="contactHeading">Contact</h2>
+            <p class="panel-note">Yishun, Singapore (UTC+8)</p>
+          </div>
+
+          <p class="contact-lead">
+            Open to game design and programming internships, team collaborations, and game jams.
+          </p>
+
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <a class="contact-value" href="mailto:gohweili280@gmail.com">gohweili280@gmail.com</a>
+              <button type="button" class="copy-btn" data-copy="gohweili280@gmail.com" data-label="Email">Copy</button>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-label">Phone</span>
+              <a class="contact-value" href="tel:+6588895562">+65 8889 5562</a>
+              <button type="button" class="copy-btn" data-copy="+65 8889 5562" data-label="Phone">Copy</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <a class="slash-btn primary" href="https://github.com/weili4" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="slash-btn secondary" href="https://www.linkedin.com/in/wei-li-goh-598117271/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="slash-btn secondary" href="assets/GohWeiLi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <!-- case study modal dialog -->
   <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
