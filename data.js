@@ -87,7 +87,7 @@ window.PORTFOLIO_DATA = {
     { id: 'all', label: 'All' },
     { id: 'gameplay', label: 'Gameplay' },
     { id: 'vr', label: 'VR' },
-    { id: 'shaders-cpp', label: 'Shaders & C++' },
+    { id: 'shaders-cpp', label: 'C++ & OpenGL' },
     { id: 'level-design', label: 'Level Design' }
   ],
 
@@ -172,7 +172,7 @@ window.PORTFOLIO_DATA = {
       sortDate: '2026-08',
       sides: 8,
       thumb: 'assets/media/2d-wiu-1.png',
-      categories: ['gameplay', 'shaders-cpp'],
+      categories: ['gameplay'],
       status: 'Public Repo',
       title: '2D Game Project (DX1231)',
       summary: 'Team 2D platformer in Unity where you switch between characters with different abilities.',
