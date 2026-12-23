@@ -1637,7 +1637,6 @@ function renderWorkList(animateRows) {
         <div class="row-title">${project.title}</div>
         <div class="row-summary">${project.summary}</div>
       </div>
-      <span class="row-status">${project.status}</span>
     `;
     row.addEventListener('click', function () {
       openModal(project, row);
