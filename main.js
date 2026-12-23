@@ -142,6 +142,7 @@ function playSfx(name) {
   }
 }
 const workList = document.getElementById('workList');
+const workReelTrack = document.getElementById('workReelTrack');
 const workEmpty = document.getElementById('workEmpty');
 const filterBar = document.getElementById('filterBar');
 const sortDropdown = document.getElementById('sortDropdown');
@@ -1275,6 +1276,43 @@ function openProjectInWork(project) {
   openModal(project, matchingRow || null);
 }
 
+// render looping preview reel of the top five most relevant projects
+function renderWorkReel() {
+  if (!workReelTrack) {
+    return;
+  }
+  workReelTrack.innerHTML = '';
+
+  const topFive = getVisibleProjects()
+    .filter(function (p) { return Boolean(p.thumb); })
+    .sort(function (a, b) { return (b.relevance || 0) - (a.relevance || 0); })
+    .slice(0, 5);
+
+  const looped = topFive.concat(topFive);
+  looped.forEach(function (project, idx) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'reel-card';
+    if (idx >= topFive.length) {
+      card.setAttribute('tabindex', '-1');
+      card.setAttribute('aria-hidden', 'true');
+    } else {
+      card.setAttribute('aria-label', 'Preview ' + project.title);
+    }
+    card.innerHTML = `
+      <img class="reel-thumb" src="${project.thumb}" alt="" loading="lazy">
+      <span class="reel-cap">
+        <span class="reel-title">${project.title}</span>
+      </span>
+    `;
+    card.addEventListener('click', function () {
+      const matchingRow = workList.querySelector('[data-project-id="' + project.id + '"]');
+      openModal(project, matchingRow || card);
+    });
+    workReelTrack.appendChild(card);
+  });
+}
+
 // render three image only featured project tiles with hover reveal
 function renderFeaturedStrip() {
   if (!featuredStrip) {
@@ -2051,7 +2089,7 @@ document.querySelectorAll('[data-nav]').forEach(function (link) {
 
 // play hover ticks and confirm sounds across all buttons and links
 document.addEventListener('pointerover', function (event) {
-  const target = event.target.closest('.game-btn, .filter-btn, .sort-trigger, .sort-option, .copy-btn, .modal-nav-btn, .modal-mobile-btn, .modal-close, .modal-cta, .media-trigger, .lightbox-close, .lightbox-nav-btn, .lightbox-mobile-btn, .sfx-toggle, .brand-mark');
+  const target = event.target.closest('.game-btn, .filter-btn, .sort-trigger, .sort-option, .reel-card, .copy-btn, .modal-nav-btn, .modal-mobile-btn, .modal-close, .modal-cta, .media-trigger, .lightbox-close, .lightbox-nav-btn, .lightbox-mobile-btn, .sfx-toggle, .brand-mark');
   if (!target || (event.relatedTarget && target.contains(event.relatedTarget))) {
     return;
   }
@@ -2385,6 +2423,7 @@ renderContact();
 updateSgtClock();
 setInterval(updateSgtClock, 1000);
 renderFeaturedStrip();
+renderWorkReel();
 renderWorkList(false);
 initMobileParallax();
 document.querySelectorAll('.panel-sharp').forEach(function (panel) {
