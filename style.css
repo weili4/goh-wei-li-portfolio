@@ -393,30 +393,6 @@ body[data-view="contact"] .nav-item:focus-visible::before {
   transform: scaleX(1);
 }
 
-.nav-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 5px;
-  background: var(--accent);
-  color: var(--ink-solid);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  border: 2px solid var(--ink-solid);
-  text-shadow: none;
-  opacity: 0;
-  transform: scale(0.75);
-  transition: opacity 0.2s ease, transform 0.2s var(--ease-snap);
-}
-
-body[data-view="work"] .nav-count {
-  opacity: 1;
-  transform: scale(1);
-}
-
 .nav-item {
   position: relative;
   display: inline-flex;
@@ -1179,13 +1155,17 @@ body[data-view="work"] .nav-count {
 }
 
 .modal-head {
+  position: sticky;
+  top: -28px;
+  z-index: 2;
+  background: var(--paper);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 16px;
+  gap: 24px;
   border-bottom: 3px solid var(--ink-solid);
-  padding-bottom: 14px;
-  margin-bottom: 18px;
+  padding: 28px 0 14px;
+  margin: -28px 0 18px;
 }
 
 .modal-status {
@@ -1354,12 +1334,6 @@ body[data-view="work"] .nav-count {
   transform: skewX(-10deg) translateY(1px) scale(0.97);
 }
 
-/* clickable hidden trigger on bottom left decorative shape */
-.easter-trigger {
-  pointer-events: auto;
-  cursor: pointer;
-}
-
 /* desktop hover preview card placed in open bottom left below sidebar so it never covers row text */
 .work-preview {
   position: fixed;
@@ -1434,71 +1408,6 @@ body[data-view="work"] .nav-count {
   .work-preview {
     display: none !important;
   }
-}
-
-/* hidden shader wireframe mode toggled by bottom left shape or konami code */
-body.wireframe-mode .bg-plane {
-  background: transparent;
-  outline: 2px solid #19e66b;
-}
-
-body.wireframe-mode .float-shape path,
-body.wireframe-mode .float-shape circle,
-body.wireframe-mode .float-shape polygon,
-body.wireframe-mode .uw-shape path,
-body.wireframe-mode .uw-shape circle,
-body.wireframe-mode .uw-shape polygon {
-  fill: transparent !important;
-  stroke: #19e66b !important;
-  stroke-width: 3 !important;
-}
-
-body.wireframe-mode .panel-sharp,
-body.wireframe-mode .hero-bio,
-body.wireframe-mode .achievements-line,
-body.wireframe-mode .work-row,
-body.wireframe-mode .featured-tile,
-body.wireframe-mode .contact-row,
-body.wireframe-mode .game-btn,
-body.wireframe-mode .filter-btn,
-body.wireframe-mode .brand-mark,
-body.wireframe-mode .modal-card {
-  background: rgba(12, 16, 18, 0.92) !important;
-  color: #19e66b !important;
-  border-color: #19e66b !important;
-  box-shadow: none !important;
-}
-
-body.wireframe-mode .panel-tab,
-body.wireframe-mode .hero-role,
-body.wireframe-mode .featured-head,
-body.wireframe-mode .nav-item.active::before {
-  background: transparent !important;
-  color: #19e66b !important;
-  border: 2px solid #19e66b !important;
-  box-shadow: none !important;
-}
-
-body.wireframe-mode .nav-item,
-body.wireframe-mode .nav-item.active,
-body.wireframe-mode .hero-name,
-body.wireframe-mode .row-summary,
-body.wireframe-mode .row-status,
-body.wireframe-mode .tl-year,
-body.wireframe-mode .tl-title,
-body.wireframe-mode .tl-desc,
-body.wireframe-mode .tl-distinctions,
-body.wireframe-mode .skill-group h3,
-body.wireframe-mode .skill-group p,
-body.wireframe-mode .contact-label,
-body.wireframe-mode .contact-value,
-body.wireframe-mode .panel-note,
-body.wireframe-mode .modal-section p,
-body.wireframe-mode .modal-section li,
-body.wireframe-mode .meta-cell strong,
-body.wireframe-mode .meta-cell span {
-  color: #19e66b !important;
-  text-shadow: none !important;
 }
 
 /* sharp toast notification */
@@ -1780,10 +1689,6 @@ body.wireframe-mode .meta-cell span {
     padding-top: 14px;
     border-left: 0;
     border-top: 2px solid rgba(255, 255, 255, 0.22);
-  }
-
-  .nav-count {
-    display: none;
   }
 
   .skills-grid {

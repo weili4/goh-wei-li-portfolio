@@ -1,7 +1,6 @@
 // portfolio navigation spam proof gsap motion open stage svgs image tiles and modal
 
 const VALID_VIEWS = ['home', 'work', 'about', 'contact'];
-const KONAMI_SEQ = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const supportsHover = window.matchMedia('(hover: hover)');
 const hasGsap = typeof window.gsap !== 'undefined';
@@ -12,14 +11,12 @@ let navSeq = 0;
 let isTransitioning = false;
 let lastFocusedElement = null;
 let toastTimer = null;
-let konamiIndex = 0;
-let shapeTapCount = 0;
-let shapeTapTimer = null;
+let hasTiltSensor = false;
 
 const bgShapes = document.getElementById('bgShapes');
 const bgUwShapes = document.getElementById('bgUwShapes');
 const featuredStrip = document.getElementById('featuredStrip');
-const workNavCount = document.getElementById('workNavCount');
+const workCount = document.getElementById('workCount');
 const sgtClock = document.getElementById('sgtClock');
 const sideNav = document.querySelector('.side-nav');
 const brandMark = document.querySelector('.brand-mark');
@@ -105,7 +102,7 @@ function getShapeMarkup(view) {
           <path fill="#ffffff" d="M 0,-94 C 48,-98 94,-46 90,6 C 96,54 42,98 -8,94 C -58,98 -98,44 -90,-8 C -94,-58 -46,-88 0,-94 Z"/>
         </g></g>
       </svg>
-      <svg class="float-shape blend-diff easter-trigger" data-arc="-20" data-float="12" data-spin="32" data-depth="-15" style="left:18%; bottom:6%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="32" data-depth="-15" style="left:18%; bottom:6%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
           <circle cx="0" cy="0" r="82" fill="none" stroke="#ffffff" stroke-width="18"/>
         </g></g>
@@ -140,7 +137,7 @@ function getShapeMarkup(view) {
           <polygon fill="#ffffff" points="${starPoints(5, 96, 40)}"/>
         </g></g>
       </svg>
-      <svg class="float-shape blend-diff easter-trigger" data-arc="-20" data-float="12" data-spin="28" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 13vw, 170px); height:clamp(120px, 13vw, 170px);" viewBox="-120 -120 240 240">
+      <svg class="float-shape blend-diff" data-arc="-20" data-float="12" data-spin="28" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 13vw, 170px); height:clamp(120px, 13vw, 170px);" viewBox="-120 -120 240 240">
         <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="#ffffff" points="${polyPoints(8, 88)}"/>
         </g></g>
@@ -175,7 +172,7 @@ function getShapeMarkup(view) {
           <polygon fill="#ffffff" points="34,16 206,16 226,134 14,134"/>
         </g></g>
       </svg>
-      <svg class="float-shape blend-diff easter-trigger" data-arc="-18" data-float="12" data-spin="0" data-depth="-15" style="left:18%; bottom:7%; width:clamp(140px, 16vw, 195px); height:clamp(88px, 10vw, 124px);" viewBox="0 0 240 150">
+      <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="0" data-depth="-15" style="left:18%; bottom:7%; width:clamp(140px, 16vw, 195px); height:clamp(88px, 10vw, 124px);" viewBox="0 0 240 150">
         <g class="shape-parallax"><g class="shape-inner">
           <polygon fill="none" stroke="#ffffff" stroke-width="14" points="34,16 206,16 226,134 14,134"/>
         </g></g>
@@ -209,7 +206,7 @@ function getShapeMarkup(view) {
         ${cloverPaths('#ffffff')}
       </g></g>
     </svg>
-    <svg class="float-shape blend-diff easter-trigger" data-arc="-18" data-float="12" data-spin="-42" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-130 -130 260 260">
+    <svg class="float-shape blend-diff" data-arc="-18" data-float="12" data-spin="-42" data-depth="-15" style="left:18%; bottom:7%; width:clamp(120px, 14vw, 175px); height:clamp(120px, 14vw, 175px);" viewBox="-130 -130 260 260">
       <g class="shape-parallax"><g class="shape-inner">
         <g transform="rotate(45)">${cloverPaths('#ffffff')}</g>
       </g></g>
@@ -671,6 +668,7 @@ function renderFeaturedStrip() {
     tile.addEventListener('click', function () {
       openModal(project, tile);
     });
+    attachSubtleTilt(tile, 3.2, 800);
     featuredStrip.appendChild(tile);
   });
 }
@@ -721,20 +719,11 @@ function hideWorkPreview() {
   workPreview.hidden = true;
 }
 
-// toggle hidden shader wireframe mode
-function toggleWireframeMode() {
-  const isOn = document.body.classList.toggle('wireframe-mode');
-  showToast(isOn ? 'Wireframe mode on' : 'Wireframe mode off');
-}
-
-// shift background shapes smoothly at different depths as mouse moves
-function handleMouseParallax(event) {
-  if (!hasGsap || reducedMotion.matches || !supportsHover.matches) {
+// shift background shapes smoothly at different depths
+function applyShapeParallax(nx, ny, dur) {
+  if (!hasGsap || reducedMotion.matches) {
     return;
   }
-  const nx = (event.clientX / window.innerWidth) * 2 - 1;
-  const ny = (event.clientY / window.innerHeight) * 2 - 1;
-
   document.querySelectorAll('.float-shape, .uw-shape').forEach(function (svg) {
     const layer = svg.querySelector('.shape-parallax');
     if (!layer) {
@@ -744,9 +733,82 @@ function handleMouseParallax(event) {
     gsap.to(layer, {
       x: nx * depth,
       y: ny * depth,
-      duration: 0.75,
+      duration: dur,
       ease: 'power2.out',
       overwrite: 'auto'
+    });
+  });
+}
+
+// desktop mouse parallax for background shapes
+function handleMouseParallax(event) {
+  if (!supportsHover.matches) {
+    return;
+  }
+  const nx = (event.clientX / window.innerWidth) * 2 - 1;
+  const ny = (event.clientY / window.innerHeight) * 2 - 1;
+  applyShapeParallax(nx, ny, 0.75);
+}
+
+// gentle mobile tilt parallax without permission popups and scroll fallback
+function initMobileParallax() {
+  if (supportsHover.matches || reducedMotion.matches || !hasGsap) {
+    return;
+  }
+
+  const canListenTilt = typeof window.DeviceOrientationEvent !== 'undefined' &&
+    typeof window.DeviceOrientationEvent.requestPermission !== 'function';
+
+  if (canListenTilt) {
+    window.addEventListener('deviceorientation', function (event) {
+      if (event.gamma === null || event.beta === null) {
+        return;
+      }
+      hasTiltSensor = true;
+      const nx = Math.max(-1, Math.min(1, event.gamma / 30));
+      const ny = Math.max(-1, Math.min(1, (event.beta - 45) / 30));
+      applyShapeParallax(nx * 0.75, ny * 0.75, 0.5);
+    }, { passive: true });
+  }
+
+  window.addEventListener('scroll', function () {
+    if (hasTiltSensor) {
+      return;
+    }
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = (window.scrollY / maxScroll) * 2 - 1;
+    applyShapeParallax(0, progress * 0.65, 0.6);
+  }, { passive: true });
+}
+
+// add very subtle desktop 3d tilt to a surface while keeping text sharp
+function attachSubtleTilt(el, maxDeg, perspective) {
+  if (!el || !hasGsap || !supportsHover.matches || reducedMotion.matches) {
+    return;
+  }
+  el.addEventListener('mousemove', function (event) {
+    if (window.innerWidth <= 800 || reducedMotion.matches) {
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const py = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    gsap.to(el, {
+      rotateY: px * maxDeg,
+      rotateX: -py * maxDeg,
+      transformPerspective: perspective,
+      duration: 0.4,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+  });
+  el.addEventListener('mouseleave', function () {
+    gsap.to(el, {
+      rotateX: 0,
+      rotateY: 0,
+      duration: 0.5,
+      ease: 'power2.out',
+      clearProps: 'transform'
     });
   });
 }
@@ -763,8 +825,8 @@ function renderWorkList(animateRows) {
   });
 
   workEmpty.hidden = filtered.length > 0;
-  if (workNavCount) {
-    workNavCount.textContent = String(filtered.length);
+  if (workCount) {
+    workCount.textContent = String(filtered.length);
   }
 
   const createdRows = [];
@@ -888,12 +950,8 @@ function openModal(project, triggerEl) {
 
     <div class="modal-foot">
       ${linkMarkup}
-      <button type="button" class="modal-close" id="modalCloseFoot"><span class="btn-label">Close</span></button>
     </div>
   `;
-
-  const closeFootBtn = document.getElementById('modalCloseFoot');
-  closeFootBtn.addEventListener('click', closeModal);
 
   hideWorkPreview();
   modalBg.hidden = false;
@@ -1044,23 +1102,6 @@ workList.addEventListener('focusout', function (event) {
 // subtle mouse parallax on background shapes for hover capable devices
 window.addEventListener('mousemove', handleMouseParallax, { passive: true });
 
-// hidden wireframe easter egg triggered by five clicks on bottom left shape
-bgShapes.addEventListener('click', function (event) {
-  if (!event.target.closest('.easter-trigger')) {
-    return;
-  }
-  shapeTapCount += 1;
-  clearTimeout(shapeTapTimer);
-  if (shapeTapCount >= 5) {
-    shapeTapCount = 0;
-    toggleWireframeMode();
-    return;
-  }
-  shapeTapTimer = setTimeout(function () {
-    shapeTapCount = 0;
-  }, 3500);
-});
-
 // wire modal close and keyboard shortcuts
 modalClose.addEventListener('click', closeModal);
 modalBg.addEventListener('click', function (event) {
@@ -1070,17 +1111,6 @@ modalBg.addEventListener('click', function (event) {
 });
 
 document.addEventListener('keydown', function (event) {
-  const keyLower = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-  if (keyLower === KONAMI_SEQ[konamiIndex]) {
-    konamiIndex += 1;
-    if (konamiIndex === KONAMI_SEQ.length) {
-      konamiIndex = 0;
-      toggleWireframeMode();
-    }
-  } else {
-    konamiIndex = keyLower === KONAMI_SEQ[0] ? 1 : 0;
-  }
-
   if (event.key === 'Escape') {
     closeModal();
     return;
@@ -1129,4 +1159,8 @@ updateSgtClock();
 setInterval(updateSgtClock, 1000);
 renderFeaturedStrip();
 renderWorkList(false);
+initMobileParallax();
+document.querySelectorAll('.panel-sharp').forEach(function (panel) {
+  attachSubtleTilt(panel, 1.3, 1200);
+});
 switchView(getViewFromHash(), true);
