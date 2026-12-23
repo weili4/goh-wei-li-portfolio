@@ -1807,7 +1807,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 }
 
 .modal-nav-btn[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .modal-card {
@@ -1876,7 +1876,11 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 }
 
 .modal-mobile-nav[hidden] {
-  display: none;
+  display: none !important;
+}
+
+.modal-counter[hidden] {
+  display: none !important;
 }
 
 .modal-mobile-btn {
@@ -2205,7 +2209,7 @@ body[data-view="contact"] .nav-item:focus-visible::before {
 }
 
 .lightbox-nav-btn[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .lightbox-stage {

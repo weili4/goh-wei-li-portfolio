@@ -2051,7 +2051,8 @@ function populateModalContent(project) {
   modalStatus.textContent = project.status;
   modalTitle.textContent = project.title;
   if (modalCounter) {
-    modalCounter.textContent = currentModalIndex >= 0 ? (currentModalIndex + 1) + ' / ' + list.length : '';
+    modalCounter.hidden = !hasMultiple;
+    modalCounter.textContent = hasMultiple && currentModalIndex >= 0 ? (currentModalIndex + 1) + ' / ' + list.length : '';
   }
 
   const builtItems = project.built.map(function (line) {
