@@ -709,45 +709,158 @@ function updateSgtClock() {
   }
 }
 
-// run a fast one time opening entrance animation on initial page load
-function runOpeningEntrance(activeSection) {
+// run a dramatic opening sequence on first visit and a fast intro on repeat refreshes
+function runOpeningEntrance(activeSection, view) {
   if (!hasGsap || reducedMotion.matches) {
     return;
   }
 
-  const brand = document.querySelector('.brand-mark');
-  const navItems = Array.from(document.querySelectorAll('.nav-item'));
-  const leftGroup = brand ? [brand].concat(navItems) : navItems;
+  let isFirstVisit = true;
+  try {
+    if (window.sessionStorage) {
+      if (sessionStorage.getItem('portfolio_intro_seen') === '1') {
+        isFirstVisit = false;
+      } else {
+        sessionStorage.setItem('portfolio_intro_seen', '1');
+      }
+    }
+  } catch (err) {
+    isFirstVisit = true;
+  }
 
+  const bgPlane = document.getElementById('bgPlane');
+  const brandRow = document.querySelector('.brand-row');
+  const navItems = Array.from(document.querySelectorAll('.nav-item'));
+
+  if (isFirstVisit) {
+    // slice the diagonal background plane open across the screen
+    if (bgPlane) {
+      const targetClip = getComputedStyle(bgPlane).clipPath;
+      gsap.fromTo(
+        bgPlane,
+        { clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)' },
+        {
+          clipPath: targetClip && targetClip !== 'none' ? targetClip : 'polygon(56% 0%, 100% 0%, 100% 100%, 30% 100%)',
+          duration: 0.56,
+          ease: 'power4.out',
+          clearProps: 'clipPath'
+        }
+      );
+    }
+
+    // snap brand badge and nav menu in from the left with sharp game menu energy
+    if (brandRow) {
+      gsap.fromTo(
+        brandRow,
+        { x: -56, autoAlpha: 0, scale: 0.92 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.46,
+          delay: 0.16,
+          ease: 'back.out(1.3)',
+          clearProps: 'transform,opacity,visibility'
+        }
+      );
+    }
+
+    gsap.fromTo(
+      navItems,
+      { x: -64, autoAlpha: 0, skewX: -12 },
+      {
+        x: 0,
+        autoAlpha: 1,
+        skewX: 0,
+        duration: 0.44,
+        delay: 0.22,
+        stagger: 0.055,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity,visibility'
+      }
+    );
+
+    if (activeSection) {
+      if (view === 'home') {
+        const heroName = activeSection.querySelector('.hero-name');
+        const heroRest = Array.from(activeSection.querySelectorAll('.hero-role, .hero-bio, .hero-actions, .featured-head'));
+        const tiles = Array.from(activeSection.querySelectorAll('.featured-tile'));
+
+        if (heroName) {
+          gsap.fromTo(
+            heroName,
+            { x: 48, autoAlpha: 0, skewX: -10, scale: 0.94 },
+            {
+              x: 0,
+              autoAlpha: 1,
+              skewX: 0,
+              scale: 1,
+              duration: 0.46,
+              delay: 0.28,
+              ease: 'power4.out',
+              clearProps: 'transform,opacity,visibility'
+            }
+          );
+        }
+
+        if (heroRest.length > 0) {
+          gsap.fromTo(
+            heroRest,
+            { x: 32, autoAlpha: 0 },
+            {
+              x: 0,
+              autoAlpha: 1,
+              duration: 0.38,
+              delay: 0.38,
+              stagger: 0.055,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,visibility'
+            }
+          );
+        }
+
+        if (tiles.length > 0) {
+          gsap.fromTo(
+            tiles,
+            { y: 32, autoAlpha: 0, scale: 0.9 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              scale: 1,
+              duration: 0.42,
+              delay: 0.56,
+              stagger: 0.075,
+              ease: 'back.out(1.35)',
+              clearProps: 'transform,opacity,visibility'
+            }
+          );
+        }
+      } else {
+        gsap.delayedCall(0.24, function () {
+          animateViewEntrance(view, activeSection, false, 1);
+        });
+      }
+    }
+    return;
+  }
+
+  // fast crisp intro on repeat refreshes in the same tab
+  const leftGroup = brandRow ? [brandRow].concat(navItems) : navItems;
   gsap.fromTo(
     leftGroup,
-    { x: -40, autoAlpha: 0 },
+    { x: -32, autoAlpha: 0 },
     {
       x: 0,
       autoAlpha: 1,
-      duration: 0.56,
-      stagger: 0.05,
+      duration: 0.38,
+      stagger: 0.035,
       ease: 'power3.out',
       clearProps: 'transform,opacity,visibility'
     }
   );
 
   if (activeSection) {
-    const panel = activeSection.querySelector('.panel-sharp, .home-stack');
-    if (panel) {
-      gsap.fromTo(
-        panel,
-        { x: 40, autoAlpha: 0 },
-        {
-          x: 0,
-          autoAlpha: 1,
-          duration: 0.62,
-          delay: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility'
-        }
-      );
-    }
+    animateViewEntrance(view, activeSection, true, 1);
   }
 }
 
@@ -949,10 +1062,7 @@ function switchView(nextView, isInitial, silentSfx) {
   closeSortMenu(false);
 
   if (isInitial) {
-    runOpeningEntrance(activeSection);
-    if (nextView === 'work') {
-      animateWorkRows(Array.from(workList.querySelectorAll('.work-row')), false, 0.14);
-    }
+    runOpeningEntrance(activeSection, nextView);
     return;
   }
 
